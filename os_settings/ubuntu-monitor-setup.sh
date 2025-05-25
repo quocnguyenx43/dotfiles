@@ -6,7 +6,7 @@ ON_RIGHT=$(cat ~/.zsh_primary_monitor_on_right)
 
 xrandr --output "$PRIMARY" --primary
 if [[ "$ON_RIGHT" == "1" ]]; then
-    xrandr --output "$PRIMARY" --primary --left-of "$SECONDARY"
+    xrandr --output "$SECONDARY" --pos 0x0 --output "$PRIMARY" --primary --pos 1920x0
 else
-    xrandr --output "$PRIMARY" --primary --right-of "$SECONDARY"
+    xrandr --output "$PRIMARY" --pos 0x0 --output "$SECONDARY" --primary --pos 1920x0
 fi
