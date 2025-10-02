@@ -13,6 +13,13 @@
     "editor.cursorBlinking": "solid",
     "diffEditor.wordWrap": "off",
 
+    // MCP Servers
+    "chat.mcp.access": "all",
+    "chat.mcp.discovery.enabled": {
+        "cursor-global": true,         // ~/.cursor/mcp.json
+        "cursor-workspace": true       // .cursor/mcp.json
+    },
+
     // Explorer
     "explorer.compactFolders": false,
 
