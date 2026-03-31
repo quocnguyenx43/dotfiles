@@ -59,6 +59,7 @@ eval "$(fnm env --use-on-cd)"
 alias dkc-stop='docker stop $(docker ps -aq)'
 alias dkc-rm='docker rm $(docker ps -aq)'
 alias dkv-prune='docker volume prune -f'
+alias dup='docker ps -a --format "table {{.Names}}\t{{.Status}}" | sort -k3'
 
 # Kubernetes
 alias k='kubectl'
