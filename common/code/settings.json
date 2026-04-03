@@ -1,33 +1,36 @@
 {
-    // Editor
-    "editor.fontFamily": "monospace",
-    "editor.mouseWheelZoom": true,
-    "editor.tabSize": 4,
-    "editor.columnSelection": false,
-    "editor.comments.ignoreEmptyLines": false,
-    "editor.cursorBlinking": "solid",
-    "diffEditor.wordWrap": "off",
+  // Editor
+  "editor.fontFamily": "monospace",
+  "editor.mouseWheelZoom": true,
+  "editor.tabSize": 4,
+  "editor.columnSelection": false,
+  "editor.comments.ignoreEmptyLines": false,
+  "editor.cursorBlinking": "solid",
+  "diffEditor.wordWrap": "off",
 
-    // Cursor MCP Servers
-    "chat.mcp.access": "all",
-    "chat.mcp.discovery.enabled": {
-        "cursor-global": true,         // ~/.cursor/mcp.json
-        "cursor-workspace": true       // .cursor/mcp.json
-    },
+  // Cursor MCP Servers
+  "chat.mcp.access": "all",
+  "chat.mcp.discovery.enabled": {
+      "cursor-global": true,         // ~/.cursor/mcp.json
+      "cursor-workspace": true       // .cursor/mcp.json
+  },
 
-    // Explorer
-    "explorer.compactFolders": false,
-    "editor.formatOnSave": false,
-    "files.autoSave": "off",
+  // Explorer
+  "explorer.compactFolders": false,
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "never"
+  },
+  "files.autoSave": "no",
 
-    // Workbench
-    "workbench.colorTheme": "Default Dark Modern",
-    "workbench.activityBar.orientation": "vertical",
+  // Workbench
+  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.activityBar.orientation": "vertical",
 
-    // Others
-    "update.enableWindowsBackgroundUpdates": false,
-    "update.showReleaseNotes": false,
-    "workbench.iconTheme": "vscode-icons",
-    "makefile.configureOnOpen": true,
-    "explorer.confirmDragAndDrop": false
+  // Others
+  "update.enableWindowsBackgroundUpdates": false,
+  "update.showReleaseNotes": false,
+  "workbench.iconTheme": "vscode-icons",
+  "makefile.configureOnOpen": true,
+  "explorer.confirmDragAndDrop": false,
 }

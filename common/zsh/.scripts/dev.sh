@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Local binaries
+export PATH="/Users/quocnguyen/.local/bin:$PATH"
+
 # Linux
 if [[ "$OS" == "ubuntu" || "$OS" == "arch" ]]; then
     # Neovim
