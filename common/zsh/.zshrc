@@ -60,12 +60,21 @@ if [ -f "$ZSH_ALIAS" ]; then
 fi
 
 # Custom scripts
-SCRIPTS="$HOME/.scripts"
-for script in "$SCRIPTS"/*; do
-    if [ -f "$script" ]; then
-        source "$script"
-    fi
-done
+OS_SCRIPT="$HOME/.scripts/os.sh"
+DSV_SCRIPT="$HOME/.scripts/dsv.sh"
+DEV_SCRIPT="$HOME/.scripts/dev.sh"
+
+if [ -f "$OS_SCRIPT" ]; then
+    source "$OS_SCRIPT"
+fi
+
+if [ -f "$DSV_SCRIPT" ]; then
+    source "$DSV_SCRIPT"
+fi
+
+if [ -f "$DEV_SCRIPT" ]; then
+    source "$DEV_SCRIPT"
+fi
 
 tmux new-session -d -s "default"
 tmux new-session -d -s "projects"
