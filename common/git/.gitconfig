@@ -6,7 +6,7 @@
     user = quocnguyenx43
 
 [init]
-    defaultBranch = main
+    defaultBranch = master
 
 [color]
     ui = auto
