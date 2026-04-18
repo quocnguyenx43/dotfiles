@@ -51,19 +51,34 @@
             "ubuntu": ".config/sublime-text/Packages/User"
         },
         "cursor": {
-            "folder": "code",
+            "folder": "cursor/settings",
             "macos": "Library/Application Support/Cursor/User",
             "ubuntu": ".config/Cursor/User"
         },
         "antigravity": {
-            "folder": "code",
+            "folder": "antigravity/settings",
             "macos": "Library/Application Support/Antigravity/User",
             "ubuntu": ".config/Antigravity/User"
+        },
+        "cursor_mcp": {
+            "folder": "cursor/mcp",
+            "macos": ".cursor",
+            "ubuntu": ".cursor"
+        },
+        "antigravity_mcp": {
+            "folder": "antigravity/mcp",
+            "macos": ".gemini/antigravity/",
+            "ubuntu": ".gemini/antigravity/"
         },
         "claude": {
             "folder": "claude",
             "macos": ".claude",
             "ubuntu": ".claude"
+        },
+        "codex": {
+            "folder": "codex",
+            "macos": ".codex",
+            "ubuntu": ".codex"
         }
     },
     "macos": {

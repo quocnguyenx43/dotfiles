@@ -136,19 +136,22 @@
     - [cipher](https://github.com/campfirein/cipher)
     - [Mem0]
 
-### MCPs (local)
+### MCPs (remote server)
 - Context7
+- GitHub
+- HuggingFace
 - Memory/Search
 - Filesystem
 - Docker
-
-### MCPs (connectors/cloud-based)
-- GitHub
+- Notion
 
 ### Skills
 - `anthropic/feature-dev`
 - `anthropic/memory-bank`
 - `anthropic/frontend-design`
+
+### Dependent tools
+- `gh` <- Using for claude --autofix-pr
 
 ### Codebase Understanding
 - [CodeWiki](https://github.com/quocnguyenx43/CodeWiki)

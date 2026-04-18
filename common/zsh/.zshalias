@@ -143,6 +143,7 @@ alias atg='antigravity'
 alias dc='docker compose'
 alias lzd='lazydocker'
 alias lzg='lazygit'
+alias cld='claude'
 
 # Change directory
 alias dt='cd "$HOME/Desktop" && echo "$HOME/Desktop"'
