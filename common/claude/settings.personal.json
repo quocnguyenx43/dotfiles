@@ -1,3 +1,6 @@
 {
-    "apiKeyHelper": "source .env && echo $ANTHROPIC_API_KEY"
+    "apiKeyHelper": "source .env && echo $ANTHROPIC_API_KEY",
+    "env": {
+        "ENABLE_TOOL_SEARCH": ""
+    }
 }

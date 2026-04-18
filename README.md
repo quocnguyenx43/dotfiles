@@ -136,12 +136,19 @@
     - [cipher](https://github.com/campfirein/cipher)
     - [Mem0]
 
-### MCPs
+### MCPs (local)
 - Context7
 - Memory/Search
 - Filesystem
-- GitHub
 - Docker
+
+### MCPs (connectors/cloud-based)
+- GitHub
+
+### Skills
+- `anthropic/feature-dev`
+- `anthropic/memory-bank`
+- `anthropic/frontend-design`
 
 ### Codebase Understanding
 - [CodeWiki](https://github.com/quocnguyenx43/CodeWiki)
@@ -255,4 +262,5 @@ __Maintained by Quoc Nguyen__
 per-venv:
 - huggingface-cli (uv install tool hf)
 - vllm
-
+- brew install watch
+- brew install redis

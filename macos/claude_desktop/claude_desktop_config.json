@@ -6,9 +6,34 @@
         "-y",
         "@modelcontextprotocol/server-filesystem",
         "/Users/quocnguyen/Desktop",
-        "/Users/quocnguyen/Downloads"
+        "/Users/quocnguyen/Downloads",
+        "/Users/quocnguyen/qn/coding",
+        "/Users/quocnguyen/qn/lumin",
+        "/Users/quocnguyen/qn/notes"
       ],
-      "autoStart": true
+      "autoStart": true,
+      "enabled": true
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "autoStart": true,
+      "enabled": true
     }
+  },
+  "isUsingBuiltInNodeForMcp": true,
+  "preferences": {
+    "menuBarEnabled": false,
+    "quickEntryShortcut": "double-tap-option",
+    "launchPreviewPersistSession": true,
+    "coworkScheduledTasksEnabled": true,
+    "ccdScheduledTasksEnabled": true,
+    "sidebarMode": "chat",
+    "dockBounceEnabled": true,
+    "coworkWebSearchEnabled": true,
+    "keepAwakeEnabled": true
   }
 }
