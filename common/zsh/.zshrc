@@ -87,8 +87,9 @@ else
     echo "Secret script ($SECRET_SCRIPT) not found! Please create it."
 fi
 
-if grep -q "YOUR_GITHUB_PAT__UNSET" "~/.cursor/mcp.json"; then
-    echo "WARNING: YOUR_GITHUB_PAT__UNSET found in ~/.cursor/mcp.json. Please set it to your Github Personal Access Token."
+CURSOR_MCP_JSON="$HOME/.cursor/mcp.json"
+if [[ -f "$CURSOR_MCP_JSON" ]] && grep -q "YOUR_GITHUB_PAT__UNSET" "$CURSOR_MCP_JSON"; then
+    echo "WARNING: YOUR_GITHUB_PAT__UNSET found in $CURSOR_MCP_JSON. Please set it to your Github Personal Access Token."
 fi
 
 tmux new-session -d -s "default"
