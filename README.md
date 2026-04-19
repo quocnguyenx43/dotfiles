@@ -140,6 +140,7 @@
 - Context7
 - GitHub
 - HuggingFace
+- Playwright
 - Memory/Search
 - Filesystem
 - Docker
@@ -149,6 +150,9 @@
 - `anthropic/feature-dev`
 - `anthropic/memory-bank`
 - `anthropic/frontend-design`
+
+### Plugins
+- `claude-plugins-official/superpowers`
 
 ### Dependent tools
 - `gh` <- Using for claude --autofix-pr
