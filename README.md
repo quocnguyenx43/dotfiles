@@ -157,6 +157,10 @@
 ### Dependent tools
 - `gh` <- Using for claude --autofix-pr
 
+### Knowledge Graph
+- `uv tool install code-review-graph`
+- `claude-mem`
+
 ### Codebase Understanding
 - [CodeWiki](https://github.com/quocnguyenx43/CodeWiki)
     - Explore internal/public codebases

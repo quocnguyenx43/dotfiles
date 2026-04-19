@@ -63,7 +63,7 @@ fi
 OS_SCRIPT="$HOME/.scripts/os.sh"
 DSV_SCRIPT="$HOME/.scripts/dsv.sh"
 DEV_SCRIPT="$HOME/.scripts/dev.sh"
-SECRET_SCRIPT="$HOME/.scripts/secret.sh"
+SECRET_SCRIPT="$HOME/.scripts/secrets.sh"
 
 if [ -f "$OS_SCRIPT" ]; then
     source "$OS_SCRIPT"
@@ -81,10 +81,14 @@ if [ -f "$SECRET_SCRIPT" ]; then
     source "$SECRET_SCRIPT"
 
     if ! grep -q "GITHUB_PERSONAL_ACCESS_TOKEN" "$SECRET_SCRIPT"; then
-        echo "WARNING: GITHUB_PERSONAL_ACCESS_TOKEN not found in the secret script. Github MCP may not work."
+        echo "WARNING: GITHUB_PERSONAL_ACCESS_TOKEN not found in the secret script. Github MCP (Claude Code) may not work."
     fi
 else
     echo "Secret script ($SECRET_SCRIPT) not found! Please create it."
+fi
+
+if grep -q "YOUR_GITHUB_PAT__UNSET" "~/.cursor/mcp.json"; then
+    echo "WARNING: YOUR_GITHUB_PAT__UNSET found in ~/.cursor/mcp.json. Please set it to your Github Personal Access Token."
 fi
 
 tmux new-session -d -s "default"
