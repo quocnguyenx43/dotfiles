@@ -1,7 +1,8 @@
 #!/bin/sh
 
-# Params
-USER_NAME="quocnguyen-dsv"
+read -p "Enter your username: " USER_NAME
+
+echo "Username: $USER_NAME"
 
 # Ask for the administrator password upfront
 sudo -v
@@ -208,8 +209,8 @@ defaults write NSGlobalDomain AppleShowScrollBars -string "WhenScrolling"
 defaults write NSGlobalDomain NSWindowResizeTime -float 0.001
 
 # Expand save panel by default
-defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
-defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool false
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool false
 
 # Set language and text formats
 defaults write NSGlobalDomain AppleLanguages -array "en" "vi"

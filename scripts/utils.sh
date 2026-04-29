@@ -49,3 +49,42 @@ get_path_v2() {
 
 	jq -r ".\"$path\"" "$CONFIG_PATH"
 }
+
+# Render *.tpl files in <dir> in-place using envsubst, replacing each <name>.tpl
+# with <name> (the .tpl extension is stripped). Only substitutes vars listed in
+# $STATE_DIR/.env so unrelated $VARS in the file (e.g. $HOME in shell configs)
+# are left untouched.
+render_template_files() {
+	local dir="$1"
+	local env_file="${STATE_DIR}/.env"
+
+	[[ ! -d "$dir" ]] && return 0
+
+	# Quick exit if no .tpl files
+	if ! find "$dir" -type f -name '*.tpl' -print -quit | grep -q .; then
+		return 0
+	fi
+
+	if ! command -v envsubst >/dev/null 2>&1; then
+		echo "Warning: 'envsubst' not found, skipping template rendering in $dir"
+		echo "         Install: brew install gettext (macOS) | apt install gettext-base (Ubuntu)"
+		return 0
+	fi
+
+	# Build explicit var list from .env so envsubst only touches our vars
+	local var_list=""
+	if [[ -f "$env_file" ]]; then
+		var_list=$(grep -oE '^[A-Z_][A-Z_0-9]*' "$env_file" | awk '{printf "${%s} ", $0}')
+	fi
+
+	while IFS= read -r -d '' tpl; do
+		local out="${tpl%.tpl}"
+		if [[ -n "$var_list" ]]; then
+			envsubst "$var_list" <"$tpl" >"$out"
+		else
+			envsubst <"$tpl" >"$out"
+		fi
+		rm -f "$tpl"
+		echo "  ⟶ rendered: $(basename "$tpl") -> $(basename "$out")"
+	done < <(find "$dir" -type f -name '*.tpl' -print0)
+}

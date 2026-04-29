@@ -5,14 +5,16 @@ SHELL := /usr/bin/env bash
 all: install
 
 install:
-	chmod +x ./scripts/state.sh && . ./scripts/state.sh
-	chmod +x ./scripts/stow.sh && ./scripts/stow.sh
+	chmod +x ./scripts/init.sh ./scripts/state.sh ./scripts/stow.sh && \
+		. ./scripts/init.sh && \
+		. ./scripts/state.sh && \
+		. ./scripts/stow.sh
 	@if [ -d ./apps ]; then \
 		$(MAKE) -C ./apps install; \
 	fi
 
-os:
-	chmod +x ./scripts/os.sh && ./scripts/os.sh
+os-macos:
+	chmod +x ./macos/os.sh && ./macos/os.sh
 
 uninstall:
 	@if [ -d ./apps ]; then \

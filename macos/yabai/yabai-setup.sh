@@ -23,7 +23,7 @@ yabai_config() {
     yabai -m config menubar_opacity 1.0
 
     # Mouse
-    yabai -m config mouse_modifier alt
+    yabai -m config mouse_modifier fn
     yabai -m config mouse_follows_focus off
     yabai -m config focus_follows_mouse off
     yabai -m config mouse_action1 move      # move: hold alt + drag and drop left click

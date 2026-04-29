@@ -37,6 +37,18 @@ if [[ ! -f "$CONFIG_PATH" ]]; then
 	exit 1
 fi
 
+# Source vars collected by init.sh (so they're available for template rendering)
+ENV_FILE="$STATE_DIR/.env"
+if [[ -f "$ENV_FILE" ]]; then
+	set -a
+	# shellcheck disable=SC1090
+	source "$ENV_FILE"
+	set +a
+	echo "Sourced env vars from: $ENV_FILE"
+else
+	echo "Warning: $ENV_FILE not found - run scripts/init.sh first if you have templates"
+fi
+
 echo
 $SCRIPT_DIR/clean.sh && wait
 
@@ -85,8 +97,8 @@ process_section() {
 
 		# e.g. config_folder (value): common/state, common/code
 		# e.g. config_folder (full path):
-		# /Users/quocnguyen/qn/area/repos/dotfiles/common/state,
-		# /Users/quocnguyen/qn/area/repos/dotfiles/common/code
+		# $HOME/dotfiles/common/state,
+		# $HOME/dotfiles/common/code
 		local config_folder
 		local config_folder_full_path
 		config_folder=$section/$(jq -r ".\"$section\".\"$app\".folder" "$CONFIG_PATH")
@@ -109,11 +121,14 @@ process_section() {
 		echo "Target folder (value): $target_folder"
 
 		if [[ "$target_folder" == "null" ]]; then
+			echo "section: $section"
+			echo "app: $app"
+			echo "OS: $OS"
 			echo "Error: 'target_folder value is null'"
 			exit 1
 		fi
 
-		# e.g. target_folder (HOME path): /Users/quocnguyen/.ssh, /home/quocnguyen/.config/nvim, etc
+		# e.g. target_folder (HOME path): $HOME/.ssh, $HOME/.config/nvim, etc
 		local target_folder_home_path
 		target_folder_home_path="$HOME/$target_folder"
 		echo "Target folder (HOME path): $target_folder_home_path"
@@ -123,7 +138,7 @@ process_section() {
 
 		echo "----"
 
-		# e.g. target_folder_app (full path): /Users/quocnguyen/qn/area/repos/dotfiles/apps/.ssh
+		# e.g. target_folder_app (full path): $HOME/qn/area/repos/dotfiles/apps/.ssh
 		local target_folder_app
 		target_folder_app="$APPS_DIR/$target_folder"
 		echo "App folder: $target_folder_app"
@@ -142,6 +157,9 @@ process_section() {
 		if [[ -d "$config_folder_full_path" ]]; then
 			copy_all_files_and_folders_from_src_to_dst "$config_folder_full_path" "$target_folder_app"
 			echo "  → copied configs from $config_folder_full_path to $target_folder_app"
+
+			# Render any *.tpl files using vars from $STATE_DIR/.env
+			render_template_files "$target_folder_app"
 		else
 			echo "  (no local config folder: $config_folder_full_path)"
 		fi

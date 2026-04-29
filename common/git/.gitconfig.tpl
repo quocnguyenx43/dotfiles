@@ -1,9 +1,12 @@
+[core]
+    editor = vim
+
 [user]
-    email = quocnguyenx43@gmail.com
-    name = Quoc Nguyen
+    email = ${GIT_EMAIL}
+    name = ${GIT_NAME}
 
 [github]
-    user = quocnguyenx43
+    user = ${GITHUB_USER}
 
 [init]
     defaultBranch = master

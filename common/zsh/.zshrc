@@ -63,7 +63,7 @@ fi
 OS_SCRIPT="$HOME/.scripts/os.sh"
 DSV_SCRIPT="$HOME/.scripts/dsv.sh"
 DEV_SCRIPT="$HOME/.scripts/dev.sh"
-SECRET_SCRIPT="$HOME/.scripts/secrets.sh"
+CURSOR_MCP_JSON="$HOME/.cursor/mcp.json"
 
 if [ -f "$OS_SCRIPT" ]; then
     source "$OS_SCRIPT"
@@ -77,17 +77,6 @@ if [ -f "$DEV_SCRIPT" ]; then
     source "$DEV_SCRIPT"
 fi
 
-if [ -f "$SECRET_SCRIPT" ]; then
-    source "$SECRET_SCRIPT"
-
-    if ! grep -q "GITHUB_PERSONAL_ACCESS_TOKEN" "$SECRET_SCRIPT"; then
-        echo "WARNING: GITHUB_PERSONAL_ACCESS_TOKEN not found in the secret script. Github MCP (Claude Code) may not work."
-    fi
-else
-    echo "Secret script ($SECRET_SCRIPT) not found! Please create it."
-fi
-
-CURSOR_MCP_JSON="$HOME/.cursor/mcp.json"
 if [[ -f "$CURSOR_MCP_JSON" ]] && grep -q "YOUR_GITHUB_PAT__UNSET" "$CURSOR_MCP_JSON"; then
     echo "WARNING: YOUR_GITHUB_PAT__UNSET found in $CURSOR_MCP_JSON. Please set it to your Github Personal Access Token."
 fi

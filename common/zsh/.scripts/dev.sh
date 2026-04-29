@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Local binaries
-export PATH="/Users/quocnguyen/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Linux
 if [[ "$OS" == "ubuntu" || "$OS" == "arch" ]]; then
@@ -56,13 +56,18 @@ alias apyv="source ./.venv/bin/activate"        # Activate
 alias dpyv="deactivate"                         # Deactivate
 
 # NodeJS, fnm
-eval "$(fnm env --use-on-cd)"
+FNM_PATH="$HOME/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env --shell bash)"
+fi
 
 # Docker
 alias dkc-stop='docker stop $(docker ps -aq)'
 alias dkc-rm='docker rm $(docker ps -aq)'
 alias dkv-prune='docker volume prune -f'
 alias dup='docker ps -a --format "table {{.Names}}\t{{.Status}}" | sort -k3'
+alias per='pnpm exec nx run'
 
 # Kubernetes
 alias k='kubectl'

@@ -112,6 +112,7 @@
     - Claude-code web/desktop
 - [OpenAI Codex](https://platform.openai.com/docs/guides/code)
     - CLI Coding Agents
+- [Gwen Code](https://qwen.ai/qwencode)
 - [Jules](https://jules.ai/)
     - Web-based Coding Agent
     - CLI Coding Agent
@@ -132,6 +133,8 @@
 - [Antigravity Manager](https://github.com/lbjlaq/Antigravity-Manager)
 - [skills.sh](https://skills.sh)
 - [Antigravity Awesome Skills](https://github.com/sickn33/antigravity-awesome-skills)
+- [dsclca12/auto_reg]
+- [9Router]
 - Unified Memory Layer for Multiple Coding Agents:
     - [cipher](https://github.com/campfirein/cipher)
     - [Mem0]
@@ -153,6 +156,15 @@
 
 ### Plugins
 - `claude-plugins-official/superpowers`
+- `addyosmani/agent-skills`
+    - Skills: context-engineering/, debugging/, api-and-interface-design/
+- `everything-claude-code` (really good for build agents - Evaluation Driven Development)
+    - Rules: common, python, typescript
+    - Skills:
+        - eval-harness/, autonomous-loops/, iterative-retrieval/, continuous-learning-v2/
+        - cost-aware-llm-pipeline/, regex-vs-llm-structured-text/
+        - Coding (deterministic): frontend-patterns/, backend-patterns/, database-migrations/, deployment-patterns/
+- mvanhorn/last30days-skill -> Nice for news report
 
 ### Dependent tools
 - `gh` <- Using for claude --autofix-pr
@@ -160,6 +172,17 @@
 ### Knowledge Graph
 - `uv tool install code-review-graph`
 - `claude-mem`
+
+### Nice
+- `github/spec-kit`
+- `OpenSpec`
+- `CLI-Anything`
+- `huggingface-cli` (install as a tool)
+- `vllm` (install as a tool)
+
+### Agent
+- `DeerFlow`
+- `Harness`
 
 ### Codebase Understanding
 - [CodeWiki](https://github.com/quocnguyenx43/CodeWiki)
@@ -269,9 +292,3 @@ __Maintained by Quoc Nguyen__
 - GitHub: [@quocnguyenx43](https://github.com/quocnguyenx43/)
 - LinkedIn: [@quocnguyenx43](https://www.linkedin.com/in/quocnguyenx43/)
 - Email: [quocnguyenx43@gmail.com](mailto:{quocnguyenx43@gmail.com})
-
-per-venv:
-- huggingface-cli (uv install tool hf)
-- vllm
-- brew install watch
-- brew install redis
