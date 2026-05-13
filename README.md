@@ -184,6 +184,11 @@
 - `DeerFlow`
 - `Harness`
 
+### SaaS AI
+- `Devin AI`
+- `Viktor AI`
+- `Manus AI`
+
 ### Codebase Understanding
 - [CodeWiki](https://github.com/quocnguyenx43/CodeWiki)
     - Explore internal/public codebases
@@ -292,3 +297,4 @@ __Maintained by Quoc Nguyen__
 - GitHub: [@quocnguyenx43](https://github.com/quocnguyenx43/)
 - LinkedIn: [@quocnguyenx43](https://www.linkedin.com/in/quocnguyenx43/)
 - Email: [quocnguyenx43@gmail.com](mailto:{quocnguyenx43@gmail.com})
+
