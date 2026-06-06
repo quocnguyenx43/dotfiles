@@ -1,0 +1,37 @@
+# ------------------------
+
+# 9Router Configuration for Codex CLI
+model = "9r-gpt-5.5"
+model_provider = "9router"
+
+[model_providers.9router]
+name = "9Router"
+base_url = "http://127.0.0.1:20128/v1"
+wire_api = "responses"
+
+[agents.subagent]
+model = "9r-gpt-5.4"
+
+# ------------------------
+
+[mcp_servers.context7]
+args = ["-y", "@upstash/context7-mcp@latest"]
+command = "npx"
+enabled = true
+
+[mcp_servers.context7.env]
+PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/home/linuxbrew/.linuxbrew/bin"
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp", "--headless"]
+enabled = true
+
+[mcp_servers.playwright.env]
+PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/home/linuxbrew/.linuxbrew/bin"
+
+[mcp_servers.notion-lumin]
+url = "https://mcp.notion.com/mcp"
+
+[mcp_servers.notion-personal]
+url = "https://mcp.notion.com/mcp"

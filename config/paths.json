@@ -84,6 +84,11 @@
             "folder": "opencode-auth",
             "macos": ".local/share/opencode",
             "ubuntu": ".local/share/opencode"
+        },
+        "codex-9router": {
+            "folder": "codex-9router",
+            "macos": ".codex-9router",
+            "ubuntu": ".codex-9router"
         }
     },
     "macos": {

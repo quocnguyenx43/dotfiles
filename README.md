@@ -110,6 +110,15 @@ For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestr
 - [Codex](https://platform.openai.com/docs/guides/code)
     - `Desktop app`
     - `codex`
+- [OpenCode]
+
+### Proxy
+- [9Router]
+    - Combos:
+        - 9r-gpt-5.5: cx/gpt-5.5, cx/gpt-5.5-review
+        - 9r-gpt-5.4: cx/gpt-5.4, cx/gpt-5.4-review
+        - 9r-claude-opus: ag/claude-opus-4-6-thinking, ag/claude-sonnet-4-6, cx/gpt-5.5
+        - 9r-claude-sonnet: ag/claude-sonnet-4-6, ag/gemini-pro-agent
 
 ### Development Tools
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
@@ -199,7 +208,3 @@ Run in order:
 - GitHub: [@quocnguyenx43](https://github.com/quocnguyenx43/)
 - LinkedIn: [@quocnguyenx43](https://www.linkedin.com/in/quocnguyenx43/)
 - Email: [quocnguyenx43@gmail.com](mailto:quocnguyenx43@gmail.com)
-
-
-9Router
-OpenCodex

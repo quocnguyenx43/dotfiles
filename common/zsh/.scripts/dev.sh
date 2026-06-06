@@ -74,3 +74,17 @@ alias k='kubectl'
 alias kc='kubectl-convert'
 alias kind='kind'
 alias mkb='minikube'
+
+# 9router Codex
+codex() { CODEX_HOME="$HOME/.codex" command codex "$@"; }
+codex-9r() { mkdir -p "$HOME/.codex-9router" && CODEX_HOME="$HOME/.codex-9router" command codex "$@"; }
+
+# 9router Claude
+claude-9r() {
+    ANTHROPIC_BASE_URL="http://127.0.0.1:20128/v1" \
+    ANTHROPIC_AUTH_TOKEN="sk_9router" \
+    ANTHROPIC_DEFAULT_OPUS_MODEL="9r-claude-opus" \
+    ANTHROPIC_DEFAULT_SONNET_MODEL="9r-claude-sonnet" \
+    ANTHROPIC_DEFAULT_HAIKU_MODEL="9r-claude-sonnet" \
+    command claude "$@"
+}
