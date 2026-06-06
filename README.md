@@ -110,6 +110,7 @@ For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestr
 - [Codex](https://platform.openai.com/docs/guides/code)
     - `Desktop app`
     - `codex`
+- [GeminiCLI] / [AntigravityCLI]
 - [OpenCode]
 
 ### Proxy

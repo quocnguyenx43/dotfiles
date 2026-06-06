@@ -62,8 +62,8 @@
         },
         "antigravity_mcp": {
             "folder": "antigravity/mcp",
-            "macos": ".gemini/antigravity/",
-            "ubuntu": ".gemini/antigravity/"
+            "macos": ".gemini/config",
+            "ubuntu": ".gemini/config"
         },
         "claude": {
             "folder": "claude",
