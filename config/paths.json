@@ -74,6 +74,16 @@
             "folder": "codex",
             "macos": ".codex",
             "ubuntu": ".codex"
+        },
+        "opencode": {
+            "folder": "opencode",
+            "macos": ".config/opencode",
+            "ubuntu": ".config/opencode"
+        },
+        "opencode-auth": {
+            "folder": "opencode-auth",
+            "macos": ".local/share/opencode",
+            "ubuntu": ".local/share/opencode"
         }
     },
     "macos": {
