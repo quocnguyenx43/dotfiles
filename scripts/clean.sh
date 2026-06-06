@@ -16,7 +16,6 @@ UBUNTU_DIR=$(get_clean_absolute_path "$SCRIPT_DIR/../ubuntu")
 MACOS_DIR=$(get_clean_absolute_path "$SCRIPT_DIR/../macos")
 APPS_DIR=$(get_clean_absolute_path "$SCRIPT_DIR/../apps")
 CONFIG_PATH=$(get_clean_absolute_path "$SCRIPT_DIR/../config")/paths.json
-SECRET_PATH=$(get_clean_absolute_path "$SCRIPT_DIR/../config")/secrets.json
 
 echo "Script directory: $SCRIPT_DIR"
 echo "State directory: $STATE_DIR"
@@ -25,7 +24,6 @@ echo "Ubuntu directory: $UBUNTU_DIR"
 echo "MacOS directory: $MACOS_DIR"
 echo "Apps directory: $APPS_DIR"
 echo "Config file path: $CONFIG_PATH"
-echo "Secret file path: $SECRET_PATH"
 
 echo "----------------------------"
 echo "Running cleaning script..."

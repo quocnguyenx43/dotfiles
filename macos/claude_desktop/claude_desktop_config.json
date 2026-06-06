@@ -22,6 +22,12 @@
       ],
       "autoStart": true,
       "enabled": true
+    },
+    "mcp-search": {
+      "command": "node",
+      "args": [
+        "/Users/quocnguyen/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs"
+      ]
     }
   },
   "isUsingBuiltInNodeForMcp": true,

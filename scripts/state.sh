@@ -16,7 +16,6 @@ UBUNTU_DIR=$(get_clean_absolute_path "$SCRIPT_DIR/../ubuntu")
 MACOS_DIR=$(get_clean_absolute_path "$SCRIPT_DIR/../macos")
 APPS_DIR=$(get_clean_absolute_path "$SCRIPT_DIR/../apps")
 CONFIG_PATH=$(get_clean_absolute_path "$SCRIPT_DIR/../config")/paths.json
-SECRET_PATH=$(get_clean_absolute_path "$SCRIPT_DIR/../config")/secrets.json
 
 echo "Script directory: $SCRIPT_DIR"
 echo "State directory: $STATE_DIR"
@@ -25,7 +24,6 @@ echo "Ubuntu directory: $UBUNTU_DIR"
 echo "MacOS directory: $MACOS_DIR"
 echo "Apps directory: $APPS_DIR"
 echo "Config file path: $CONFIG_PATH"
-echo "Secret file path: $SECRET_PATH"
 
 echo "----------------------------"
 echo "Running state script..."
@@ -36,7 +34,8 @@ make_dir_if_not_exists "$STATE_DIR"
 
 OS_FILE="$STATE_DIR/.zsh_os"
 OS_VERSION_FILE="$STATE_DIR/.zsh_os_version"
-ARCH_FILE="$STATE_DIR/.zsh_arch"
+OS_ARCH_FILE="$STATE_DIR/.zsh_os_arch"
+PC_TYPE_FILE="$STATE_DIR/.zsh_pc_type"
 
 # Helpers
 
@@ -61,24 +60,24 @@ load_var() {
 detect_macos() {
 	OS="macos"
 	OS_VERSION=$(sw_vers -productVersion)
-	ARCH=$(uname -m)
+	OS_ARCH=$(uname -m)
 
-	[[ "$ARCH" == "arm64" ]] && ARCH="arm64" || ARCH="amd64"
+	[[ "$OS_ARCH" == "arm64" ]] && OS_ARCH="arm64" || OS_ARCH="amd64"
 }
 
 detect_ubuntu() {
 	OS="ubuntu"
 	OS_VERSION=$(lsb_release -rs)
-	ARCH=$(uname -m)
+	OS_ARCH=$(uname -m)
 
-	[[ "$ARCH" == "aarch64" ]] && ARCH="arm64" || ARCH="amd64"
+	[[ "$OS_ARCH" == "aarch64" ]] && OS_ARCH="arm64" || OS_ARCH="amd64"
 }
 
 get_os_info() {
-	if [[ -f "$OS_FILE" && -f "$OS_VERSION_FILE" && -f "$ARCH_FILE" ]]; then
+	if [[ -f "$OS_FILE" && -f "$OS_VERSION_FILE" && -f "$OS_ARCH_FILE" ]]; then
 		OS=$(load_var "$OS_FILE")
 		OS_VERSION=$(load_var "$OS_VERSION_FILE")
-		ARCH=$(load_var "$ARCH_FILE")
+		OS_ARCH=$(load_var "$OS_ARCH_FILE")
 		return
 	fi
 
@@ -102,16 +101,52 @@ get_os_info() {
 
 	save_var "$OS" "$OS_FILE"
 	save_var "$OS_VERSION" "$OS_VERSION_FILE"
-	save_var "$ARCH" "$ARCH_FILE"
+	save_var "$OS_ARCH" "$OS_ARCH_FILE"
+}
+
+# PC type selection (WORK / PERSONAL).
+# Interactive: 1 -> WORK, 2 -> PERSONAL. Empty input (just Enter) -> PERSONAL.
+# Any other value is rejected and re-prompted. Falls back to PERSONAL when no TTY.
+get_pc_type() {
+	if [[ -f "$PC_TYPE_FILE" ]]; then
+		PC_TYPE=$(load_var "$PC_TYPE_FILE")
+		return
+	fi
+
+	local choice
+	while true; do
+		printf "Select PC type — 1) WORK  2) PERSONAL [default: 2/PERSONAL]: "
+		if ! read -r choice </dev/tty 2>/dev/null; then
+			choice=""
+		fi
+
+		case "$choice" in
+		1)
+			PC_TYPE="WORK"
+			break
+			;;
+		2 | "")
+			PC_TYPE="PERSONAL"
+			break
+			;;
+		*)
+			echo "Invalid input '$choice'. Enter 1 (WORK) or 2 (PERSONAL), or press Enter for PERSONAL."
+			;;
+		esac
+	done
+
+	save_var "$PC_TYPE" "$PC_TYPE_FILE"
 }
 
 # Run
 clear_state_dir
 get_os_info
+get_pc_type
 
 echo "OS          = $OS"
 echo "OS_VERSION  = $OS_VERSION"
-echo "ARCH        = $ARCH"
+echo "OS_ARCH     = $OS_ARCH"
+echo "PC_TYPE     = $PC_TYPE"
 echo "STATE_DIR   = $STATE_DIR"
 
-export OS OS_VERSION ARCH STATE_DIR
+export OS OS_VERSION OS_ARCH PC_TYPE STATE_DIR

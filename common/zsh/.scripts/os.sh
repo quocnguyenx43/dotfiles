@@ -2,17 +2,17 @@
 
 # Bin paths
 if [[ "$OS" == "macos" ]]; then
-    if [[ "$ARCH" == "arm64" ]]; then
+    if [[ "$OS_ARCH" == "arm64" ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"
         export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/opt/python@3/bin:$PATH"
-        CODE_BIN="/opt/homebrew/bin/code"
-    elif [[ "$ARCH" == "amd64" ]]; then
+        CODE_BIN="/opt/homebrew/bin/cursor"
+    elif [[ "$OS_ARCH" == "amd64" ]]; then
         export PATH="/usr/local/bin:/usr/local/sbin:$PATH"
-        CODE_BIN="/usr/local/bin/code"
+        CODE_BIN="/usr/local/bin/cursor"
     fi
 elif [[ "$OS" == "ubuntu" || "$OS" == "arch" ]]; then
     export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:$PATH"
-    CODE_BIN="/usr/bin/code"
+    CODE_BIN="/usr/bin/cursor"
 else
     echo "Unsupported OS: $OS"
     exit 1
@@ -25,7 +25,7 @@ export EDITOR="$CODE_BIN"
 case "$OS" in
     ubuntu)
         # APT (Ubuntu/Debian)
-        crm_func() {
+        pkg_clean() {
             echo "Purging package via APT..."
             sudo apt-get remove --auto-remove --purge "$1"
             sudo apt-get clean
@@ -35,7 +35,7 @@ case "$OS" in
         
     arch)
         # PACMAN (Arch Linux)
-        crm_func() {
+        pkg_clean() {
             echo "Removing package via Pacman (Recursive + Configs)..."
             # -R: Remove, -n: No backups, -s: Recursive deps
             sudo pacman -Rns "$1"
@@ -44,7 +44,7 @@ case "$OS" in
         
     macos)
         # HOMEBREW (macOS)
-        crm_func() {
+        pkg_clean() {
             echo "Uninstalling package via Homebrew..."
             brew uninstall --force "$1"
             brew cleanup
@@ -52,9 +52,11 @@ case "$OS" in
         ;;
         
     *)
-        crm_func() {
+        pkg_clean() {
             echo "Error: Unknown OS '$OS' for crm command."
         }
         ;;
 esac
-alias crm="crm_func"
+
+# Aliases
+alias pkg_clean="pkg_clean"

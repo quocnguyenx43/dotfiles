@@ -50,13 +50,60 @@ get_path_v2() {
 	jq -r ".\"$path\"" "$CONFIG_PATH"
 }
 
+# Resolve profile overlays (WORK / PERSONAL) in <dir> in-place.
+# A file carrying a `.work` / `.personal` dot-segment is profile-specific. The tag
+# is stripped to get the base name and the active profile ($PC_TYPE) wins. The tag
+# may sit before an extension OR be the trailing segment (files with no extension):
+#   settings.json          (base / shared)
+#   settings.work.json     -> becomes settings.json   when PC_TYPE=WORK
+#   settings.personal.json -> becomes settings.json   when PC_TYPE=PERSONAL
+#   config.work            -> becomes config           when PC_TYPE=WORK
+#   config.personal        -> becomes config           when PC_TYPE=PERSONAL
+# Inactive overlays are dropped. This runs BEFORE template rendering, so it works
+# for *.tpl too (e.g. mcp.json.tpl base + mcp.json.work.tpl override).
+apply_profile_overlays() {
+	local dir="$1"
+
+	[[ ! -d "$dir" ]] && return 0
+
+	local profile_lc
+	profile_lc=$(printf '%s' "${PC_TYPE:-PERSONAL}" | tr '[:upper:]' '[:lower:]')
+
+	while IFS= read -r -d '' overlay; do
+		local fname dir_of name_profile base_name base
+		fname=$(basename "$overlay")
+		dir_of=$(dirname "$overlay")
+
+		case "$fname" in
+		*.work.* | *.work) name_profile="work" ;;
+		*.personal.* | *.personal) name_profile="personal" ;;
+		*) continue ;;
+		esac
+
+		# base = filename with the ".<profile>" tag removed (middle or trailing).
+		if [[ "$fname" == *".${name_profile}" ]]; then
+			base_name="${fname%.${name_profile}}"
+		else
+			base_name="${fname/.${name_profile}./.}"
+		fi
+		base="$dir_of/$base_name"
+
+		if [[ "$name_profile" == "$profile_lc" ]]; then
+			mv -f "$overlay" "$base"
+			echo "  ⟶ profile[$profile_lc]: $fname -> $base_name"
+		else
+			rm -f "$overlay"
+			echo "  ⟶ profile[$profile_lc]: dropped $fname"
+		fi
+	done < <(find "$dir" -type f \( -name '*.work.*' -o -name '*.work' -o -name '*.personal.*' -o -name '*.personal' \) -print0)
+}
+
 # Render *.tpl files in <dir> in-place using envsubst, replacing each <name>.tpl
-# with <name> (the .tpl extension is stripped). Only substitutes vars listed in
-# $STATE_DIR/.env so unrelated $VARS in the file (e.g. $HOME in shell configs)
-# are left untouched.
+# with <name> (the .tpl extension is stripped). Only substitutes the vars in the
+# explicit allow-list ($TPL_VARS, built by stow.sh from keys/.env.encrypted) so
+# unrelated $VARS in the file (e.g. $HOME in shell configs) are left untouched.
 render_template_files() {
 	local dir="$1"
-	local env_file="${STATE_DIR}/.env"
 
 	[[ ! -d "$dir" ]] && return 0
 
@@ -71,11 +118,7 @@ render_template_files() {
 		return 0
 	fi
 
-	# Build explicit var list from .env so envsubst only touches our vars
-	local var_list=""
-	if [[ -f "$env_file" ]]; then
-		var_list=$(grep -oE '^[A-Z_][A-Z_0-9]*' "$env_file" | awk '{printf "${%s} ", $0}')
-	fi
+	local var_list="${TPL_VARS:-}"
 
 	while IFS= read -r -d '' tpl; do
 		local out="${tpl%.tpl}"

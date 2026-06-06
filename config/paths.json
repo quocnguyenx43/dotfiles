@@ -30,11 +30,6 @@
             "macos": ".ssh",
             "ubuntu": ".ssh"
         },
-        "wezterm": {
-            "folder": "wezterm",
-            "macos": "",
-            "ubuntu": ""
-        },
         "yazi": {
             "folder": "yazi",
             "macos": ".config/yazi",

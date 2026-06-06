@@ -61,7 +61,7 @@ fi
 
 # Custom scripts
 OS_SCRIPT="$HOME/.scripts/os.sh"
-DSV_SCRIPT="$HOME/.scripts/dsv.sh"
+WORK_SCRIPT="$HOME/.scripts/work.sh"
 DEV_SCRIPT="$HOME/.scripts/dev.sh"
 CURSOR_MCP_JSON="$HOME/.cursor/mcp.json"
 
@@ -69,16 +69,12 @@ if [ -f "$OS_SCRIPT" ]; then
     source "$OS_SCRIPT"
 fi
 
-if [ -f "$DSV_SCRIPT" ]; then
-    source "$DSV_SCRIPT"
-fi
-
 if [ -f "$DEV_SCRIPT" ]; then
     source "$DEV_SCRIPT"
 fi
 
-if [[ -f "$CURSOR_MCP_JSON" ]] && grep -q "YOUR_GITHUB_PAT__UNSET" "$CURSOR_MCP_JSON"; then
-    echo "WARNING: YOUR_GITHUB_PAT__UNSET found in $CURSOR_MCP_JSON. Please set it to your Github Personal Access Token."
+if [[ "$PC_TYPE" == "WORK" && -f "$WORK_SCRIPT" ]]; then
+    source "$WORK_SCRIPT"
 fi
 
 tmux new-session -d -s "default"

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Reveal secrets: decrypt .env.encrypted -> .env (plaintext, gitignored) so
+# tools can read them / you can inspect values.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+if ! command -v dotenvx >/dev/null 2>&1; then
+  echo "error: dotenvx not found. Install it:" >&2
+  echo "  brew install dotenvx/brew/dotenvx   # or: npm i -g @dotenvx/dotenvx" >&2
+  exit 1
+fi
+
+if [ ! -f .env.encrypted ]; then
+  echo "error: .env.encrypted not found." >&2
+  exit 1
+fi
+
+if [ ! -f .env.keys ]; then
+  echo "error: .env.keys not found — cannot decrypt." >&2
+  echo "  This file is private and never committed; copy it from your secure backup." >&2
+  exit 1
+fi
+
+dotenvx decrypt -f .env.encrypted -fk .env.keys --stdout > .env
+
+echo "✓ Decrypted to .env (plaintext, gitignored)."

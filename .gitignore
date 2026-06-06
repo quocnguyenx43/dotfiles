@@ -1,4 +1,3 @@
-**/.DS_Store
 common/ssh/authorized_keys
 common/ssh/id_*
 common/ssh/known_*
@@ -8,3 +7,19 @@ apps/*
 !apps/Makefile
 !apps/.stowrc
 /bin/
+
+# Plaintext secrets — never commit these
+.env
+.env.keys
+.env.*.local
+
+# macOS cruft
+.DS_Store
+**/.DS_Store
+
+# Safe to commit (encrypted at rest):
+#   .env.encrypted   -> public-key encrypted, decryptable only with .env.keys
+#   .env.example     -> placeholder template
+
+# Python
+__pycache__/

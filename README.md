@@ -1,5 +1,9 @@
 # quocnguyen's dotfiles
 
+My personal dotfiles for macOS and Arch Linux. This README documents the stack I **actively use** and how it is set up.
+
+For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestrators, etc.), see [`AI-TOOLBOX.md`](./AI-TOOLBOX.md).
+
 ## Fonts
 - [JetBrains Mono & JetBrains Mono NL (no ligatures)](https://github.com/podkovyrin/JetBrainsMono/blob/feature/no-ligatures-1-0-3/no-ligatures/JetBrainsMonoNL-Medium.ttf)
     - Used by WezTerm and iTerm2
@@ -100,11 +104,25 @@
 - [Cursor](https://www.cursor.so/)
     - Cursor Coding Agent
 - [Visual Studio Code](https://code.visualstudio.com/)
-    - GitHub Copilot
 - [Xcode](https://developer.apple.com/xcode/)
     - macOS-only
 - [PyCharm](https://www.jetbrains.com/pycharm/)
 - [Neovim](https://neovim.io/)
+- [OpenCode]
+- [CLI Coding Agent]
+- [Gemini CLI]
+- [Antigravity CLI]
+
+### Other (worth knowing, do not use)
+- Devin
+- Lovable
+- [GitHub Copilot]
+- [Aider]
+- [Cline]
+- [RooCode]
+- [Windsuft]
+- [Zed]
+
 
 ### AI & Coding Agents
 - [Claude](https://www.anthropic.com/products/claude)
@@ -128,16 +146,38 @@
 - ClaudeBar (MacOS)
 - CodexBar
 - meterbar
+- https://github.com/ntd4996/agentpet
 
 ### Agents
 - [Antigravity Manager](https://github.com/lbjlaq/Antigravity-Manager)
 - [skills.sh](https://skills.sh)
 - [Antigravity Awesome Skills](https://github.com/sickn33/antigravity-awesome-skills)
-- [dsclca12/auto_reg]
-- [9Router]
 - Unified Memory Layer for Multiple Coding Agents:
     - [cipher](https://github.com/campfirein/cipher)
     - [Mem0]
+- [dsclca12/auto_reg]
+- [asz798838958/aBaiAutoplus]
+
+### Orchestrator
+
+#### Managers
+superset.sh
+vibe-kanban
+Conductor
+cmux
+
+#### Coordinators
+ClaudeFlow (Ruflo)
+
+### Proxies
+
+- [CLIProxyAPI]
+- [9Router]
+- [rtk]
+
+### Less token
+
+- [caveman]
 
 ### MCPs (remote server)
 - Context7
@@ -185,7 +225,6 @@
 - `Harness`
 
 ### SaaS AI
-- `Devin AI`
 - `Viktor AI`
 - `Manus AI`
 
@@ -280,9 +319,34 @@ To add a new tool:
 ### Run in order:
 
 - `scripts/state.sh` — detect and save machine type.
-- `scripts/stow.sh` — apply configs based on `config/paths.json`.
+- `scripts/stow.sh` — apply configs based on `config/paths.json`, inject vars, render templates.
 - `scripts/clean.sh` — cleanup generated folders.
 - `scripts/utils.sh` - used by other scripts.
+
+## Secrets & template rendering
+
+Configs that need a per-user value (git identity, MCP tokens, …) are checked in as `*.tpl`
+files with `${VAR}` placeholders (e.g. `common/cursor/mcp/mcp.json.tpl`,
+`common/git/.gitconfig.tpl`). At stow time `scripts/stow.sh` substitutes the placeholders
+with `envsubst` and drops the `.tpl` suffix.
+
+**`keys/.env.encrypted` is the single source of truth** for every template var
+(`GIT_EMAIL`, `GIT_NAME`, `GITHUB_USER`, `GITHUB_PAT`, future API keys…). It is encrypted
+with [dotenvx](https://dotenvx.com) so it's safe to commit. `stow.sh` decrypts it **on the
+fly** straight into its process env (no plaintext file on disk) using the private
+`keys/.env.keys`.
+
+Workflow:
+
+1. Put real values in `keys/.env.encrypted`, then `make encrypt` (encrypts in place).
+2. Commit `keys/.env.encrypted`. Keep `keys/.env.keys` private (gitignored) — copy it
+   to other machines out of band.
+3. `make install` runs state → stow and renders everything.
+
+On a machine without `keys/.env.keys`, vars can't be decrypted, so each one falls back to a
+`YOUR_<NAME>__UNSET` sentinel (the shell prints a warning instead of leaking a broken
+`${VAR}` into the config). `make decrypt` materializes `keys/.env` plaintext only when you
+explicitly want to inspect values.
 
 ## Archived
 

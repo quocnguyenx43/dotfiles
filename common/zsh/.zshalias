@@ -144,6 +144,7 @@ alias dc='docker compose'
 alias lzd='lazydocker'
 alias lzg='lazygit'
 alias cld='claude'
+alias cdx='codex'
 
 # Change directory
 alias dt='cd "$HOME/Desktop" && echo "$HOME/Desktop"'
