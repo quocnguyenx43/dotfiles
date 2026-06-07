@@ -28,6 +28,13 @@
       "args": [
         "/Users/quocnguyen/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs"
       ]
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@brave/brave-search-mcp-server", "--transport", "http"],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      }
     }
   },
   "isUsingBuiltInNodeForMcp": true,

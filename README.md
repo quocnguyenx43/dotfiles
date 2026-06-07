@@ -100,7 +100,7 @@ For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestr
 ## Desktop Applications
 
 ### Code Editors & IDEs
-- [Antigravity](https://www.antigravity.google/) — with Antigravity coding agent
+- [AntigravityIDE](https://www.antigravity.google/) — with Antigravity coding agent
 - [Cursor](https://www.cursor.so/) — with Cursor coding agent
 
 ### Coding Agents
