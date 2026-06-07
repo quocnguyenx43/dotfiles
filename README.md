@@ -113,6 +113,46 @@ For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestr
 - [GeminiCLI] / [AntigravityCLI]
 - [OpenCode]
 
+### MCPs
+- [Context7]
+- [GitHub]
+- [Playwright]
+- [Notion]
+- [Filesystem]
+- [Docker]
+- [HuggingFaceMCP]
+- [Exa]
+- [MongoDBMCP]
+- [ClickhouseMCP]
+- [LangfuseMCP]
+- [DatadogMCP]
+- [LinearMCP]
+- [SlackMCP]
+
+### Agent Tools
+- [yt-dlp]
+
+### Agent Orchestration
+- [superset.sh]
+- [vibe-kanban]
+
+### Agent Memory
+- [claude-mem]: automatic memory layer
+- Alternatives: ByteRover CLI (structured memory), Ruflo memory (Harness, more than just a memory)
+
+### Agent Harness Manager
+- `npx skills ls` (skills.sh)
+- `npx -y -p ecc-universal@latest ecc` (everything-claude-code)
+
+### Agent Harness
+- [claude-plugins-official/superpowers]
+- [Fission-AI/OpenSpec]
+- [github/spec-kit]
+- [everything-claude-code]: `eval-harness/`, `autonomous-loops/`, `iterative-retrieval/`, `continuous-learning-v2/`, `cost-aware-llm-pipeline/`, `regex-vs-llm-structured-text/`
+- [mvanhorn/last30days-skill]
+- [vercel-labs/skills]
+    - `find-skills`
+
 ### Proxy
 - [9Router]
     - Combos:
@@ -120,6 +160,11 @@ For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestr
         - 9r-gpt-5.4: cx/gpt-5.4, cx/gpt-5.4-review
         - 9r-claude-opus: ag/claude-opus-4-6-thinking, ag/claude-sonnet-4-6, cx/gpt-5.5
         - 9r-claude-sonnet: ag/claude-sonnet-4-6, ag/gemini-pro-agent
+
+### Agent Menubar
+- [ClaudeBar]
+- [CodexBar]
+- [AgentPet]
 
 ### Development Tools
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
