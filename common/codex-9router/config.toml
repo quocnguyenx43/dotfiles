@@ -35,3 +35,35 @@ url = "https://mcp.notion.com/mcp"
 
 [mcp_servers.notion-personal]
 url = "https://mcp.notion.com/mcp"
+
+[marketplaces.openai-bundled]
+last_updated = "2026-06-07T07:27:20Z"
+source_type = "local"
+source = "/Users/quocnguyen/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[plugins."linear@openai-curated"]
+enabled = true
+
+[plugins."sites@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[plugins."slack@openai-curated"]
+enabled = true
+
+[plugins."notion@openai-curated"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[desktop]
+default-service-tier = "fast"
+
+[features]
+js_repl = false

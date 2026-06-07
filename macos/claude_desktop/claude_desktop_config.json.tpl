@@ -9,7 +9,8 @@
         "/Users/quocnguyen/Downloads",
         "/Users/quocnguyen/qn/coding",
         "/Users/quocnguyen/qn/lumin",
-        "/Users/quocnguyen/qn/notes"
+        "/Users/quocnguyen/qn/dsv",
+        "/Users/quocnguyen/qn/vaults"
       ],
       "autoStart": true,
       "enabled": true
@@ -31,7 +32,7 @@
     },
     "brave-search": {
       "command": "npx",
-      "args": ["-y", "@brave/brave-search-mcp-server", "--transport", "http"],
+      "args": ["-y", "@brave/brave-search-mcp-server", "--transport", "stdio"],
       "env": {
         "BRAVE_API_KEY": "${BRAVE_API_KEY}"
       }
