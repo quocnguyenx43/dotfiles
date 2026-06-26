@@ -87,6 +87,10 @@ function global_find() {
 }
 alias gfind="global_find"
 
+# Git
+alias gs='git status -s'
+alias gst='git stash'
+
 # Compressing a folder in .targz
 function targz() {
     local tmpFile="${@%/}.tar";
