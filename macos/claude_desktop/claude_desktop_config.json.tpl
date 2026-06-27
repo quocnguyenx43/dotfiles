@@ -7,10 +7,7 @@
         "@modelcontextprotocol/server-filesystem",
         "/Users/quocnguyen/Desktop",
         "/Users/quocnguyen/Downloads",
-        "/Users/quocnguyen/qn/coding",
-        "/Users/quocnguyen/qn/lumin",
-        "/Users/quocnguyen/qn/dsv",
-        "/Users/quocnguyen/qn/vaults"
+        "/Users/quocnguyen/qn"
       ],
       "autoStart": true,
       "enabled": true

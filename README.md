@@ -39,7 +39,7 @@ For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestr
 | `bat` | `cat` with syntax highlighting |
 | `jq` | JSON processor |
 | `yq` | YAML processor |
-| `neofetch` | System info |
+| `fastfetch` | System info |
 | `htop` | Process viewer |
 | `ffmpeg` | Media processing |
 | `imagemagick` | Image processing |
@@ -94,7 +94,7 @@ For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestr
     - `bq` (BigQuery)
     - `aws-cli` (AWS)
     - `rclone`
-- **Others**
+- **Others _(optinal)_**
     - `pre-commit` (with [`sqlfmt`](https://github.com/tconbeer/sqlfmt) as an example hook)
 
 ## Desktop Applications

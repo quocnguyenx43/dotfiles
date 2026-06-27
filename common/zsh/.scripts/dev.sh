@@ -16,6 +16,12 @@ if [[ "$OS" == "ubuntu" || "$OS" == "arch" ]]; then
     # Coursier
     export PATH="$PATH:$HOME/.local/share/coursier/bin"
 elif [[ "$OS" == "macos" ]]; then
+    # Brew binaries
+    export PATH="$(brew --prefix)/opt/curl/bin:$PATH"
+    export PATH="$(brew --prefix)/opt/git/bin:$PATH"
+    export PATH="$(brew --prefix)/opt/openssh/bin:$PATH"
+    export PATH="$(brew --prefix)/opt/make/libexec/gnubin:$PATH" # Using GNU binaries
+
     # Antigravity
     export PATH="$PATH:$HOME/.antigravity/antigravity/bin"
 

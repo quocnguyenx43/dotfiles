@@ -77,6 +77,8 @@ if [[ "$PC_TYPE" == "WORK" && -f "$WORK_SCRIPT" ]]; then
     source "$WORK_SCRIPT"
 fi
 
-tmux new-session -d -s "default"
-tmux new-session -d -s "projects"
-tmux new-session -d -s "coding"
+for session in "default" "projects" "coding"; do
+    tmux has-session -t "$session" 2>/dev/null || tmux new-session -d -s "$session"
+done
+
+echo "👋 Quoc Nguyen happily tmuxing..."
