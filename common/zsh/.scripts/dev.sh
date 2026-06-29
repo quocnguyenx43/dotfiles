@@ -70,7 +70,9 @@ if [[ -n "$ZSH_VERSION" ]]; then
     _local_venv_deactivate() {
         [[ -z "$VIRTUAL_ENV" ]] && return 0
 
-        echo "deactivate $VIRTUAL_ENV"
+        local python_version
+        python_version=$("$VIRTUAL_ENV/bin/python" --version 2>/dev/null)
+        print -P "Deactivating Python %F{cyan}v${python_version#Python }%f ($VIRTUAL_ENV)"
 
         if typeset -f deactivate > /dev/null; then
             deactivate 2>/dev/null
@@ -95,7 +97,9 @@ if [[ -n "$ZSH_VERSION" ]]; then
         fi
 
         if [[ -f "$activate_script" && "$VIRTUAL_ENV" != "$local_venv" ]]; then
-            echo "source $activate_script"
+            local python_version
+            python_version=$("$local_venv/bin/python" --version 2>/dev/null)
+            print -P "Using Python %F{cyan}v${python_version#Python }%f ($local_venv)"
             source "$activate_script"
         fi
     }
