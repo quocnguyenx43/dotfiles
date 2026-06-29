@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# --- 1. Environment ---
+
 # Local binaries
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -32,6 +34,8 @@ fi
 # # JVM (via Coursier)
 # cs java --jvm temurin:17 --env
 
+# --- 2. Python ---
+
 # Python
 PYTHON_DEFAULT_VER="3.12"
 function create_virtual_python_environment() {
@@ -61,12 +65,57 @@ alias cpyv="create_virtual_python_environment"  # Create (usage: cpyv or cpyv uv
 alias apyv="source ./.venv/bin/activate"        # Activate
 alias dpyv="deactivate"                         # Deactivate
 
+# Auto-activate only $PWD/.venv (never parent/sibling/other project venvs)
+if [[ -n "$ZSH_VERSION" ]]; then
+    _local_venv_deactivate() {
+        [[ -z "$VIRTUAL_ENV" ]] && return 0
+
+        echo "deactivate $VIRTUAL_ENV"
+
+        if typeset -f deactivate > /dev/null; then
+            deactivate 2>/dev/null
+            return 0
+        fi
+
+        # Cursor can inject VIRTUAL_ENV without sourcing activate
+        local venv_bin="$VIRTUAL_ENV/bin"
+        export PATH="${PATH//:$venv_bin/}"
+        export PATH="${PATH//$venv_bin:/}"
+        export PATH="${PATH//$venv_bin/}"
+        unset VIRTUAL_ENV
+        [[ -n "${VIRTUAL_ENV_PROMPT:-}" ]] && unset VIRTUAL_ENV_PROMPT
+    }
+
+    _local_venv_activate() {
+        local local_venv="$PWD/.venv"
+        local activate_script="$local_venv/bin/activate"
+
+        if [[ -n "$VIRTUAL_ENV" && "$VIRTUAL_ENV" != "$local_venv" ]]; then
+            _local_venv_deactivate
+        fi
+
+        if [[ -f "$activate_script" && "$VIRTUAL_ENV" != "$local_venv" ]]; then
+            echo "source $activate_script"
+            source "$activate_script"
+        fi
+    }
+
+    autoload -U add-zsh-hook
+    add-zsh-hook -D chpwd _local_venv_activate
+    add-zsh-hook chpwd _local_venv_activate
+    _local_venv_activate
+fi
+
+# --- 3. Node.js ---
+
 # NodeJS, fnm
 FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
-  export PATH="$FNM_PATH:$PATH"
-  eval "$(fnm env --shell bash)"
+    export PATH="$FNM_PATH:$PATH"
+    eval "$(fnm env --use-on-cd --shell zsh)"
 fi
+
+# --- 4. Dev tooling ---
 
 # Docker
 alias dkc-stop='docker stop $(docker ps -aq)'
