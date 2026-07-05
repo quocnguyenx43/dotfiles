@@ -13,6 +13,9 @@ apps/*
 .env.keys
 .env.*.local
 
+# Raw credential / service-account files (managed via keys/.env.encrypted instead)
+keys/*.json
+
 # macOS cruft
 .DS_Store
 **/.DS_Store
