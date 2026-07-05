@@ -8,6 +8,9 @@
   "editor.cursorBlinking": "solid",
   "diffEditor.wordWrap": "off",
 
+  // Terminal
+  "terminal.integrated.fontFamily": "FiraCode Nerd Font Mono",
+
   // Explorer
   "explorer.compactFolders": false,
   "editor.formatOnSave": false,
