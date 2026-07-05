@@ -11,9 +11,11 @@ alias cd='z'
 
 # Batcat
 if [[ "$OS" == "ubuntu" ]]; then
+    BAT='batcat'
     alias bcat='batcat'
     alias fd='fdfind'
 else
+    BAT='bat'
     alias bcat='bat'
 fi
 
