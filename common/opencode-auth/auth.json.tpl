@@ -21,5 +21,9 @@
     "openrouter": {
         "type": "api",
         "key": "${OPENROUTER_API_KEY}"
+    },
+    "nvidia": {
+        "type": "api",
+        "key": "${NVIDIA_API_KEY}"
     }
 }
