@@ -63,6 +63,7 @@ For a broader catalog of tools worth knowing (AI agents, MCPs, proxies, orchestr
 - **Version control**
     - `git`
     - `lazygit`
+    - `git-delta`
 - **Containers**
     - `docker`
     - `lazydocker`
@@ -254,7 +255,3 @@ Run in order:
 - GitHub: [@quocnguyenx43](https://github.com/quocnguyenx43/)
 - LinkedIn: [@quocnguyenx43](https://www.linkedin.com/in/quocnguyenx43/)
 - Email: [quocnguyenx43@gmail.com](mailto:quocnguyenx43@gmail.com)
-
-git-delta
-
-
