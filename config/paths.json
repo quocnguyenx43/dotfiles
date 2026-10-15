@@ -89,6 +89,11 @@
             "folder": "codex-9router",
             "macos": ".codex-9router",
             "ubuntu": ".codex-9router"
+        },
+        "agents": {
+            "folder": "agents",
+            "macos": ".agents",
+            "ubuntu": ".agents"
         }
     },
     "macos": {

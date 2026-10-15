@@ -1,5 +1,8 @@
 {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "model": "opus",
+    "advisorModel": "opus",
+    "outputStyle": "Concise",
     "env": {
         "_ENABLE_TOOL_SEARCH": "1",
         "CLAUDE_CODE_NO_FLICKER": "1",
@@ -83,7 +86,8 @@
             "Bash(gh pr list *)",
             "Bash(gh issue view *)",
             "Bash(gh issue list *)"
-        ]
+        ],
+        "defaultMode": "auto"
     },
     "enabledPlugins": {
         "github@claude-plugins-official": true,
@@ -91,7 +95,8 @@
         "security-guidance@claude-plugins-official": true,
         "claude-code-setup@claude-plugins-official": true,
         "skill-creator@claude-plugins-official": true,
-        "claude-mem@thedotmack": true
+        "claude-mem@thedotmack": true,
+        "i-have-adhd@i-have-adhd": true
     },
     "extraKnownMarketplaces": {
         "thedotmack": {
@@ -99,6 +104,31 @@
                 "source": "github",
                 "repo": "thedotmack/claude-mem"
             }
+        },
+        "i-have-adhd": {
+            "source": {
+                "source": "github",
+                "repo": "ayghri/i-have-adhd"
+            }
         }
+    },
+    "pluginConfigs": {
+        "agents-md@builtin": {
+            "options": {
+                "instructionFiles": "claude-md-or-agents-md"
+            }
+        }
+    },
+    "askUserQuestionTimeout": "never",
+    "autoCompactEnabled": true,
+    "autoContinueAtUsageLimit": true,
+    "editorMode": "normal",
+    "feedbackDrafts": "notify",
+    "fileCheckpointingEnabled": true,
+    "skipDangerousModePermissionPrompt": true,
+    "switchModelsOnFlag": false,
+    "verbose": false,
+    "worktree": {
+        "baseRef": "fresh"
     }
 }
