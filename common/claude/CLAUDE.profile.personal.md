@@ -1,1 +1,0 @@
-- Personal machine. Personal knowledge vault: ~/qn/personal/vaults — follow its CONVENTIONS.md.
