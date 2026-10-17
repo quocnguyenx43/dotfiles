@@ -1,9 +1,3 @@
-# ------------------------
-
-# 9Router Configuration for Codex CLI
-model = "9r-gpt-5.5"
-model_provider = "9router"
-
 [model_providers.9router]
 name = "9Router"
 base_url = "http://127.0.0.1:20128/v1"
