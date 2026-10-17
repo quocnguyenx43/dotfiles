@@ -65,6 +65,11 @@
             "macos": ".gemini/config",
             "ubuntu": ".gemini/config"
         },
+        "gemini": {
+            "folder": "gemini",
+            "macos": ".gemini",
+            "ubuntu": ".gemini"
+        },
         "claude": {
             "folder": "claude",
             "macos": ".claude",

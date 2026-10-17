@@ -1,5 +1,6 @@
 {
     "$schema": "https://opencode.ai/config.json",
     "model": "opencode/minimax-m3",
-    "autoupdate": true
+    "autoupdate": true,
+    "instructions": ["{env:HOME}/.agents/AGENTS.md"]
 }
