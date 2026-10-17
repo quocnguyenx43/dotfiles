@@ -189,7 +189,7 @@ agls() {
 }
 
 # List my own aliases and functions from ~/.zshalias and ~/.scripts/*.sh (duplicates flagged)
-als() {
+help() {
     local b=$'\e[1m' c=$'\e[36m' d=$'\e[2m' g=$'\e[32m' y=$'\e[33m' x=$'\e[31m' r=$'\e[0m'
     local -a files=("$HOME/.zshalias" "$HOME/.scripts"/*.sh(N))
     awk -v b="$b" -v c="$c" -v d="$d" -v g="$g" -v y="$y" -v x="$x" -v r="$r" -v home="$HOME" '
