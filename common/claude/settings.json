@@ -266,7 +266,7 @@
         ],
         "defaultMode": "auto"
     },
-    "model": "opus",
+    "model": "sonnet",
     "advisorModel": "opus",
     "outputStyle": "Concise",
     "env": {
@@ -276,13 +276,11 @@
     },
     "teammateMode": "auto",
     "enabledPlugins": {
-        "github@claude-plugins-official": true,
-        "superpowers@claude-plugins-official": true,
         "security-guidance@claude-plugins-official": true,
-        "claude-code-setup@claude-plugins-official": true,
-        "skill-creator@claude-plugins-official": true,
         "claude-mem@thedotmack": true,
-        "i-have-adhd@i-have-adhd": true
+        "superpowers@claude-plugins-official": true,
+        "i-have-adhd@i-have-adhd": true,
+        "humanizer@humanizer": true
     },
     "extraKnownMarketplaces": {
         "thedotmack": {
@@ -295,6 +293,12 @@
             "source": {
                 "source": "github",
                 "repo": "ayghri/i-have-adhd"
+            }
+        },
+        "humanizer": {
+            "source": {
+                "source": "github",
+                "repo": "blader/humanizer"
             }
         }
     },
