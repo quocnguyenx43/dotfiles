@@ -18,8 +18,15 @@ install:
 	@if [ -d ./apps ]; then \
 		$(MAKE) -C ./apps install; \
 	fi
+	$(MAKE) link-agents
+
+# Link ~/.agents (instruction, skills, rules, agents) into each agent's native dir.
+# Pass ARGS="--dry-run" or ARGS="--unlink".
+link-agents:
+	chmod +x ./scripts/agents.sh && ./scripts/agents.sh $(ARGS)
 
 uninstall:
+	chmod +x ./scripts/agents.sh && ./scripts/agents.sh --unlink
 	@if [ -d ./apps ]; then \
 		$(MAKE) -C ./apps uninstall; \
 	fi
@@ -28,4 +35,4 @@ uninstall:
 os-macos:
 	chmod +x ./macos/os.sh && ./macos/os.sh
 
-.PHONY: all encrypt decrypt install uninstall os-macos os-arch
+.PHONY: all encrypt decrypt install link-agents uninstall os-macos os-arch
