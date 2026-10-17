@@ -252,4 +252,21 @@ fix_ssh_permissions() {
 
 fix_ssh_permissions
 
+# Agent-agnostic instructions: ~/.agents/AGENTS.md is the single source of truth.
+# Claude Code: ~/.agents/AGENTS.md -> ~/.claude/CLAUDE.md
+# Codex: ~/.agents/AGENTS.md -> ~/.codex/AGENTS.md
+# Antigravity: ~/.agents/AGENTS.md -> ~/.gemini/GEMINI.md
+link_agent_instructions() {
+	local target
+	for target in "$HOME/.claude/CLAUDE.md" "$HOME/.codex/AGENTS.md" "$HOME/.gemini/GEMINI.md"; do
+		make_dir_if_not_exists "$(dirname "$target")" >/dev/null
+		# Replace a stale regular file or old link; ln -sfn alone would fail on a regular file.
+		rm -f "$target"
+		ln -s "../.agents/AGENTS.md" "$target"
+		echo "  linked $target -> ../.agents/AGENTS.md"
+	done
+}
+
+link_agent_instructions
+
 exit 0
