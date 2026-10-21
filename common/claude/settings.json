@@ -284,7 +284,8 @@
         "superpowers@claude-plugins-official": true,
         "i-have-adhd@i-have-adhd": true,
         "humanizer@humanizer": true,
-        "academic-research-skills@academic-research-skills": true
+        "academic-research-skills@academic-research-skills": true,
+        "antislop@anti-slop": true
     },
     "extraKnownMarketplaces": {
         "thedotmack": {
@@ -309,6 +310,12 @@
             "source": {
                 "source": "github",
                 "repo": "Imbad0202/academic-research-skills"
+            }
+        },
+        "anti-slop": {
+            "source": {
+                "source": "github",
+                "repo": "miqdadbadjuber/anti-slop"
             }
         }
     },
