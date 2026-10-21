@@ -267,20 +267,24 @@
         "defaultMode": "auto"
     },
     "model": "sonnet",
-    "advisorModel": "opus",
     "outputStyle": "Concise",
     "env": {
         "_ENABLE_TOOL_SEARCH": "1",
         "CLAUDE_CODE_NO_FLICKER": "1",
-        "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+        "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+        "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"
     },
     "teammateMode": "auto",
+    "skillOverrides": {
+        "agent-reach": "off"
+    },
     "enabledPlugins": {
         "security-guidance@claude-plugins-official": true,
         "claude-mem@thedotmack": true,
         "superpowers@claude-plugins-official": true,
         "i-have-adhd@i-have-adhd": true,
-        "humanizer@humanizer": true
+        "humanizer@humanizer": true,
+        "academic-research-skills@academic-research-skills": true
     },
     "extraKnownMarketplaces": {
         "thedotmack": {
@@ -299,6 +303,12 @@
             "source": {
                 "source": "github",
                 "repo": "blader/humanizer"
+            }
+        },
+        "academic-research-skills": {
+            "source": {
+                "source": "github",
+                "repo": "Imbad0202/academic-research-skills"
             }
         }
     },

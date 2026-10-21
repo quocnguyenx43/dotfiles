@@ -151,3 +151,14 @@ sync_set "$SRC/rules" \
 sync_set "$SRC/agents" \
     "$HOME/.claude/agents" \
     "$HOME/.cursor/agents"
+
+# Agent tools: scripts/agents/<tool>.sh, each takes install|uninstall.
+# link -> install, unlink -> uninstall. Runs last so unlink prunes symlinks first.
+TOOLS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/agents"
+ACTION=install
+[[ "$MODE" == unlink ]] && ACTION=uninstall
+for tool in "$TOOLS_DIR"/*.sh; do
+    [[ -f "$tool" ]] || continue
+    echo "tool: $(basename "$tool" .sh) ($ACTION)"
+    DRY=$DRY bash "$tool" "$ACTION"
+done
