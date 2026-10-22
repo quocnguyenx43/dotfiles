@@ -62,6 +62,28 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 
 
 
+## Claude Harness
+
+Plugins, skills and rules that shape how Claude Code behaves, grouped by role. Plugins: `common/claude/settings.json` (`enabledPlugins`). Skills, rules, instructions: `common/agents/`. Standalone installers: `scripts/agents/`.
+
+| Group | What it does | Items | Source |
+| --- | --- | --- | --- |
+| Process | Enforces workflow: brainstorm, plan, TDD, debug, review | [superpowers](https://github.com/obra/superpowers) | plugin |
+| Memory | Persists observations across sessions | [claude-mem](https://github.com/thedotmack/claude-mem) | plugin |
+| Output quality | Filters generic AI text, code, UI; cuts AI-sounding prose | [antislop](https://github.com/miqdadbadjuber/anti-slop), [humanizer](https://github.com/blader/humanizer) | plugin |
+| Output format | Answer first, ADHD-friendly responses | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | plugin |
+| Safety | Flags insecure code while editing | security-guidance | plugin |
+| Research | Paper writing, review, literature scans, citation checks | [academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | plugin |
+| Visuals | Interactive isometric SVG figures of machines and systems | [anatomy](https://github.com/wheresryan22/anatomy) | skill, `scripts/agents/anatomy.sh` |
+| Web access | Read and search Twitter, Reddit, YouTube, GitHub (off globally, enable per project) | [agent-reach](https://github.com/Panniantong/agent-reach) | skill, `scripts/agents/agent-reach.sh` |
+| Work (Lumin) | Competitor watch, doc-AI and MCP ecosystem digests, morning brief | `lumin-*` | own skills |
+| Personal | Daily digest, PARA review, scholarship scout, repo explainer | `personal-*` | own skills |
+| Config | Global instructions, per-language rules, statusline, permissions, output style | `AGENTS.md`, `rules/`, `statusline.sh` | own |
+
+Install: `make link-agents` links skills, rules, and instructions into each agent, then runs every `scripts/agents/*.sh`. Plugins install from `extraKnownMarketplaces` on first launch.
+
+
+
 ## Desktop Apps
 
 - **Dev** — [Docker Desktop](https://www.docker.com/products/docker-desktop/)
