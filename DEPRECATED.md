@@ -20,13 +20,15 @@ Tools and configs no longer in use. Removed from `README.md`.
 
 ## AI
 
-- **Agents** — Gemini CLI
-- **MCPs** — Docker, Exa
+- **Editors** — Zed, Windsurf, Neovim
+- **Agents** — Gemini CLI, GitHub Copilot, Qwen Code, Kimi Code, DeepSeek Coder, Jules
+- **MCPs** — Docker, Exa, code-review-graph
 - **Agent tools** — `yt-dlp`
-- **Orchestration** — superset.sh, vibe-kanban
+- **Orchestration** — superset.sh, vibe-kanban, Conductor
 - **Memory** — ByteRover CLI, Ruflo
 - **Harness manager** — `npx skills ls` (skills.sh), `npx -y -p ecc-universal@latest ecc` (everything-claude-code)
-- **Harness** — superpowers, OpenSpec, spec-kit, everything-claude-code, last30days-skill, vercel-labs/skills (`find-skills`)
+- **Harness** — superpowers, OpenSpec, spec-kit, everything-claude-code, last30days-skill, vercel-labs/skills (`find-skills`), anthropics/feature-dev, anthropics/frontend-design
+- **Repo docs** — CodeWiki, DeepWiki
 - **Proxy** — 9Router
   - `9r-gpt-5.5` — cx/gpt-5.5, cx/gpt-5.5-review
   - `9r-gpt-5.4` — cx/gpt-5.4, cx/gpt-5.4-review
