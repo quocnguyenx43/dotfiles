@@ -58,7 +58,7 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 - **MCPs** — Context7, GitHub, Playwright, Notion, Filesystem, Hugging Face, MongoDB, ClickHouse, Langfuse, Datadog, Linear, Slack
 - **Orchestration** — Orca (*notice: back up Orca settings manually — they can't be stored in dotfiles*)
 - **Memory** — claude-mem
-- **Harness** — superpowers
+- **Harness** — mattpocock-skills
 
 
 
@@ -68,7 +68,7 @@ Plugins, skills and rules that shape how Claude Code behaves, grouped by role. P
 
 | Group | What it does | Items | Source |
 | --- | --- | --- | --- |
-| Process | Enforces workflow: brainstorm, plan, TDD, debug, review | [superpowers](https://github.com/obra/superpowers) | plugin |
+| Engineering | Grilling, spec and ticket flows, TDD, code review, domain modelling | [mattpocock-skills](https://github.com/mattpocock/skills) | plugin |
 | Memory | Persists observations across sessions | [claude-mem](https://github.com/thedotmack/claude-mem) | plugin |
 | Output quality | Filters generic AI text, code, UI; cuts AI-sounding prose | [antislop](https://github.com/miqdadbadjuber/anti-slop), [humanizer](https://github.com/blader/humanizer) | plugin |
 | Output format | Answer first, ADHD-friendly responses | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | plugin |

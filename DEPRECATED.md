@@ -26,7 +26,7 @@ Tools and configs no longer in use. Removed from `README.md`.
 - **Orchestration** — superset.sh, vibe-kanban
 - **Memory** — ByteRover CLI, Ruflo
 - **Harness manager** — `npx skills ls` (skills.sh), `npx -y -p ecc-universal@latest ecc` (everything-claude-code)
-- **Harness** — OpenSpec, spec-kit, everything-claude-code, last30days-skill, vercel-labs/skills (`find-skills`)
+- **Harness** — superpowers, OpenSpec, spec-kit, everything-claude-code, last30days-skill, vercel-labs/skills (`find-skills`)
 - **Proxy** — 9Router
   - `9r-gpt-5.5` — cx/gpt-5.5, cx/gpt-5.5-review
   - `9r-gpt-5.4` — cx/gpt-5.4, cx/gpt-5.4-review

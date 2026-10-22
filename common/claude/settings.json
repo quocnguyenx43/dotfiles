@@ -281,11 +281,11 @@
     "enabledPlugins": {
         "security-guidance@claude-plugins-official": true,
         "claude-mem@thedotmack": true,
-        "superpowers@claude-plugins-official": true,
         "i-have-adhd@i-have-adhd": true,
         "humanizer@humanizer": true,
         "academic-research-skills@academic-research-skills": true,
-        "antislop@anti-slop": true
+        "antislop@anti-slop": true,
+        "mattpocock-skills@mattpocock": true
     },
     "extraKnownMarketplaces": {
         "thedotmack": {
@@ -316,6 +316,12 @@
             "source": {
                 "source": "github",
                 "repo": "miqdadbadjuber/anti-slop"
+            }
+        },
+        "mattpocock": {
+            "source": {
+                "source": "github",
+                "repo": "mattpocock/skills"
             }
         }
     },
