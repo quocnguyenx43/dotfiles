@@ -1,0 +1,58 @@
+# Deprecated
+
+Tools and configs no longer in use. Removed from `README.md`.
+
+## CLI Utilities
+
+- `fdfind` — file finder (Ubuntu name for `fd`)
+- `wl-clipboard` — clipboard (Linux only)
+
+
+
+## Development Stack
+
+- **JVM** — `coursier` (`cs`, JDK, scala, sbt) (Optional, for Spark/Flink)
+- **Go** — `go`
+- **Rust** — `cargo`
+- **DevOps** — `kind` / `minikube`, `kubectx` / `kubens`, `k9s`, `helm`, `kustomize`, `terraform`
+
+
+
+## AI
+
+- **Agents** — Gemini CLI
+- **MCPs** — Docker, Exa
+- **Agent tools** — `yt-dlp`
+- **Orchestration** — superset.sh, vibe-kanban
+- **Memory** — ByteRover CLI, Ruflo
+- **Harness manager** — `npx skills ls` (skills.sh), `npx -y -p ecc-universal@latest ecc` (everything-claude-code)
+- **Harness** — OpenSpec, spec-kit, everything-claude-code, last30days-skill, vercel-labs/skills (`find-skills`)
+- **Proxy** — 9Router
+  - `9r-gpt-5.5` — cx/gpt-5.5, cx/gpt-5.5-review
+  - `9r-gpt-5.4` — cx/gpt-5.4, cx/gpt-5.4-review
+  - `9r-claude-opus` — ag/claude-opus-4-6-thinking, ag/claude-sonnet-4-6, cx/gpt-5.5
+  - `9r-claude-sonnet` — ag/claude-sonnet-4-6, ag/gemini-pro-agent
+- **Menubar** — ClaudeBar, CodexBar, AgentPet
+
+
+
+## Desktop Apps
+
+- **Dev** — [VMware Fusion](https://www.vmware.com/), [Postman](https://www.postman.com/)
+- **Databases** — [DataGrip](https://www.jetbrains.com/datagrip/), [TablePlus](https://tableplus.com/), [Navicat](https://www.navicat.com/)
+- **Browsers** — [Brave](https://brave.com/), [Firefox](https://www.mozilla.org/firefox/)
+- **Network** — [TeamViewer](https://www.teamviewer.com/)
+- **Media & Social** — [CapCut](https://capcut.com/), [Zalo](https://zalo.vn/), [Telegram](https://www.telegram.org/), [Discord](https://discord.com/)
+
+
+
+## Operating Systems
+
+- **Arch Linux** — `pacman`, `zsh` (Details: `archive/arch/ARCH.md`)
+
+
+
+## Repository Layout
+
+- `arch/` — Arch-only configs
+- `os/` — OS-specific docs and package lists

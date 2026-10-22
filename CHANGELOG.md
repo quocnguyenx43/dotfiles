@@ -105,3 +105,14 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Rewrote `README.md` to be short and consistent.
+
+## [0.1.0] - 2026-10-22
+
+### Added
+- Added `DEPRECATED.md` to list tools no longer in use.
+
+### Changed
+- Updated `README.md` to list only tools in use on macOS.
+
+### Removed
+- Removed Arch Linux, unused CLI tools, dev stack, AI tools, MCPs, desktop apps, and 9Router from `README.md` (moved to `DEPRECATED.md`).
