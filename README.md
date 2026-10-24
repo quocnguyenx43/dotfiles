@@ -31,6 +31,7 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 - `fastfetch` — system info
 - `htop` — process viewer
 - `ffmpeg` / `imagemagick` — media / image processing
+- `yt-dlp` — video / audio downloader (uses `ffmpeg` to merge streams)
 - `7zip` — archives
 - `poppler` — PDF utilities
 - `yazi` — terminal file manager
