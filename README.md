@@ -76,6 +76,7 @@ Plugins, skills and rules that shape how Claude Code behaves, grouped by role. P
 | Safety | Flags insecure code while editing | security-guidance | plugin |
 | Research | Paper writing, review, literature scans, citation checks | [academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | plugin |
 | Web access | Read and search Twitter, Reddit, YouTube, GitHub (off globally, enable per project) | [agent-reach](https://github.com/Panniantong/agent-reach) | skill, `scripts/agents/agent-reach.sh` |
+| Google Workspace | Gmail, Calendar, Drive, Docs, Sheets from the terminal (MCP per project) | [gogcli](https://github.com/openclaw/gogcli) | skill + CLI, `scripts/agents/gog.sh` |
 | Reverse engineering | Inspect binaries, apps, websites through an MCP (off globally, enable per project) | [rea](https://github.com/morluto/rea) | skill + MCP, `scripts/agents/rea.sh` |
 | Work (Lumin) | Competitor watch, doc-AI and MCP ecosystem digests, morning brief | `lumin-*` | own skills |
 | Personal | Daily digest, PARA review, scholarship scout, repo explainer | `personal-*` | own skills |

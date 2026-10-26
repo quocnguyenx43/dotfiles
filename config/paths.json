@@ -94,6 +94,11 @@
             "folder": "agents",
             "macos": ".agents",
             "ubuntu": ".agents"
+        },
+        "gogcli": {
+            "folder": "gogcli",
+            "macos": "Library/Application Support/gogcli",
+            "ubuntu": ".config/gogcli"
         }
     },
     "macos": {
