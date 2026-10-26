@@ -28,6 +28,7 @@ Tools and configs no longer in use. Removed from `README.md`.
 - **Harness manager** — `npx skills ls` (skills.sh), `npx -y -p ecc-universal@latest ecc` (everything-claude-code)
 - **Harness** — superpowers, OpenSpec, spec-kit, everything-claude-code, last30days-skill, vercel-labs/skills (`find-skills`), anthropics/feature-dev, anthropics/frontend-design
 - **Video** — [claude-video](https://github.com/bradautomates/claude-video) (`/watch`: turns a video URL or file into timestamped frames and a transcript for the agent; needs `ffmpeg`, `yt-dlp`, Python 3.10+)
+- **Visuals** — [anatomy](https://github.com/wheresryan22/anatomy) (skill: interactive isometric SVG figures of machines and systems; install by `git clone` into `~/.claude/skills/anatomy`)
 - **Repo docs** — CodeWiki, DeepWiki
 - **Proxy** — 9Router
   - `9r-gpt-5.5` — cx/gpt-5.5, cx/gpt-5.5-review

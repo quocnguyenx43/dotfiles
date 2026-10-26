@@ -276,7 +276,8 @@
     },
     "teammateMode": "auto",
     "skillOverrides": {
-        "agent-reach": "off"
+        "agent-reach": "off",
+        "reverse-engineer-anything": "off"
     },
     "enabledPlugins": {
         "security-guidance@claude-plugins-official": true,

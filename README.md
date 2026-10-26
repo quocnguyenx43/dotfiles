@@ -75,8 +75,8 @@ Plugins, skills and rules that shape how Claude Code behaves, grouped by role. P
 | Output format | Answer first, ADHD-friendly responses | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | plugin |
 | Safety | Flags insecure code while editing | security-guidance | plugin |
 | Research | Paper writing, review, literature scans, citation checks | [academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | plugin |
-| Visuals | Interactive isometric SVG figures of machines and systems | [anatomy](https://github.com/wheresryan22/anatomy) | skill, `scripts/agents/anatomy.sh` |
 | Web access | Read and search Twitter, Reddit, YouTube, GitHub (off globally, enable per project) | [agent-reach](https://github.com/Panniantong/agent-reach) | skill, `scripts/agents/agent-reach.sh` |
+| Reverse engineering | Inspect binaries, apps, websites through an MCP (off globally, enable per project) | [rea](https://github.com/morluto/rea) | skill + MCP, `scripts/agents/rea.sh` |
 | Work (Lumin) | Competitor watch, doc-AI and MCP ecosystem digests, morning brief | `lumin-*` | own skills |
 | Personal | Daily digest, PARA review, scholarship scout, repo explainer | `personal-*` | own skills |
 | Config | Global instructions, per-language rules, statusline, permissions, output style | `AGENTS.md`, `rules/`, `statusline.sh` | own |
