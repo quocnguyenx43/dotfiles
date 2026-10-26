@@ -3,6 +3,8 @@ OS_VERSION_FILE="$HOME/.zsh_os_version"
 OS_ARCH_FILE="$HOME/.zsh_os_arch"
 PC_TYPE_FILE="$HOME/.zsh_pc_type"
 
+export GOG_ACCOUNT=quocnguyenx43@gmail.com
+
 if [[ -f "$OS_FILE" ]]; then
     OS="$(cat "$OS_FILE")"
 fi
