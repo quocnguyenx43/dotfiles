@@ -286,7 +286,8 @@
         "humanizer@humanizer": true,
         "academic-research-skills@academic-research-skills": true,
         "antislop@anti-slop": true,
-        "mattpocock-skills@mattpocock": true
+        "mattpocock-skills@mattpocock": true,
+        "researcher@researcher-marketplace": true
     },
     "extraKnownMarketplaces": {
         "thedotmack": {
@@ -323,6 +324,12 @@
             "source": {
                 "source": "github",
                 "repo": "mattpocock/skills"
+            }
+        },
+        "researcher-marketplace": {
+            "source": {
+                "source": "github",
+                "repo": "krzysztofdudek/ResearcherSkill"
             }
         }
     },
