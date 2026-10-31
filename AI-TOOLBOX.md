@@ -41,9 +41,11 @@ Tools and configs no longer in use. Removed from `README.md`.
 
 ## Desktop Apps
 
+- **Terminal** — [iTerm2](https://iterm2.com/) (Config: `archive/iterm2/`)
 - **Dev** — [VMware Fusion](https://www.vmware.com/), [Postman](https://www.postman.com/)
 - **Databases** — [DataGrip](https://www.jetbrains.com/datagrip/), [TablePlus](https://tableplus.com/), [Navicat](https://www.navicat.com/)
 - **Browsers** — [Brave](https://brave.com/), [Firefox](https://www.mozilla.org/firefox/)
+- **Notes** — [Obsidian](https://obsidian.md/)
 - **Network** — [TeamViewer](https://www.teamviewer.com/)
 - **Media & Social** — [CapCut](https://capcut.com/), [Zalo](https://zalo.vn/), [Telegram](https://www.telegram.org/), [Discord](https://discord.com/)
 

@@ -5,7 +5,7 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 ## Fonts
 
 - [JetBrains Mono & JetBrains Mono NL (no ligatures)](https://github.com/podkovyrin/JetBrainsMono/blob/feature/no-ligatures-1-0-3/no-ligatures/JetBrainsMonoNL-Medium.ttf)
-- [FiraCode Nerd Font](https://github.com/tonsky/FiraCode) (Used by iTerm2)
+- [FiraCode Nerd Font](https://github.com/tonsky/FiraCode)
 - [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font) (Used by sketchybar)
 - [SF Symbols](https://developer.apple.com/sf-symbols/) (Used by sketchybar)
 
@@ -91,7 +91,7 @@ Install: `make link-agents` links skills, rules, and instructions into each agen
 - **Dev** — [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - **Databases** — [MongoDB Compass](https://www.mongodb.com/try/download/compass), [RedisInsight](https://redis.com/redis-enterprise/redis-insight/)
 - **Browsers** — [Chrome](https://www.google.com/chrome/), Safari
-- **Notes** — [Sublime Text](https://www.sublimetext.com/), [Notion & Notion Calendar](https://www.notion.so/), [Obsidian](https://obsidian.md/)
+- **Notes** — [Sublime Text](https://www.sublimetext.com/), [Notion & Notion Calendar](https://www.notion.so/)
 - **Network** — [Cloudflare](https://www.cloudflare.com/)
 - **Secrets** — Apple Passwords
 - **Media & Social** — [Spotify](https://www.spotify.com/)
