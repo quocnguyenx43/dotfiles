@@ -99,6 +99,11 @@
             "folder": "gogcli",
             "macos": "Library/Application Support/gogcli",
             "ubuntu": ".config/gogcli"
+        },
+        "dsh": {
+            "folder": "dsh",
+            "macos": ".dsh",
+            "ubuntu": ".dsh"
         }
     },
     "macos": {

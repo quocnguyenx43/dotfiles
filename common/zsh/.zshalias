@@ -152,6 +152,12 @@ alias lzg='lazygit'
 alias cld='claude'
 alias cdx='codex'
 
+# DeepSeek Harness: inject only OLLAMA_API_KEY from keys/.env.encrypted
+dsh() { "$HOME/qn/personal/dotfiles/keys/with-secrets.sh" dsh dsh "$@"; }
+alias dshw='dsh web'
+alias dsht='dsh dsh-tui'
+alias dshh='dsh headless'
+
 # List everything under ~/.agents (instructions, rules, skills, commands, hooks, plugins, agents)
 agls() {
     local root="$HOME/.agents" kind entry name desc branch

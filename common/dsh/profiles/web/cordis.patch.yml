@@ -1,0 +1,48 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+
+# Ollama Cloud route (OpenAI-compatible). The key is read from $OLLAMA_API_KEY at request time.
+- id: llm-pi-ai
+  config:
+    providers:
+      ollama-cloud:
+        displayName: Ollama Cloud
+        api: openai-completions
+        baseURL: https://ollama.com/v1
+        apiKeyEnv: OLLAMA_API_KEY
+        models:
+          - id: deepseek-v4-pro:0813
+            name: DeepSeek V4 Pro
+            contextWindow: 1048576
+            reasoningEfforts: { low: low, medium: medium, high: high }
+          - id: deepseek-v4.1-flash
+            name: DeepSeek V4.1 Flash
+            contextWindow: 1048576
+            reasoningEfforts: { low: low, medium: medium, high: high }
+          - id: kimi-k3
+            name: Kimi K3
+            contextWindow: 1048576
+            reasoningEfforts: { low: low, medium: medium, high: high }
+          - id: glm-5.3
+            name: GLM 5.3
+            contextWindow: 1048576
+            reasoningEfforts: { low: low, medium: medium, high: high }
+          - id: minimax-m3.1-flash
+            name: MiniMax M3.1 Flash
+            contextWindow: 1000000
+            reasoningEfforts: { low: low, medium: medium, high: high }
+          - id: gpt-oss:120b
+            name: gpt-oss 120B
+            contextWindow: 131072
+            reasoningEfforts: { low: low, medium: medium, high: high }
+
+- id: agent-default-model
+  config:
+    provider: ollama-cloud
+    model: deepseek-v4-pro:0813
+
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
