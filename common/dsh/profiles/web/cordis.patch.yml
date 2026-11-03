@@ -12,6 +12,14 @@
         baseURL: https://ollama.com/v1
         apiKeyEnv: OLLAMA_API_KEY
         models:
+          - id: glm-5.3
+            name: glm-5.3
+            contextWindow: 125000
+            reasoningEfforts:
+            off: none # reasoning_effort: "none" → thinking off
+            low: low
+            high: high
+            max: max # default
           - id: deepseek-v4-pro:0813
             name: DeepSeek V4 Pro
             contextWindow: 1048576
@@ -41,8 +49,3 @@
   config:
     provider: ollama-cloud
     model: deepseek-v4-pro:0813
-
-- id: ui-settings-general
-  name: "@deepseek-ai/dsh-client-ui-settings-general"
-  config:
-    welcomeNoticeVersion: 2026-09-28.1
