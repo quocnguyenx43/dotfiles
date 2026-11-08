@@ -84,6 +84,8 @@ Plugins, skills and rules that shape how Claude Code behaves, grouped by role. P
 
 Install: `make link-agents` links skills, rules, and instructions into each agent, then runs every `scripts/agents/*.sh`. Plugins install from `extraKnownMarketplaces` on first launch.
 
+Skill run artifacts and ledgers live in `~/.artifacts/skills/<skill>/` (outside this repo). When you change device, sync this folder to the new device by hand, or the scout ledgers and past runs are lost.
+
 
 
 ## Desktop Apps
