@@ -277,6 +277,7 @@
     "teammateMode": "auto",
     "skillOverrides": {
         "agent-reach": "off",
+        "gog": "off",
         "reverse-engineer-anything": "off"
     },
     "enabledPlugins": {
