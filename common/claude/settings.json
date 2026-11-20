@@ -349,6 +349,11 @@
         }
     },
     "enableAllProjectMcpServers": true,
+    "disabledMcpjsonServers": [
+        "langfuse-mcp-avivsinai-lumin-quocnhv-dev",
+        "langfuse-native-mcp-lumin-quocnhv-dev",
+        "langfuse-mcp-avivsinai-lumin-web"
+    ],
     "askUserQuestionTimeout": "never",
     "autoCompactEnabled": false,
     "idleCompaction": false,
