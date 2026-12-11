@@ -54,7 +54,7 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 
 ## Claude Harness
 
-Plugins, skills and rules that shape how Claude Code behaves, grouped by role. Plugins: `common/claude/settings.json` (`enabledPlugins`). Skills, rules, instructions: `common/agents/`. Standalone installers: `scripts/agents/`.
+Plugins, skills and rules that shape how Claude Code behaves, grouped by role. Plugins: `common/claude/settings.json` (`enabledPlugins`). Instructions, rules and own skills: [qn-agentkit](https://github.com/quocnguyenx43/qn-agentkit) (`make install` there). Tool installers: `scripts/agents/` (run each one standalone).
 
 | Group | What it does | Items | Source |
 | --- | --- | --- | --- |
@@ -69,11 +69,12 @@ Plugins, skills and rules that shape how Claude Code behaves, grouped by role. P
 | Web access | Read and search Twitter, Reddit, YouTube, GitHub (off globally, enable per project) | [agent-reach](https://github.com/Panniantong/agent-reach) | skill, `scripts/agents/agent-reach.sh` |
 | Google Workspace | Gmail, Calendar, Drive, Docs, Sheets from the terminal (MCP per project) | [gogcli](https://github.com/openclaw/gogcli) | skill + CLI, `scripts/agents/gog.sh` |
 | Reverse engineering | Inspect binaries, apps, websites through an MCP (off globally, enable per project) | [rea](https://github.com/morluto/rea) | skill + MCP, `scripts/agents/rea.sh` |
-| Work (Lumin) | Competitor watch, doc-AI and MCP ecosystem digests, morning brief | `lumin-*` | own skills |
-| Personal | Daily digest, PARA review, scholarship scout, repo explainer | `personal-*` | own skills |
-| Config | Global instructions, per-language rules, statusline, permissions, output style | `AGENTS.md`, `rules/`, `statusline.sh` | own |
+| Personal | Repo scout, papers scout, idea miner, scholarship finder | `qn-*` | qn-agentkit |
+| Config | Global instructions and rules | `AGENTS.md`, `rules/` | qn-agentkit |
+| Config | Statusline, permissions, output style | `statusline.sh`, `settings.json` | own |
+| Audit | Rubric audit of this machine and repo | `dotfiles-audit` | project skill, `.claude/skills/` |
 
-Install: `make link-agents` links skills, rules, and instructions into each agent, then runs every `scripts/agents/*.sh`. Plugins install from `extraKnownMarketplaces` on first launch.
+Plugins install from `extraKnownMarketplaces` on first launch.
 
 Skill run artifacts and ledgers live in `~/.artifacts/skills/<skill>/` (outside this repo). When you change device, sync this folder to the new device by hand, or the scout ledgers and past runs are lost.
 

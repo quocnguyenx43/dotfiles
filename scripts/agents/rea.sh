@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # REA (Reverse Engineer Anything): CLI (npm global) + SKILL.md for Claude Code only.
-# Called by scripts/agents.sh, or run standalone.
+# Run standalone: <script> install|uninstall [--dry-run].
 #
 # Usage: rea.sh install|uninstall [--dry-run]
 #
@@ -19,32 +19,32 @@ ACTION="${1:-}"
 [[ "${2:-}" == "--dry-run" ]] && DRY=1
 
 run() {
-    if [[ $DRY -eq 1 ]]; then
-        echo "  [dry-run] $*"
-    else
-        "$@"
-    fi
+	if [[ $DRY -eq 1 ]]; then
+		echo "  [dry-run] $*"
+	else
+		"$@"
+	fi
 }
 
 case "$ACTION" in
 install)
-    if command -v rea >/dev/null 2>&1; then
-        echo "  = ok: rea CLI"
-    else
-        run npm install --global rea-agents
-    fi
-    run rea setup --skill-client claude_code --yes
-    ;;
+	if command -v rea >/dev/null 2>&1; then
+		echo "  = ok: rea CLI"
+	else
+		run npm install --global rea-agents
+	fi
+	run rea setup --skill-client claude_code --yes
+	;;
 uninstall)
-    if command -v rea >/dev/null 2>&1; then
-        run rea uninstall
-        run npm uninstall --global rea-agents
-    else
-        echo "  = ok: rea not installed"
-    fi
-    ;;
+	if command -v rea >/dev/null 2>&1; then
+		run rea uninstall
+		run npm uninstall --global rea-agents
+	else
+		echo "  = ok: rea not installed"
+	fi
+	;;
 *)
-    echo "Usage: $0 install|uninstall [--dry-run]"
-    exit 1
-    ;;
+	echo "Usage: $0 install|uninstall [--dry-run]"
+	exit 1
+	;;
 esac

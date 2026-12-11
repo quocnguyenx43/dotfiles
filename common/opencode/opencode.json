@@ -4,6 +4,5 @@
     "update": "notify",
     "share": "disabled",
     "timezone": "Asia/Ho_Chi_Minh",
-    "instructions": ["{env:HOME}/.agents/AGENTS.md"],
     "skills": ["~/.agents/skills"]
 }

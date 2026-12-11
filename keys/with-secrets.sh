@@ -9,8 +9,8 @@
 # Usage:
 #   ./keys/with-secrets.sh <profile> [--] <command> [args...]
 #
-# Example (last30days engine):
-#   ./keys/with-secrets.sh last30days python3 scripts/last30days.py "$TOPIC" ...
+# Example (DeepSeek Harness, web profile):
+#   ./keys/with-secrets.sh dsh dsh web
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

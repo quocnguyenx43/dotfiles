@@ -15,7 +15,7 @@
     ui = auto
 
 [credential]
-    helper = store
+    helper = osxkeychain
 
 [core]
     pager = delta

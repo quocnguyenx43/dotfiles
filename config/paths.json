@@ -65,11 +65,6 @@
             "macos": ".local/share/opencode",
             "ubuntu": ".local/share/opencode"
         },
-        "agents": {
-            "folder": "agents",
-            "macos": ".agents",
-            "ubuntu": ".agents"
-        },
         "gogcli": {
             "folder": "gogcli",
             "macos": "Library/Application Support/gogcli",
@@ -98,6 +93,5 @@
             "folder": "sketchybar",
             "macos": ".config/sketchybar"
         }
-    },
-    "arch": {}
+    }
 }

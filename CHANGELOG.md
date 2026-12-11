@@ -209,3 +209,35 @@ All notable changes to this project will be documented in this file.
 - `gs` and `gst` (duplicates of the Oh My Zsh git plugin: use `gss` for `git status -s` and `gsta` for `git stash`; `gst` is now the plugin's `git status`).
 - `atg` (`antigravity` is not on `PATH`), `dl`, and `dc`.
 - Oh My Zsh plugins `sublime`, `vscode`, `extract`, `zsh-interactive-cd` (unused or overridden), and the second `fzf --zsh` init.
+
+## [0.1.0] - 2026-12-11 (qn-agentkit)
+
+### Removed
+
+- Moved shared agent instructions, rules and own skills (`common/agents/`) to the separate `qn-agentkit` repo; removed them here with the `agents` entry in `config/paths.json` and the `link-agents` Make target.
+
+### Changed
+
+- `README.md` Claude Harness section points to `qn-agentkit`; `scripts/agents/*.sh` installers now run standalone.
+- `dotfiles-audit` skill: agent instructions and skills are audited against `qn-agentkit`.
+
+## [0.1.0] - 2026-12-11 (audit fixes)
+
+### Changed
+
+- Switched agents to `qn-agentkit`: removed the old `~/.agents`, harness and rule links that pointed to this repo, then ran its `make install`. Removed `scripts/agents.sh`.
+- `common/git/.gitconfig.tpl`: `credential.helper` is now `osxkeychain` (was `store`, plain text).
+- `common/codex/config.toml`: removed the `computer-use` and `node_repl` MCP servers (their `Codex.app` is gone); uninstalled the stale `codex-app` cask.
+- `common/opencode/opencode.json`: removed `instructions` (qn-agentkit links `~/.config/opencode/AGENTS.md`).
+- `.pre-commit-config.yaml`: detect-secrets skips `archive/common/nvim/lazy-lock.json`; allow-list markers on the dsh `apiKeyEnv` lines and the archived `frt.sh` placeholder.
+- `config/paths.json`: removed the empty `arch` section.
+
+### Removed
+
+- `icu4c@78` (deprecated, unused), stale gogcli credential backup and OAuth state files, Cursor `settings.json.*.bak`, broken `~/.claude/settings.json.bak`, `~/.codex/rules/dotfiles.rules` and `~/.codex-9router`.
+
+## [0.1.0] - 2026-12-11 (last30days)
+
+### Removed
+
+- `last30days` secret profile and its comment block from `keys/profiles.conf`; the `with-secrets.sh` example now uses the `dsh` profile. The keys themselves stay in `keys/.env.encrypted`.

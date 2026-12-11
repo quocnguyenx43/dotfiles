@@ -10,7 +10,7 @@
         displayName: Ollama Cloud
         api: openai-completions
         baseURL: https://ollama.com/v1
-        apiKeyEnv: OLLAMA_API_KEY
+        apiKeyEnv: OLLAMA_API_KEY  # pragma: allowlist secret
         models:
           - id: glm-5.3
             name: glm-5.3
