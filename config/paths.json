@@ -20,16 +20,6 @@
             "macos": ".ssh",
             "ubuntu": ".ssh"
         },
-        "yazi": {
-            "folder": "yazi",
-            "macos": ".config/yazi",
-            "ubuntu": ".config/yazi"
-        },
-        "tmux": {
-            "folder": "tmux",
-            "macos": "",
-            "ubuntu": ""
-        },
         "sublime_text": {
             "folder": "sublime_text",
             "macos": "Library/Application Support/Sublime Text/Packages/User",
@@ -74,11 +64,6 @@
             "folder": "opencode-auth",
             "macos": ".local/share/opencode",
             "ubuntu": ".local/share/opencode"
-        },
-        "codex-9router": {
-            "folder": "codex-9router",
-            "macos": ".codex-9router",
-            "ubuntu": ".codex-9router"
         },
         "agents": {
             "folder": "agents",

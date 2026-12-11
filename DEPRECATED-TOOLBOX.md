@@ -1,15 +1,30 @@
 # AI Toolbox
 
-Tools and configs no longer in use. Removed from `README.md`.
+Tools and configs no longer in use, or about to be dropped. Removed from `README.md`.
+
+## Core Tools
+
+- **tmux** — terminal multiplexer (Config: `archive/common/tmux/`), `tmuxinator`, oh-my-zsh `tmux` / `tmuxinator` / `ubuntu` plugins
+
+## Fonts
+
+- JetBrains Mono & JetBrains Mono NL (no ligatures)
 
 ## CLI Utilities
 
+- `fastfetch` — system info
+- `yazi` — terminal file manager (Config: `archive/common/yazi/`)
+- `espeak-ng` — text-to-speech
 - `fdfind` — file finder (Ubuntu name for `fd`)
 - `wl-clipboard` — clipboard (Linux only)
 
 ## Development Stack
 
 - **JVM** — `coursier` (`cs`, JDK, scala, sbt) (Optional, for Spark/Flink)
+- **Git** — `lazygit`
+- **Containers** — `lazydocker`
+- **Cloud** — `bq`, `rclone` (Config: `archive/common/rclone/`, credentials redacted)
+- **Python** — `ruff`, `harbor`, `sqlfmt`
 - **Go** — `go`
 - **Rust** — `cargo`
 - **DevOps** — `kind` / `minikube`, `kubectx` / `kubens`, `k9s`, `helm`, `kustomize`, `terraform`
@@ -26,7 +41,7 @@ Tools and configs no longer in use. Removed from `README.md`.
 - **Video** — [claude-video](https://github.com/bradautomates/claude-video) (`/watch`: turns a video URL or file into timestamped frames and a transcript for the agent; needs `ffmpeg`, `yt-dlp`, Python 3.10+)
 - **Visuals** — [anatomy](https://github.com/wheresryan22/anatomy) (skill: interactive isometric SVG figures of machines and systems; install by `git clone` into `~/.claude/skills/anatomy`)
 - **Repo docs** — CodeWiki, DeepWiki
-- **Proxy** — 9Router
+- **Proxy** — 9Router (Config: `archive/common/codex-9router/`)
   - `9r-gpt-5.5` — cx/gpt-5.5, cx/gpt-5.5-review
   - `9r-gpt-5.4` — cx/gpt-5.4, cx/gpt-5.4-review
   - `9r-claude-opus` — ag/claude-opus-4-6-thinking, ag/claude-sonnet-4-6, cx/gpt-5.5
@@ -40,7 +55,8 @@ Tools and configs no longer in use. Removed from `README.md`.
 - **Databases** — [DataGrip](https://www.jetbrains.com/datagrip/), [TablePlus](https://tableplus.com/), [Navicat](https://www.navicat.com/)
 - **Browsers** — [Brave](https://brave.com/), [Firefox](https://www.mozilla.org/firefox/)
 - **Notes** — [Obsidian](https://obsidian.md/)
-- **Network** — [TeamViewer](https://www.teamviewer.com/)
+- **Network** — [TeamViewer](https://www.teamviewer.com/), [Proxyman](https://proxyman.io/), [mitmproxy](https://mitmproxy.org/)
+- **Games & Emulators** — [Steam](https://store.steampowered.com/), [BlueStacks](https://www.bluestacks.com/)
 - **Media & Social** — [CapCut](https://capcut.com/), [Zalo](https://zalo.vn/), [Telegram](https://www.telegram.org/), [Discord](https://discord.com/)
 
 ## Operating Systems

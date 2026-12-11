@@ -167,3 +167,23 @@ All notable changes to this project will be documented in this file.
 - Moved `common/curl` and `common/wget` to `archive/common/`. `curl` and `wget` now use their defaults (no `~/.curlrc` or `~/.wgetrc`).
 - Removed the `curl` and `wget` entries from `config/paths.json`.
 - Upgraded `curl` (8.23.0) and `wget` (1.25.0_2) with brew.
+
+## [0.1.0] - 2026-12-11 (cleanup)
+
+### Changed
+
+- Reformatted tracked `.json` and `.json.tpl` files to 4-space indentation (content unchanged, comments in editor settings kept).
+- Moved `common/tmux` and `common/codex-9router` to `archive/common/`.
+- Removed the `tmux` / `tmuxinator` / `ubuntu` oh-my-zsh plugins, the tmux autostart block, the `tns` alias, and the `codex-9r` / `claude-9r` functions from `common/zsh`.
+- Removed the `tmux` and `codex-9router` entries from `config/paths.json`.
+- Simplified `common/zsh` with no behavior change (verified by diffing aliases, functions, env, PATH, key bindings, and options before and after): removed dead `zstyle` lines, unused helper variables, and the shadowed `dc='docker compose'` alias; merged the `.zshrc` source blocks into a loop; shortened `.zshenv`, `targz`, and `size`; replaced four `brew --prefix` calls in `dev.sh` with one `PATH` line.
+- Deprecated `bq` (moved to `DEPRECATED-TOOLBOX.md`); simplified the `README.md` Work (Lumin) line to a plain tool list (`mise`, `dvc`).
+- Updated `README.md` (removed tmux and JetBrains Mono, added Delta) and `DEPRECATED-TOOLBOX.md` (added tmux, JetBrains Mono, Proxyman, Steam, BlueStacks).
+
+### Removed
+
+- Uninstalled `tmux`, Steam (app and data), BlueStacks, the JetBrains Mono NL font, and `specify-cli` from the machine.
+- Uninstalled `mitmproxy`, `fastfetch`, `lazygit`, `lazydocker`, `rclone`, `yazi`, `espeak-ng`, and `harbor` from the machine.
+- Archived the `rclone` config to `archive/common/rclone/` with credentials redacted, and deleted `~/.config/rclone`.
+- Moved `common/yazi` to `archive/common/yazi`; removed the `yazi` entry from `config/paths.json`, and the `yz`, `lzd`, `lzg` shell helpers from `common/zsh/.zshalias`.
+- Updated `README.md` to match installed tools: removed `fastfetch`, `yazi`, `lazygit`, `lazydocker`, `rclone`, `ruff`, `sqlfmt`; added `gh`, `bun`, `mongosh`, `actionlint`, and the database apps. Moved the removed tools to `DEPRECATED-TOOLBOX.md`.

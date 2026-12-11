@@ -4,7 +4,6 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 
 ## Fonts
 
-- [JetBrains Mono & JetBrains Mono NL (no ligatures)](https://github.com/podkovyrin/JetBrainsMono/blob/feature/no-ligatures-1-0-3/no-ligatures/JetBrainsMonoNL-Medium.ttf) (Used by Editor)
 - [FiraCode Nerd Font](https://github.com/tonsky/FiraCode) (Used by Editor)
 - [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font) (Used by sketchybar)
 - [SF Symbols](https://developer.apple.com/sf-symbols/) (Used by sketchybar)
@@ -15,7 +14,6 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 - **zsh & Oh My Zsh**
   - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
   - [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
-- **tmux** — terminal multiplexer
 
 ## CLI Utilities
 
@@ -26,35 +24,33 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 - `ripgrep` — recursive search
 - `bat` — `cat` with syntax highlighting
 - `jq` / `yq` — JSON / YAML processors
-- `fastfetch` — system info
 - `htop` — process viewer
 - `ffmpeg` / `imagemagick` — media / image processing
 - `yt-dlp` — video / audio downloader (uses `ffmpeg` to merge streams)
 - `7zip` — archives
 - `poppler` — PDF utilities
-- `yazi` — terminal file manager
 
 ## Development Stack
 
 - **System** — `curl`, `wget`, `openssh`, `make`
-- **Git** — `git`, `lazygit`, `git-delta`
-- **Containers** — `docker`, `lazydocker`
-- **Python** — `uv`, `ruff`
-- **JavaScript** — `node`, `npm`, `fnm`
+- **Git** — `git`, `gh`, `git-delta`
+- **Containers** — `docker`
+- **Python** — `uv`
+- **JavaScript** — `node`, `npm`, `fnm`, `bun`
 - **Lua** — `lua` (Used by sketchybar)
 - **DevOps** — `kubectl` (Optional)
-- **Cloud** — `gcloud`, `bq`, `aws-cli`, `rclone` (Optional)
-- **Other** — `pre-commit` with `sqlfmt` (Optional)
-- **Work (Lumin)** — `mise` (per-repo tool versions), `dvc` (dataset versioning, GCS remote; installed via `mise`) (Work only)
+- **Cloud** — `gcloud`, `aws-cli` (Optional)
+- **Databases** — `mongosh`, MongoDB Compass, Redis Insight
+- **Other** — `pre-commit`, `actionlint`
+- **Work (Lumin)** — `mise`, `dvc`
 
 ## AI
 
-- **Editors** — [Antigravity](https://www.antigravity.google/), [Cursor](https://www.cursor.so/)
+- **Editors** — [Antigravity](https://www.antigravity.google/), [Cursor](https://www.cursor.so/), Delta
 - **Agents** — Claude, Codex, Antigravity CLI, OpenCode, Grokbot, DSH.
 - **MCPs** — Context7, GitHub, Playwright, Notion, Filesystem, Hugging Face, MongoDB, ClickHouse, Langfuse, Datadog, Linear, Slack
 - **Orchestration** — Orca (*notice: back up Orca settings manually — they can't be stored in dotfiles*)
 - **Memory** — claude-mem
-- **Harness** — mattpocock-skills
 
 ## Claude Harness
 
@@ -68,6 +64,8 @@ Plugins, skills and rules that shape how Claude Code behaves, grouped by role. P
 | Output format | Answer first, ADHD-friendly responses | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | plugin |
 | Safety | Flags insecure code while editing | security-guidance | plugin |
 | Research | Paper writing, review, literature scans, citation checks | [academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | plugin |
+| Experiments | Runs repeated experiments to tune a measurable target, keeps wins, drops failures | [researcher](https://github.com/krzysztofdudek/ResearcherSkill) | plugin |
+| Document review | Develops ideas with context and reviews documents with fresh eyes | [egm](https://github.com/google/elephant-goldfish-model) | plugin |
 | Web access | Read and search Twitter, Reddit, YouTube, GitHub (off globally, enable per project) | [agent-reach](https://github.com/Panniantong/agent-reach) | skill, `scripts/agents/agent-reach.sh` |
 | Google Workspace | Gmail, Calendar, Drive, Docs, Sheets from the terminal (MCP per project) | [gogcli](https://github.com/openclaw/gogcli) | skill + CLI, `scripts/agents/gog.sh` |
 | Reverse engineering | Inspect binaries, apps, websites through an MCP (off globally, enable per project) | [rea](https://github.com/morluto/rea) | skill + MCP, `scripts/agents/rea.sh` |

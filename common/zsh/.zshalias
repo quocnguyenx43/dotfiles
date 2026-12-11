@@ -67,22 +67,6 @@ alias t3='tree -h -s -L 3'
 alias t4='tree -h -s -L 4'
 alias t5='tree -h -s -L 5'
 
-# Tmux new-session
-function tmux_new_session() {
-    tmux new-session -d -s "$1"
-}
-alias tns="tmux_new_session"
-
-# Yazi
-function yz() {
-    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-    yazi "$@" --cwd-file="$tmp"
-    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-        builtin cd -- "$cwd"
-    fi
-    rm -f -- "$tmp"
-}
-
 # Find something
 function global_find() {
     fd $1 /
@@ -103,18 +87,10 @@ function targz() {
         stat -c"%s" "${tmpFile}" 2> /dev/null;  # GNU `stat`
     );
 
-    local cmd="";
-
-    # the .tar file is smaller than 50 MB and Zopfli is available; use it
-    if (( size < 52428800 )) && hash zopfli 2> /dev/null; then
-        cmd="zopfli";
-    else
-        if hash pigz 2> /dev/null; then
-            cmd="pigz";
-        else
-            cmd="gzip";
-        fi;
-    fi;
+    # gzip, or pigz if available, or zopfli if available and the .tar is smaller than 50 MB
+    local cmd="gzip";
+    hash pigz 2> /dev/null && cmd="pigz";
+    (( size < 52428800 )) && hash zopfli 2> /dev/null && cmd="zopfli";
 
     echo "Compressing .tar ($((size / 1000)) kB) using \`${cmd}\`…";
     "${cmd}" -v "${tmpFile}" || return 1;
@@ -130,11 +106,8 @@ function targz() {
 
 # Determine the size of a directory
 function size() {
-    if du -b /dev/null > /dev/null 2>&1; then
-        local arg=-sbh;
-    else
-        local arg=-sh;
-    fi
+    local arg=-sh;
+    du -b /dev/null > /dev/null 2>&1 && arg=-sbh;
     if [[ -n "$@" ]]; then
         du $arg -- "$@";
     else
@@ -146,9 +119,6 @@ function size() {
 alias nv='nvim'
 alias m='make'
 alias atg='antigravity'
-alias dc='docker compose'
-alias lzd='lazydocker'
-alias lzg='lazygit'
 alias cld='claude'
 alias cdx='codex'
 

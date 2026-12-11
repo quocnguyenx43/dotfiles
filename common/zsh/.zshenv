@@ -1,27 +1,8 @@
-OS_FILE="$HOME/.zsh_os"
-OS_VERSION_FILE="$HOME/.zsh_os_version"
-OS_ARCH_FILE="$HOME/.zsh_os_arch"
-PC_TYPE_FILE="$HOME/.zsh_pc_type"
-
 export GOG_ACCOUNT=quocnguyenx43@gmail.com
 
-if [[ -f "$OS_FILE" ]]; then
-    OS="$(cat "$OS_FILE")"
-fi
+[[ -f ~/.zsh_os ]] && OS="$(<~/.zsh_os)"
+[[ -f ~/.zsh_os_version ]] && OS_VERSION="$(<~/.zsh_os_version)"
+[[ -f ~/.zsh_os_arch ]] && OS_ARCH="$(<~/.zsh_os_arch)"
+[[ -f ~/.zsh_pc_type ]] && PC_TYPE="$(<~/.zsh_pc_type)"
 
-if [[ -f "$OS_VERSION_FILE" ]]; then
-    OS_VERSION="$(cat "$OS_VERSION_FILE")"
-fi
-
-if [[ -f "$OS_ARCH_FILE" ]]; then
-    OS_ARCH="$(cat "$OS_ARCH_FILE")"
-fi
-
-if [[ -f "$PC_TYPE_FILE" ]]; then
-    PC_TYPE="$(cat "$PC_TYPE_FILE")"
-fi
-
-export OS
-export OS_VERSION
-export OS_ARCH
-export PC_TYPE
+export OS OS_VERSION OS_ARCH PC_TYPE

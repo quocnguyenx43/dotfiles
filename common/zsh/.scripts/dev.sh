@@ -19,10 +19,8 @@ if [[ "$OS" == "ubuntu" || "$OS" == "arch" ]]; then
     export PATH="$PATH:$HOME/.local/share/coursier/bin"
 elif [[ "$OS" == "macos" ]]; then
     # Brew binaries
-    export PATH="$(brew --prefix)/opt/curl/bin:$PATH"
-    export PATH="$(brew --prefix)/opt/git/bin:$PATH"
-    export PATH="$(brew --prefix)/opt/openssh/bin:$PATH"
-    export PATH="$(brew --prefix)/opt/make/libexec/gnubin:$PATH" # Using GNU binaries
+    : ${HOMEBREW_PREFIX:=$(brew --prefix)}
+    export PATH="$HOMEBREW_PREFIX/opt/make/libexec/gnubin:$HOMEBREW_PREFIX/opt/openssh/bin:$HOMEBREW_PREFIX/opt/git/bin:$HOMEBREW_PREFIX/opt/curl/bin:$PATH" # make = GNU binaries
 
     # Antigravity
     export PATH="$PATH:$HOME/.antigravity/antigravity/bin"
@@ -134,16 +132,5 @@ alias kc='kubectl-convert'
 alias kind='kind'
 alias mkb='minikube'
 
-# 9router Codex
+# Codex
 codex() { CODEX_HOME="$HOME/.codex" command codex "$@"; }
-codex-9r() { mkdir -p "$HOME/.codex-9router" && CODEX_HOME="$HOME/.codex-9router" command codex "$@"; }
-
-# 9router Claude
-claude-9r() {
-    ANTHROPIC_BASE_URL="http://127.0.0.1:20128/v1" \
-    ANTHROPIC_AUTH_TOKEN="sk_9router" \
-    ANTHROPIC_DEFAULT_OPUS_MODEL="9r-claude-opus" \
-    ANTHROPIC_DEFAULT_SONNET_MODEL="9r-claude-sonnet" \
-    ANTHROPIC_DEFAULT_HAIKU_MODEL="9r-claude-sonnet" \
-    command claude "$@"
-}
