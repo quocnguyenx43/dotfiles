@@ -1,17 +1,13 @@
-# Oh my ZSH
+# Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
 plugins=(
     git
     fzf
-    sublime
     docker
-    vscode
     uv
-    extract
     zsh-syntax-highlighting
     zsh-autosuggestions
-    zsh-interactive-cd
 )
 source $ZSH/oh-my-zsh.sh
 
@@ -21,17 +17,16 @@ setopt inc_append_history share_history hist_expire_dups_first hist_ignore_dups 
 
 export LANG=en_US.UTF-8
 
-# Key bindings (Emacs style)
+# Key bindings (Emacs style); tab is fzf completion from the fzf plugin
 bindkey -e
-bindkey '^I'    complete-word       # tab          | complete
 bindkey '^[[Z'  autosuggest-accept  # shift + tab  | autosuggest
 
-# Environment, aliases, scripts (order matters: os.sh sets PATH and EDITOR)
-for f in ~/.zshenv ~/.zshalias ~/.scripts/os.sh ~/.scripts/dev.sh; do
-    [[ -f $f ]] && source $f
+# Modules in ~/.config/zsh (zsh loads ~/.zshenv by itself)
+for f in ~/.config/zsh/{path,tools,aliases,functions}.zsh; do
+    source $f
 done
 unset f
 
-if [[ "$PC_TYPE" == "WORK" && -f ~/.scripts/work.sh ]]; then
-    source ~/.scripts/work.sh
+if [[ "$PC_TYPE" == "WORK" ]]; then
+    source ~/.config/zsh/work.zsh
 fi

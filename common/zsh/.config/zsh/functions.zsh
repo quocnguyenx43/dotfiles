@@ -1,109 +1,3 @@
-# Common
-alias c="clear"
-
-# zsh
-alias rzsh="source ~/.zshrc"
-alias ezsh="$EDITOR ~/.zshrc"
-
-# Zoxide
-eval "$(zoxide init zsh)"
-alias cd='z'
-
-# Batcat
-if [[ "$OS" == "ubuntu" ]]; then
-    BAT='batcat'
-    alias bcat='batcat'
-    alias fd='fdfind'
-else
-    BAT='bat'
-    alias bcat='bat'
-fi
-
-# fzf & fz
-eval "$(fzf --zsh)"
-
-show_preview="
-if [ -d {} ]; then
-    eza --tree --all --level=1 --color=always {} | head -200
-else
-    $BAT -n --color=always --line-range :500 {}
-fi"
-
-export FZF_DEFAULT_COMMAND="fd . --type file --exclude .git --no-ignore --ignore-case --hidden --follow"
-export FZF_DEFAULT_OPTS="--height 70% --layout reverse --border --preview '$show_preview'"
-export FZF_CTRL_R_OPTS="--height 70% --preview 'echo {2..} | $BAT --color=always -pl sh' --preview-window 'wrap,up,5'"
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_ALT_C_COMMAND="fd --type directory . $HOME"
-
-export FZF_COMPLETION_TRIGGER='*'
-export FZF_COMPLETION_OPTS='--border --info=inline'
-export FZF_COMPLETION_PATH_OPTS='--walker file,dir,follow,hidden'
-export FZF_COMPLETION_DIR_OPTS='--walker dir,follow'
-
-_fzf_comprun() {
-    local command=$1
-    shift
-
-    case "$command" in
-        cd)           fzf --preview 'eza --tree --all --level=1 --color=always {} | head -200'   "$@" ;;
-        export|unset) fzf --preview "eval 'echo \$'{}"         "$@" ;;
-        ssh)          fzf --preview 'dig {}'                   "$@" ;;
-        *)            fzf --preview '$show_preview' "$@" ;;
-    esac
-}
-
-_fzf_compgen_path() {
-    fd --hidden --follow --exclude ".git" . "$1"
-}
-
-_fzf_compgen_dir() {
-    fd --type d --hidden --follow --exclude ".git" . "$1"
-}
-
-# Tree (shows size of folders and files)
-alias t1='tree -h -s -L 1'
-alias t2='tree -h -s -L 2'
-alias t3='tree -h -s -L 3'
-alias t4='tree -h -s -L 4'
-alias t5='tree -h -s -L 5'
-
-# Find something
-function global_find() {
-    fd $1 /
-}
-alias gfind="global_find"
-
-# Git
-alias gs='git status -s'
-alias gst='git stash'
-
-# Compressing a folder in .targz
-function targz() {
-    local tmpFile="${@%/}.tar";
-    tar -cvf "${tmpFile}" --exclude=".DS_Store" "${@}" || return 1;
-
-    size=$(
-        stat -f"%z" "${tmpFile}" 2> /dev/null;  # macOS `stat`
-        stat -c"%s" "${tmpFile}" 2> /dev/null;  # GNU `stat`
-    );
-
-    # gzip, or pigz if available, or zopfli if available and the .tar is smaller than 50 MB
-    local cmd="gzip";
-    hash pigz 2> /dev/null && cmd="pigz";
-    (( size < 52428800 )) && hash zopfli 2> /dev/null && cmd="zopfli";
-
-    echo "Compressing .tar ($((size / 1000)) kB) using \`${cmd}\`…";
-    "${cmd}" -v "${tmpFile}" || return 1;
-    [ -f "${tmpFile}" ] && rm "${tmpFile}";
-
-    zippedSize=$(
-        stat -f"%z" "${tmpFile}.gz" 2> /dev/null; # macOS `stat`
-        stat -c"%s" "${tmpFile}.gz" 2> /dev/null; # GNU `stat`
-    );
-
-    echo "${tmpFile}.gz ($((zippedSize / 1000)) kB) created successfully.";
-}
-
 # Determine the size of a directory
 function size() {
     local arg=-sh;
@@ -114,19 +8,6 @@ function size() {
         du $arg .[^.]* ./*;
     fi;
 }
-
-# Apps
-alias nv='nvim'
-alias m='make'
-alias atg='antigravity'
-alias cld='claude'
-alias cdx='codex'
-
-# DeepSeek Harness: inject only OLLAMA_API_KEY from keys/.env.encrypted
-dsh() { "$HOME/qn/personal/dotfiles/keys/with-secrets.sh" dsh dsh "$@"; }
-alias dshw='dsh web'
-alias dsht='dsh dsh-tui'
-alias dshh='dsh headless'
 
 # List everything under ~/.agents (instructions, rules, skills, commands, hooks, plugins, agents)
 agls() {
@@ -164,10 +45,10 @@ agls() {
     done
 }
 
-# List my own aliases and functions from ~/.zshalias and ~/.scripts/*.sh (duplicates flagged)
+# List my own aliases and functions from ~/.config/zsh/*.zsh (duplicates flagged)
 help() {
     local b=$'\e[1m' c=$'\e[36m' d=$'\e[2m' g=$'\e[32m' y=$'\e[33m' x=$'\e[31m' r=$'\e[0m'
-    local -a files=("$HOME/.zshalias" "$HOME/.scripts"/*.sh(N))
+    local -a files=("$HOME/.config/zsh"/*.zsh(N))
     awk -v b="$b" -v c="$c" -v d="$d" -v g="$g" -v y="$y" -v x="$x" -v r="$r" -v home="$HOME" '
         function section() {
             s = FILENAME; sub("^" home, "~", s); return s
@@ -228,7 +109,3 @@ help() {
         }' $files
 }
 
-# Change directory
-alias dt='cd "$HOME/Desktop" && echo "$HOME/Desktop"'
-alias dl='cd "$HOME/Downloads" && echo "$HOME/Downloads"'
-alias dc='cd "$HOME/Documents" && echo "$HOME/Documents"'

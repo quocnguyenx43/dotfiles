@@ -194,3 +194,18 @@ All notable changes to this project will be documented in this file.
 
 - `common/opencode/opencode.json`: default model `opencode/glm-5.3` (was `opencode/minimax-m3`); replaced the deprecated `autoupdate` with `update: "notify"`; added `skills` (`~/.agents/skills`) and `timezone` (`Asia/Ho_Chi_Minh`, ignored by opencode v2.4.6).
 - `common/opencode/opencode.json`: set `share: "disabled"` so sessions cannot be shared by public link.
+
+## [0.1.0] - 2026-12-11 (zsh)
+
+### Changed
+
+- Restructured `common/zsh`: `.zshrc` and `.zshenv` stay in home; modules moved to `.config/zsh/` (`path.zsh`, `tools.zsh`, `aliases.zsh`, `functions.zsh`, `work.zsh`), replacing `.zshalias` and `.scripts/{os,dev,work}.sh`.
+- `help` now lists aliases and functions from `~/.config/zsh/*.zsh`.
+
+### Removed
+
+- Linux (Ubuntu, Arch) and Coursier, Cargo, Neovim, Antigravity PATH branches; `pkg_clean`; the `codex` wrapper (same as the default `CODEX_HOME`).
+- Unused aliases and functions (0 uses in shell history since 2026-06-26): `nv`, `t1`-`t5`, `gfind`, `targz`, `bcat`, `rzsh`, `ezsh`, `cdx`, `dt`, `cpyv`, `apyv`, `dpyv`, `dkc-stop`, `dkc-rm`, `dkv-prune`, `k`, `kc`, `kind`, `mkb`.
+- `gs` and `gst` (duplicates of the Oh My Zsh git plugin: use `gss` for `git status -s` and `gsta` for `git stash`; `gst` is now the plugin's `git status`).
+- `atg` (`antigravity` is not on `PATH`), `dl`, and `dc`.
+- Oh My Zsh plugins `sublime`, `vscode`, `extract`, `zsh-interactive-cd` (unused or overridden), and the second `fzf --zsh` init.
