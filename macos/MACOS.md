@@ -8,6 +8,7 @@
   - Auto hide Dock
 
 ### Tools & Apps
+
 - brew `coreutils` (GNU File, Shell, and Text utilities)
 - brew `moreutils` (Collection of tools that nobody wrote when UNIX was young)
 - brew `findutils` (Collection of GNU find, xargs, and locate)
@@ -22,10 +23,12 @@
 - RayCast
 
 ### Pending
+
 - BoringNotch (Dyanmic Island App)
 - Alcove (Dyanmic Island App)
 
 ### No longer use
+
 - Alfred (Better Spotlight)
 - PasteNow
 - Karabiner
@@ -57,8 +60,8 @@
 ### sketchybar
 
 - Install **lua**
-- Install this: 
-  - Clone https://github.com/FelixKratz/SbarLua.git to a temporary directory.
+- Install this:
+  - Clone <https://github.com/FelixKratz/SbarLua.git> to a temporary directory.
   - Compile and install using make install.
   - This typically installs sketchybar.so to ~/.local/share/sketchybar_lua/.
 

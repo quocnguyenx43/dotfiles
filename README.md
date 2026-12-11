@@ -4,8 +4,8 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 
 ## Fonts
 
-- [JetBrains Mono & JetBrains Mono NL (no ligatures)](https://github.com/podkovyrin/JetBrainsMono/blob/feature/no-ligatures-1-0-3/no-ligatures/JetBrainsMonoNL-Medium.ttf)
-- [FiraCode Nerd Font](https://github.com/tonsky/FiraCode)
+- [JetBrains Mono & JetBrains Mono NL (no ligatures)](https://github.com/podkovyrin/JetBrainsMono/blob/feature/no-ligatures-1-0-3/no-ligatures/JetBrainsMonoNL-Medium.ttf) (Used by Editor)
+- [FiraCode Nerd Font](https://github.com/tonsky/FiraCode) (Used by Editor)
 - [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font) (Used by sketchybar)
 - [SF Symbols](https://developer.apple.com/sf-symbols/) (Used by sketchybar)
 
@@ -16,8 +16,6 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
   - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
   - [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
 - **tmux** — terminal multiplexer
-
-
 
 ## CLI Utilities
 
@@ -36,8 +34,6 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 - `poppler` — PDF utilities
 - `yazi` — terminal file manager
 
-
-
 ## Development Stack
 
 - **System** — `curl`, `wget`, `openssh`, `make`
@@ -49,8 +45,7 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 - **DevOps** — `kubectl` (Optional)
 - **Cloud** — `gcloud`, `bq`, `aws-cli`, `rclone` (Optional)
 - **Other** — `pre-commit` with `sqlfmt` (Optional)
-
-
+- **Work (Lumin)** — `mise` (per-repo tool versions), `dvc` (dataset versioning, GCS remote; installed via `mise`) (Work only)
 
 ## AI
 
@@ -60,8 +55,6 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 - **Orchestration** — Orca (*notice: back up Orca settings manually — they can't be stored in dotfiles*)
 - **Memory** — claude-mem
 - **Harness** — mattpocock-skills
-
-
 
 ## Claude Harness
 
@@ -86,8 +79,6 @@ Install: `make link-agents` links skills, rules, and instructions into each agen
 
 Skill run artifacts and ledgers live in `~/.artifacts/skills/<skill>/` (outside this repo). When you change device, sync this folder to the new device by hand, or the scout ledgers and past runs are lost.
 
-
-
 ## Desktop Apps
 
 - **Dev** — [Docker Desktop](https://www.docker.com/products/docker-desktop/)
@@ -98,13 +89,9 @@ Skill run artifacts and ledgers live in `~/.artifacts/skills/<skill>/` (outside 
 - **Secrets** — Apple Passwords
 - **Media & Social** — [Spotify](https://www.spotify.com/)
 
-
-
 ## Operating Systems
 
 - **macOS** — `brew`, `zsh` (Details: `macos/MACOS.md`)
-
-
 
 ## Repository Layout
 
@@ -114,8 +101,6 @@ Skill run artifacts and ledgers live in `~/.artifacts/skills/<skill>/` (outside 
 - `apps/` — generated stow target (don't edit by hand)
 - `scripts/` — helper scripts
 - `archive/` — retired configs
-
-
 
 ## Usage
 

@@ -1,18 +1,18 @@
 repos:
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.10.0-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
         name: shfmt (scripts)
         files: ^scripts/.*\.sh$
         args: ["-w"]
 
-  - repo: https://github.com/JohnnyMorganz/StyLua
-    rev: v0.20.0
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.2
     hooks:
-      - id: stylua
-        name: stylua (nvim lua)
-        files: ^common/nvim/lua/.*\.lua$
+      - id: markdownlint-cli2
+        args: ["--fix"]
+        exclude: (^|/)archive/
 
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0

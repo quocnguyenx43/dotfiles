@@ -7,16 +7,12 @@ Tools and configs no longer in use. Removed from `README.md`.
 - `fdfind` — file finder (Ubuntu name for `fd`)
 - `wl-clipboard` — clipboard (Linux only)
 
-
-
 ## Development Stack
 
 - **JVM** — `coursier` (`cs`, JDK, scala, sbt) (Optional, for Spark/Flink)
 - **Go** — `go`
 - **Rust** — `cargo`
 - **DevOps** — `kind` / `minikube`, `kubectx` / `kubens`, `k9s`, `helm`, `kustomize`, `terraform`
-
-
 
 ## AI
 
@@ -37,8 +33,6 @@ Tools and configs no longer in use. Removed from `README.md`.
   - `9r-claude-sonnet` — ag/claude-sonnet-4-6, ag/gemini-pro-agent
 - **Menubar** — ClaudeBar, CodexBar, AgentPet
 
-
-
 ## Desktop Apps
 
 - **Terminal** — [iTerm2](https://iterm2.com/) (Config: `archive/iterm2/`)
@@ -49,13 +43,9 @@ Tools and configs no longer in use. Removed from `README.md`.
 - **Network** — [TeamViewer](https://www.teamviewer.com/)
 - **Media & Social** — [CapCut](https://capcut.com/), [Zalo](https://zalo.vn/), [Telegram](https://www.telegram.org/), [Discord](https://discord.com/)
 
-
-
 ## Operating Systems
 
 - **Arch Linux** — `pacman`, `zsh` (Details: `archive/arch/ARCH.md`)
-
-
 
 ## Repository Layout
 

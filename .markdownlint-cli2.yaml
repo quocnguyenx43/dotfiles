@@ -1,0 +1,12 @@
+config:
+  default: true
+  # One line per paragraph, never hard-wrap.
+  MD013: false
+  # SKILL.md files start with front matter that has no title.
+  MD041: false
+  # Skills and prompts use inline HTML/XML tags.
+  MD033: false
+  # Do not force table pipes into aligned columns.
+  MD060: false
+  MD024:
+    siblings_only: true
