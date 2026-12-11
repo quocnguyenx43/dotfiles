@@ -193,3 +193,4 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - `common/opencode/opencode.json`: default model `opencode/glm-5.3` (was `opencode/minimax-m3`); replaced the deprecated `autoupdate` with `update: "notify"`; added `skills` (`~/.agents/skills`) and `timezone` (`Asia/Ho_Chi_Minh`, ignored by opencode v2.4.6).
+- `common/opencode/opencode.json`: set `share: "disabled"` so sessions cannot be shared by public link.
