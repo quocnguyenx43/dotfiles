@@ -159,3 +159,11 @@ All notable changes to this project will be documented in this file.
 
 - Removed the `stylua` hook (its path `common/nvim/lua/` no longer exists).
 - Removed the `lumin-ai-*` skills from `common/agents/skills/`.
+
+## [0.1.0] - 2026-12-11 (curl, wget)
+
+### Changed
+
+- Moved `common/curl` and `common/wget` to `archive/common/`. `curl` and `wget` now use their defaults (no `~/.curlrc` or `~/.wgetrc`).
+- Removed the `curl` and `wget` entries from `config/paths.json`.
+- Upgraded `curl` (8.23.0) and `wget` (1.25.0_2) with brew.

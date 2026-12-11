@@ -10,16 +10,6 @@
             "macos": "",
             "ubuntu": ""
         },
-        "curl": {
-            "folder": "curl",
-            "macos": "",
-            "ubuntu": ""
-        },
-        "wget": {
-            "folder": "wget",
-            "macos": "",
-            "ubuntu": ""
-        },
         "git": {
             "folder": "git",
             "macos": "",
