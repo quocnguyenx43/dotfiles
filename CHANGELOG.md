@@ -187,3 +187,9 @@ All notable changes to this project will be documented in this file.
 - Archived the `rclone` config to `archive/common/rclone/` with credentials redacted, and deleted `~/.config/rclone`.
 - Moved `common/yazi` to `archive/common/yazi`; removed the `yazi` entry from `config/paths.json`, and the `yz`, `lzd`, `lzg` shell helpers from `common/zsh/.zshalias`.
 - Updated `README.md` to match installed tools: removed `fastfetch`, `yazi`, `lazygit`, `lazydocker`, `rclone`, `ruff`, `sqlfmt`; added `gh`, `bun`, `mongosh`, `actionlint`, and the database apps. Moved the removed tools to `DEPRECATED-TOOLBOX.md`.
+
+## [0.1.0] - 2026-12-11 (opencode)
+
+### Changed
+
+- `common/opencode/opencode.json`: default model `opencode/glm-5.3` (was `opencode/minimax-m3`); replaced the deprecated `autoupdate` with `update: "notify"`; added `skills` (`~/.agents/skills`) and `timezone` (`Asia/Ho_Chi_Minh`, ignored by opencode v2.4.6).

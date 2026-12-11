@@ -1,6 +1,8 @@
 {
     "$schema": "https://opencode.ai/config.json",
-    "model": "opencode/minimax-m3",
-    "autoupdate": true,
-    "instructions": ["{env:HOME}/.agents/AGENTS.md"]
+    "model": "opencode/glm-5.3",
+    "update": "notify",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "instructions": ["{env:HOME}/.agents/AGENTS.md"],
+    "skills": ["~/.agents/skills"]
 }
