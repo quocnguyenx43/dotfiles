@@ -247,3 +247,9 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - `make agents` (also run by `make install`): runs `make install` in `qn-agentkit` (path `AGENTKIT`, default `~/qn/personal/qn-agentkit`), then every `scripts/agents/*.sh` installer. Pass `ARGS=--dry-run` to preview.
+
+## [0.1.0] - 2026-12-11 (qn-dotfiles-audit)
+
+### Changed
+
+- Moved the `dotfiles-audit` project skill to `qn-agentkit` as `qn-dotfiles-audit` (available to every agent, from any folder); its ledger moved to `~/.artifacts/skills/qn-dotfiles-audit/`.

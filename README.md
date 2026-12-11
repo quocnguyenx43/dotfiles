@@ -72,7 +72,7 @@ Plugins, skills and rules that shape how Claude Code behaves, grouped by role. P
 | Personal | Repo scout, papers scout, idea miner, scholarship finder | `qn-*` | qn-agentkit |
 | Config | Global instructions and rules | `AGENTS.md`, `rules/` | qn-agentkit |
 | Config | Statusline, permissions, output style | `statusline.sh`, `settings.json` | own |
-| Audit | Rubric audit of this machine and repo | `dotfiles-audit` | project skill, `.claude/skills/` |
+| Audit | Rubric audit of this machine and the dotfiles repo | `qn-dotfiles-audit` | qn-agentkit |
 
 Plugins install from `extraKnownMarketplaces` on first launch.
 
