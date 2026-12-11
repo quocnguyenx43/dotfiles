@@ -54,7 +54,7 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 
 ## Claude Harness
 
-Plugins, skills and rules that shape how Claude Code behaves, grouped by role. Plugins: `common/claude/settings.json` (`enabledPlugins`). Instructions, rules and own skills: [qn-agentkit](https://github.com/quocnguyenx43/qn-agentkit) (`make install` there). Tool installers: `scripts/agents/` (run each one standalone).
+Plugins, skills and rules that shape how Claude Code behaves, grouped by role. Plugins: `common/claude/settings.json` (`enabledPlugins`). Instructions, rules and own skills: [qn-agentkit](https://github.com/quocnguyenx43/qn-agentkit). Tool installers: `scripts/agents/`. `make` (or `make agents`) installs both.
 
 | Group | What it does | Items | Source |
 | --- | --- | --- | --- |

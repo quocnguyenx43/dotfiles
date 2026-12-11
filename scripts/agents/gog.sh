@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # gogcli: Google Workspace CLI `gog` (GitHub release binary) + the umbrella `gog` skill for Claude Code only.
-# Run standalone: <script> install|uninstall [--dry-run].
+# Called by `make agents`, or run standalone: <script> install|uninstall [--dry-run].
 #
 # Usage: gog.sh install|uninstall [--dry-run]
 #

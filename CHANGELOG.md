@@ -241,3 +241,9 @@ All notable changes to this project will be documented in this file.
 ### Removed
 
 - `last30days` secret profile and its comment block from `keys/profiles.conf`; the `with-secrets.sh` example now uses the `dsh` profile. The keys themselves stay in `keys/.env.encrypted`.
+
+## [0.1.0] - 2026-12-11 (make agents)
+
+### Added
+
+- `make agents` (also run by `make install`): runs `make install` in `qn-agentkit` (path `AGENTKIT`, default `~/qn/personal/qn-agentkit`), then every `scripts/agents/*.sh` installer. Pass `ARGS=--dry-run` to preview.

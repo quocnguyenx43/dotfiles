@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Agent Reach: CLI (uv tool) + SKILL.md for each agent it detects.
-# Run standalone: <script> install|uninstall [--dry-run].
+# Called by `make agents`, or run standalone: <script> install|uninstall [--dry-run].
 #
 # Usage: agent-reach.sh install|uninstall [--dry-run]
 #

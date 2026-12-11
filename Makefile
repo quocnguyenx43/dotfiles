@@ -18,6 +18,22 @@ install:
 	@if [ -d ./apps ]; then \
 		$(MAKE) -C ./apps install; \
 	fi
+	$(MAKE) agents
+
+# Agents: instructions, rules and skills from qn-agentkit, then every agent tool
+# installer in scripts/agents (scripts that take install|uninstall).
+# Pass ARGS="--dry-run" to preview.
+AGENTKIT ?= $(HOME)/qn/personal/qn-agentkit
+agents:
+	@if [ -d "$(AGENTKIT)" ]; then \
+		$(MAKE) -C "$(AGENTKIT)" install ARGS="$(ARGS)"; \
+	else \
+		echo "skip: qn-agentkit not found at $(AGENTKIT)"; \
+	fi
+	@for f in $$(grep -l 'install)' ./scripts/agents/*.sh); do \
+		echo "tool: $$f"; \
+		bash "$$f" install $(ARGS); \
+	done
 
 uninstall:
 	@if [ -d ./apps ]; then \
@@ -28,4 +44,4 @@ uninstall:
 os-macos:
 	chmod +x ./macos/os.sh && ./macos/os.sh
 
-.PHONY: all encrypt decrypt install uninstall os-macos os-arch
+.PHONY: all encrypt decrypt install agents uninstall os-macos os-arch

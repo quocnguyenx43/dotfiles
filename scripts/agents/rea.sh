@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # REA (Reverse Engineer Anything): CLI (npm global) + SKILL.md for Claude Code only.
-# Run standalone: <script> install|uninstall [--dry-run].
+# Called by `make agents`, or run standalone: <script> install|uninstall [--dry-run].
 #
 # Usage: rea.sh install|uninstall [--dry-run]
 #
