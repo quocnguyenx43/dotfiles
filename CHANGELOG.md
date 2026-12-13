@@ -253,3 +253,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Moved the `dotfiles-audit` project skill to `qn-agentkit` as `qn-dotfiles-audit` (available to every agent, from any folder); its ledger moved to `~/.artifacts/skills/qn-dotfiles-audit/`.
+
+## [0.1.0] - 2026-12-13 (opencode)
+
+### Changed
+
+- `common/opencode/opencode.json`: default model `ollama-cloud/glm-5.4` (was `opencode/glm-5.3`); it uses the `ollama-cloud` auth from `common/opencode-auth/auth.json.tpl`.
