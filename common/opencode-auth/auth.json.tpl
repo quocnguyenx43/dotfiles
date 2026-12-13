@@ -25,5 +25,9 @@
     "nvidia": {
         "type": "api",
         "key": "${NVIDIA_API_KEY}"
+    },
+    "ollama-cloud": {
+        "type": "api",
+        "key": "${OLLAMA_API_KEY}"
     }
 }
