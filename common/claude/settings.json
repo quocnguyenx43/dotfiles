@@ -247,6 +247,9 @@
         ],
         "deny": [
             "Read(./.env*)",
+            "Read(//**/.env)",
+            "Read(//**/.env.keys)",
+            "Read(//**/.env.local)",
             "Read(./secrets/**)",
             "Read(./config/credentials*)",
             "Read(~/.ssh/**)",

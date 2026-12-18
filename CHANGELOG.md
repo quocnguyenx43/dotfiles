@@ -259,3 +259,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - `common/opencode/opencode.json`: default model `ollama-cloud/glm-5.4` (was `opencode/glm-5.3`); it uses the `ollama-cloud` auth from `common/opencode-auth/auth.json.tpl`.
+
+## [0.1.0] - 2026-12-18 (claude deny rules)
+
+### Changed
+
+- `common/claude/settings.json`: deny `Read(//**/.env)`, `Read(//**/.env.keys)` and `Read(//**/.env.local)` anywhere on disk; `Read(./.env*)` covers only the current project.
