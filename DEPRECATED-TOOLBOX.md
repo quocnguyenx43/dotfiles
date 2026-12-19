@@ -40,6 +40,8 @@ Tools and configs no longer in use, or about to be dropped. Removed from `README
 - **Harness** — superpowers, OpenSpec, spec-kit, everything-claude-code, last30days-skill, vercel-labs/skills (`find-skills`), anthropics/feature-dev, anthropics/frontend-design
 - **Video** — [claude-video](https://github.com/bradautomates/claude-video) (`/watch`: turns a video URL or file into timestamped frames and a transcript for the agent; needs `ffmpeg`, `yt-dlp`, Python 3.10+)
 - **Visuals** — [anatomy](https://github.com/wheresryan22/anatomy) (skill: interactive isometric SVG figures of machines and systems; install by `git clone` into `~/.claude/skills/anatomy`)
+- **Experiments** — [researcher](https://github.com/krzysztofdudek/ResearcherSkill) (plugin `researcher@researcher-marketplace`: runs repeated experiments to tune a measurable target, keeps wins, drops failures)
+- **Document review** — [egm](https://github.com/google/elephant-goldfish-model) (plugin `egm@egm`: develops ideas with context and reviews documents with fresh eyes)
 - **Repo docs** — CodeWiki, DeepWiki
 - **Proxy** — 9Router (Config: `archive/common/codex-9router/`)
   - `9r-gpt-5.5` — cx/gpt-5.5, cx/gpt-5.5-review

@@ -64,8 +64,6 @@ Plugins, skills and rules that shape how Claude Code behaves, grouped by role. P
 | Output format | Answer first, ADHD-friendly responses | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | plugin |
 | Safety | Flags insecure code while editing | security-guidance | plugin |
 | Research | Paper writing, review, literature scans, citation checks | [academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | plugin |
-| Experiments | Runs repeated experiments to tune a measurable target, keeps wins, drops failures | [researcher](https://github.com/krzysztofdudek/ResearcherSkill) | plugin |
-| Document review | Develops ideas with context and reviews documents with fresh eyes | [egm](https://github.com/google/elephant-goldfish-model) | plugin |
 | Web access | Read and search Twitter, Reddit, YouTube, GitHub (off globally, enable per project) | [agent-reach](https://github.com/Panniantong/agent-reach) | skill, `scripts/agents/agent-reach.sh` |
 | Google Workspace | Gmail, Calendar, Drive, Docs, Sheets from the terminal (MCP per project) | [gogcli](https://github.com/openclaw/gogcli) | skill + CLI, `scripts/agents/gog.sh` |
 | Reverse engineering | Inspect binaries, apps, websites through an MCP (off globally, enable per project) | [rea](https://github.com/morluto/rea) | skill + MCP, `scripts/agents/rea.sh` |

@@ -290,9 +290,7 @@
         "humanizer@humanizer": true,
         "antislop@anti-slop": true,
         "academic-research-skills@academic-research-skills": true,
-        "researcher@researcher-marketplace": true,
-        "mattpocock-skills@mattpocock": true,
-        "egm@egm": true
+        "mattpocock-skills@mattpocock": true
     },
     "extraKnownMarketplaces": {
         "thedotmack": {
@@ -325,22 +323,10 @@
                 "repo": "Imbad0202/academic-research-skills"
             }
         },
-        "researcher-marketplace": {
-            "source": {
-                "source": "github",
-                "repo": "krzysztofdudek/ResearcherSkill"
-            }
-        },
         "mattpocock": {
             "source": {
                 "source": "github",
                 "repo": "mattpocock/skills"
-            }
-        },
-        "egm": {
-            "source": {
-                "source": "github",
-                "repo": "google/elephant-goldfish-model"
             }
         }
     },
