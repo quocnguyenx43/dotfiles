@@ -28,7 +28,9 @@ run() {
 
 case "$ACTION" in
 install)
-	if command -v rea >/dev/null 2>&1; then
+	# `rea --version` (not `command -v`) also catches a broken global install
+	# (ERR_MODULE_NOT_FOUND), and reinstalls it.
+	if rea --version >/dev/null 2>&1; then
 		echo "  = ok: rea CLI"
 	else
 		run npm install --global rea-agents

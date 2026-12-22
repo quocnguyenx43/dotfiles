@@ -17,6 +17,12 @@ export PATH="$HOME/.local/bin:$PATH"
 
 [[ "${2:-}" == "--dry-run" ]] && DRY=1
 
+# Agent Reach <= 1.5 has `skill --install|--uninstall`; later versions place the
+# skill in `setup` and have `skill link|unlink <skills-dir>`.
+old_cli() {
+	agent-reach skill --help 2>&1 | grep -q -- '--install'
+}
+
 run() {
 	if [[ $DRY -eq 1 ]]; then
 		echo "  [dry-run] $*"
@@ -32,11 +38,21 @@ install)
 	else
 		run uv tool install "$URL"
 	fi
-	run agent-reach skill --install
+	if old_cli; then
+		run agent-reach skill --install
+	else
+		run agent-reach setup
+	fi
 	;;
 uninstall)
 	if command -v agent-reach >/dev/null 2>&1; then
-		run agent-reach skill --uninstall
+		if old_cli; then
+			run agent-reach skill --uninstall
+		else
+			for d in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+				[[ -e "$d/agent-reach" ]] && run agent-reach skill unlink "$d"
+			done
+		fi
 		run uv tool uninstall agent-reach
 	else
 		echo "  = ok: agent-reach not installed"

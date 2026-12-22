@@ -23,7 +23,8 @@ install:
 # Agents: instructions, rules and skills from qn-agentkit, then every agent tool
 # installer in scripts/agents (scripts that take install|uninstall).
 # Pass ARGS="--dry-run" to preview.
-AGENTKIT ?= $(HOME)/qn/personal/qn-agentkit
+# qn-agentkit sits next to this repo (~/qn/personal or ~/qn/area/repos).
+AGENTKIT ?= $(abspath $(CURDIR)/../qn-agentkit)
 agents:
 	@if [ -d "$(AGENTKIT)" ]; then \
 		$(MAKE) -C "$(AGENTKIT)" install ARGS="$(ARGS)"; \
