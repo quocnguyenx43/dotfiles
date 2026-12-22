@@ -5,7 +5,7 @@ repos:
       - id: shfmt
         name: shfmt (scripts)
         files: ^scripts/.*\.sh$
-        args: ["-w"]
+        args: ["-w", "-i", "4"]
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.24.2

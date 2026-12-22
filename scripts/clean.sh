@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 if [ -f ./utils.sh ]; then
-	source ./utils.sh
+    source ./utils.sh
 elif [ -f ./scripts/utils.sh ]; then
-	source ./scripts/utils.sh
+    source ./scripts/utils.sh
 else
-	echo "Error: utils.sh not found in the same directory as this script"
-	exit 1
+    echo "Error: utils.sh not found in the same directory as this script"
+    exit 1
 fi
 
 SCRIPT_DIR=$(get_script_dir)
@@ -31,5 +31,5 @@ echo "----------------------------"
 
 # Cleanning apps
 if [[ -d "$APPS_DIR" ]]; then
-	find "$APPS_DIR" -mindepth 1 -maxdepth 1 ! -name 'Makefile' ! -name '.stowrc' -exec rm -rf {} +
+    find "$APPS_DIR" -mindepth 1 -maxdepth 1 ! -name 'Makefile' ! -name '.stowrc' -exec rm -rf {} +
 fi

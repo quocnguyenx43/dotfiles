@@ -20,46 +20,46 @@ export PATH="$HOME/.local/bin:$PATH"
 # Agent Reach <= 1.5 has `skill --install|--uninstall`; later versions place the
 # skill in `setup` and have `skill link|unlink <skills-dir>`.
 old_cli() {
-	agent-reach skill --help 2>&1 | grep -q -- '--install'
+    agent-reach skill --help 2>&1 | grep -q -- '--install'
 }
 
 run() {
-	if [[ $DRY -eq 1 ]]; then
-		echo "  [dry-run] $*"
-	else
-		"$@"
-	fi
+    if [[ $DRY -eq 1 ]]; then
+        echo "  [dry-run] $*"
+    else
+        "$@"
+    fi
 }
 
 case "$ACTION" in
 install)
-	if command -v agent-reach >/dev/null 2>&1; then
-		echo "  = ok: agent-reach CLI"
-	else
-		run uv tool install "$URL"
-	fi
-	if old_cli; then
-		run agent-reach skill --install
-	else
-		run agent-reach setup
-	fi
-	;;
+    if command -v agent-reach >/dev/null 2>&1; then
+        echo "  = ok: agent-reach CLI"
+    else
+        run uv tool install "$URL"
+    fi
+    if old_cli; then
+        run agent-reach skill --install
+    else
+        run agent-reach setup
+    fi
+    ;;
 uninstall)
-	if command -v agent-reach >/dev/null 2>&1; then
-		if old_cli; then
-			run agent-reach skill --uninstall
-		else
-			for d in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
-				[[ -e "$d/agent-reach" ]] && run agent-reach skill unlink "$d"
-			done
-		fi
-		run uv tool uninstall agent-reach
-	else
-		echo "  = ok: agent-reach not installed"
-	fi
-	;;
+    if command -v agent-reach >/dev/null 2>&1; then
+        if old_cli; then
+            run agent-reach skill --uninstall
+        else
+            for d in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+                [[ -e "$d/agent-reach" ]] && run agent-reach skill unlink "$d"
+            done
+        fi
+        run uv tool uninstall agent-reach
+    else
+        echo "  = ok: agent-reach not installed"
+    fi
+    ;;
 *)
-	echo "Usage: $0 install|uninstall [--dry-run]"
-	exit 1
-	;;
+    echo "Usage: $0 install|uninstall [--dry-run]"
+    exit 1
+    ;;
 esac
