@@ -6,9 +6,13 @@ alias cd='z'
 alias m='make'
 alias cld='claude'
 alias dup='docker ps -a --format "table {{.Names}}\t{{.Status}}" | sort -k3'
+alias oc='opencode'
 
-# DeepSeek Harness: inject only OLLAMA_API_KEY from keys/.env.encrypted
-dsh() { "$HOME/qn/personal/dotfiles/keys/with-secrets.sh" dsh dsh "$@"; }
+# Hermes Agent
+hermes() { "$DOTFILES/keys/with-secrets.sh" hermes hermes "$@"; }
+
+# DSH
+dsh() { "$DOTFILES/keys/with-secrets.sh" dsh dsh "$@"; }
 alias dshw='dsh web'
 alias dsht='dsh dsh-tui'
 alias dshh='dsh headless'
