@@ -47,10 +47,26 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 ## AI
 
 - **Editors** — [Antigravity](https://www.antigravity.google/), [Cursor](https://www.cursor.so/), Delta
-- **Agents** — Claude, Codex, Antigravity CLI, OpenCode, Grokbot, DSH.
+- **Agents** — Claude, Codex, Antigravity CLI, OpenCode, Grokbot, DSH, Hermes Agent (*notice: not in dotfiles — move it with its own backup, see [Hermes Agent](#hermes-agent)*)
 - **MCPs** — Context7, GitHub, Playwright, Notion, Filesystem, Hugging Face, MongoDB, ClickHouse, Langfuse, Datadog, Linear, Slack
 - **Orchestration** — Orca (*notice: back up Orca settings manually — they can't be stored in dotfiles*)
 - **Memory** — claude-mem
+
+## Hermes Agent
+
+Hermes keeps config, API keys, memory, skills and sessions together in `~/.hermes`, and rewrites `config.yaml` itself, so dotfiles does not track it. Move it to a new Mac with its own backup:
+
+```bash
+# Old Mac: one zip with everything (config.yaml, .env, auth.json, SOUL.md, memories, skills, sessions, cron)
+hermes backup -o ~/hermes.zip
+
+# New Mac: install Hermes, then restore and check
+hermes import ~/hermes.zip
+hermes doctor
+```
+
+- The zip holds API keys (`.env`, `auth.json`): copy it by AirDrop or USB, never commit it, and delete it after the import.
+- `hermes doctor` flags paths that do not exist on the new Mac, such as MCP servers that point into other apps.
 
 ## Claude Harness
 
