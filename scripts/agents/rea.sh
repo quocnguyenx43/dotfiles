@@ -26,6 +26,15 @@ run() {
     fi
 }
 
+# REA refuses odd Node majors (e.g. 23), so put fnm's Node 22 first in PATH
+# instead of whatever node the calling shell finds (/usr/local, Homebrew).
+if command -v fnm >/dev/null 2>&1; then
+    eval "$(fnm env --shell bash)"
+    fnm use --install-if-missing 22 >/dev/null || exit 1
+else
+    echo "  ! fnm not found; using $(node --version 2>/dev/null || echo 'no node')"
+fi
+
 case "$ACTION" in
 install)
     # `rea --version` (not `command -v`) also catches a broken global install
