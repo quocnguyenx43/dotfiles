@@ -289,7 +289,6 @@
         "i-have-adhd@i-have-adhd": true,
         "humanizer@humanizer": true,
         "antislop@anti-slop": true,
-        "academic-research-skills@academic-research-skills": true,
         "mattpocock-skills@mattpocock": true
     },
     "extraKnownMarketplaces": {
@@ -315,12 +314,6 @@
             "source": {
                 "source": "github",
                 "repo": "miqdadbadjuber/anti-slop"
-            }
-        },
-        "academic-research-skills": {
-            "source": {
-                "source": "github",
-                "repo": "Imbad0202/academic-research-skills"
             }
         },
         "mattpocock": {
