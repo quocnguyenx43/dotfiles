@@ -1,72 +1,49 @@
-# AI Toolbox
+# Deprecated Toolbox
 
-Tools and configs no longer in use, or about to be dropped. Removed from `README.md`.
+Tools that I no longer use, or plan to drop. The current ones are in [README.md](README.md).
 
-## Core Tools
+> I tried to use all of them, but I'm not into them, or they're not in my workflow, or I get no value from them, or they are dead ❌
 
-- **tmux** — terminal multiplexer (Config: `archive/common/tmux/`), `tmuxinator`, oh-my-zsh `tmux` / `tmuxinator` / `ubuntu` plugins
-- **GNU Stow** — symlink manager, replaced by `mise`
+## Overview
 
-## Fonts
+- Window manager: AeroSpace (`archive/macos/aerospace/`).
+- Key remapping: Karabiner (`archive/macos/karabiner/`).
+- Terminals: iTerm2 (`archive/iterm2/`) and WezTerm (`archive/wezterm/`).
+- Terminal sessions: `tmux` (`archive/common/tmux/`) and `tmuxinator`.
+- Dotfiles: GNU Stow, replaced by mise.
+- Fonts: JetBrains Mono and JetBrains Mono NL.
+- Editors: Neovim (`archive/common/nvim/`), Zed and Windsurf.
+- Apps: Brave, Firefox, Obsidian, TeamViewer, Zalo, Telegram, Discord, CapCut, Steam and BlueStacks.
+- Systems: Arch Linux (`archive/arch/`) and Ubuntu with i3 (`archive/ubuntu/`).
 
-- JetBrains Mono & JetBrains Mono NL (no ligatures)
+## Command Line Tools
 
-## CLI Utilities
+- Files: `yazi` (`archive/common/yazi/`) and `fdfind`.
+- System: `fastfetch`, `espeak-ng` and `wl-clipboard`.
+- Git: `lazygit`.
+- Languages: `ruff`, `harbor` and `sqlfmt` for Python, `coursier` for the JVM, `go` and `cargo`.
+- Containers: `lazydocker` and VMware Fusion.
+- Kubernetes: `kind`, `minikube`, `kubectx`, `kubens`, `k9s`, `helm` and `kustomize`.
+- Cloud: `bq`, `rclone` and `terraform`.
+- Databases: DataGrip, TablePlus and Navicat.
+- API and network: Postman, Proxyman and mitmproxy.
 
-- `fastfetch` — system info
-- `yazi` — terminal file manager (Config: `archive/common/yazi/`)
-- `espeak-ng` — text-to-speech
-- `fdfind` — file finder (Ubuntu name for `fd`)
-- `wl-clipboard` — clipboard (Linux only)
+## AI Setup
 
-## Development Stack
+- Coding agents: Gemini CLI, GitHub Copilot, Qwen Code, Kimi Code, DeepSeek Coder and Jules.
+- Many agents at once: superset.sh, vibe-kanban and Conductor.
+- Model proxy: 9Router (`archive/common/codex-9router/`).
+- Memory: ByteRover CLI and Ruflo.
+- Menu bar: ClaudeBar, CodexBar and AgentPet.
+- Repo docs: CodeWiki and DeepWiki.
+- MCP servers: Docker, Exa and code-review-graph.
+- Skill managers: skills.sh and vercel-labs/skills.
 
-- **JVM** — `coursier` (`cs`, JDK, scala, sbt) (Optional, for Spark/Flink)
-- **Git** — `lazygit`
-- **Containers** — `lazydocker`
-- **Cloud** — `bq`, `rclone` (Config: `archive/common/rclone/`, credentials redacted)
-- **Python** — `ruff`, `harbor`, `sqlfmt`
-- **Go** — `go`
-- **Rust** — `cargo`
-- **DevOps** — `kind` / `minikube`, `kubectx` / `kubens`, `k9s`, `helm`, `kustomize`, `terraform`
+Claude Code plugins and skills:
 
-## AI
-
-- **Editors** — Zed, Windsurf, Neovim
-- **Agents** — Gemini CLI, GitHub Copilot, Qwen Code, Kimi Code, DeepSeek Coder, Jules
-- **MCPs** — Docker, Exa, code-review-graph
-- **Orchestration** — superset.sh, vibe-kanban, Conductor
-- **Memory** — ByteRover CLI, Ruflo
-- **Harness manager** — `npx skills ls` (skills.sh), `npx -y -p ecc-universal@latest ecc` (everything-claude-code)
-- **Harness** — superpowers, OpenSpec, spec-kit, everything-claude-code, last30days-skill, vercel-labs/skills (`find-skills`), anthropics/feature-dev, anthropics/frontend-design
-- **Video** — [claude-video](https://github.com/bradautomates/claude-video) (`/watch`: turns a video URL or file into timestamped frames and a transcript for the agent; needs `ffmpeg`, `yt-dlp`, Python 3.10+)
-- **Visuals** — [anatomy](https://github.com/wheresryan22/anatomy) (skill: interactive isometric SVG figures of machines and systems; install by `git clone` into `~/.claude/skills/anatomy`)
-- **Experiments** — [researcher](https://github.com/krzysztofdudek/ResearcherSkill) (plugin `researcher@researcher-marketplace`: runs repeated experiments to tune a measurable target, keeps wins, drops failures)
-- **Document review** — [egm](https://github.com/google/elephant-goldfish-model) (plugin `egm@egm`: develops ideas with context and reviews documents with fresh eyes)
-- **Repo docs** — CodeWiki, DeepWiki
-- **Proxy** — 9Router (Config: `archive/common/codex-9router/`)
-  - `9r-gpt-5.5` — cx/gpt-5.5, cx/gpt-5.5-review
-  - `9r-gpt-5.4` — cx/gpt-5.4, cx/gpt-5.4-review
-  - `9r-claude-opus` — ag/claude-opus-4-6-thinking, ag/claude-sonnet-4-6, cx/gpt-5.5
-  - `9r-claude-sonnet` — ag/claude-sonnet-4-6, ag/gemini-pro-agent
-- **Menubar** — ClaudeBar, CodexBar, AgentPet
-
-## Desktop Apps
-
-- **Terminal** — [iTerm2](https://iterm2.com/) (Config: `archive/iterm2/`)
-- **Dev** — [VMware Fusion](https://www.vmware.com/), [Postman](https://www.postman.com/)
-- **Databases** — [DataGrip](https://www.jetbrains.com/datagrip/), [TablePlus](https://tableplus.com/), [Navicat](https://www.navicat.com/)
-- **Browsers** — [Brave](https://brave.com/), [Firefox](https://www.mozilla.org/firefox/)
-- **Notes** — [Obsidian](https://obsidian.md/)
-- **Network** — [TeamViewer](https://www.teamviewer.com/), [Proxyman](https://proxyman.io/), [mitmproxy](https://mitmproxy.org/)
-- **Games & Emulators** — [Steam](https://store.steampowered.com/), [BlueStacks](https://www.bluestacks.com/)
-- **Media & Social** — [CapCut](https://capcut.com/), [Zalo](https://zalo.vn/), [Telegram](https://www.telegram.org/), [Discord](https://discord.com/)
-
-## Operating Systems
-
-- **Arch Linux** — `pacman`, `zsh` (Details: `archive/arch/ARCH.md`)
-
-## Repository Layout
-
-- `arch/` — Arch-only configs
-- `os/` — OS-specific docs and package lists
+- [superpowers](https://github.com/obra/superpowers), [OpenSpec](https://github.com/Fission-AI/OpenSpec), [spec-kit](https://github.com/github/spec-kit), [everything-claude-code](https://github.com/affaan-m/ECC), [feature-dev](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev) and [frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design): development workflows.
+- [last30days-skill](https://github.com/mvanhorn/last30days-skill): research on recent topics.
+- [claude-video](https://github.com/bradautomates/claude-video): watch a video.
+- [anatomy](https://github.com/wheresryan22/anatomy): draw machines and systems.
+- [researcher](https://github.com/krzysztofdudek/ResearcherSkill): run repeated experiments.
+- [egm](https://github.com/google/elephant-goldfish-model): review a document.

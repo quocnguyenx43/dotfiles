@@ -1,135 +1,110 @@
 # quocnguyen's dotfiles
 
-Personal dotfiles for macOS: the stack I actively use and how it's set up.
+My dotfiles for macOS, managed with [mise](https://mise.jdx.dev/dotfiles.html).
 
-## Fonts
+> I used to be a Linux user, but after using a Mac for a month, I'm addicted to it, and yeah, I archived all the things related to Linux and completely moved to Mac, but I'm still in love with Linux, and you can check my old setup in the [archive](archive/).
 
-- [FiraCode Nerd Font](https://github.com/tonsky/FiraCode) (Used by Editor)
-- [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font) (Used by sketchybar)
-- [SF Symbols](https://developer.apple.com/sf-symbols/) (Used by sketchybar)
+## Overview
 
-## Core Tools
+- Window manager: [yabai](https://github.com/asmvik/yabai), with [skhd](https://github.com/asmvik/skhd) for hotkeys.
+- Menu bar: [SketchyBar](https://github.com/FelixKratz/SketchyBar).
+- Launcher: [Raycast](https://www.raycast.com/).
+- Fonts: [FiraCode Nerd Font](https://www.nerdfonts.com/), [SF Symbols](https://developer.apple.com/sf-symbols/) and [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font).
+- Shell: [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/), [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting).
+- Editors: [Cursor](https://cursor.com/), [Antigravity](https://antigravity.google/), [Delta](https://delta.dev/) and [Sublime Text](https://www.sublimetext.com/).
+- Coding agents: [Claude Code](https://claude.com/product/claude-code), [Codex](https://github.com/openai/codex), [OpenCode](https://opencode.ai/), [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [Antigravity CLI](https://antigravity.google/product/antigravity-cli) and [Grok Bot](https://x.ai/bot).
+- Other agents: [Hermes Agent](https://github.com/NousResearch/hermes-agent), and [Orca](https://orca.dev/) to run many agents at once.
+- Secrets: [dotenvx](https://dotenvx.com/).
+- Apps: Chrome, Safari, Notion, Spotify, Apple Passwords and Cloudflare WARP.
 
-- [mise](https://mise.jdx.dev/dotfiles.html) — dotfile manager (links, templates, merges)
-- **zsh & Oh My Zsh**
-  - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
-  - [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
+Tools that I no longer use are in [DEPRECATED-TOOLBOX.md](DEPRECATED-TOOLBOX.md). macOS settings and shortcuts are in [macos/MACOS.md](macos/MACOS.md).
 
-## CLI Utilities
+## Command Line Tools
 
-- `fzf` — fuzzy finder
-- `fd` — file finder
-- `eza` — `ls` replacement
-- `zoxide` — smarter `cd`
-- `ripgrep` — recursive search
-- `bat` — `cat` with syntax highlighting
-- `jq` / `yq` — JSON / YAML processors
-- `htop` — process viewer
-- `ffmpeg` / `imagemagick` — media / image processing
-- `yt-dlp` — video / audio downloader (uses `ffmpeg` to merge streams)
-- `7zip` — archives
-- `poppler` — PDF utilities
+- Search: [`fzf`](https://github.com/junegunn/fzf), [`fd`](https://github.com/sharkdp/fd) and [`ripgrep`](https://github.com/BurntSushi/ripgrep).
+- Files: [`eza`](https://github.com/eza-community/eza), [`bat`](https://github.com/sharkdp/bat), [`zoxide`](https://github.com/ajeetdsouza/zoxide) and [`7zip`](https://www.7-zip.org/).
+- Data: [`jq`](https://github.com/jqlang/jq) and [`yq`](https://github.com/mikefarah/yq).
+- Media: [`ffmpeg`](https://ffmpeg.org/), [`imagemagick`](https://imagemagick.org/), [`poppler`](https://poppler.freedesktop.org/) and [`yt-dlp`](https://github.com/yt-dlp/yt-dlp).
+- System: [`htop`](https://htop.dev/), [`curl`](https://curl.se/), [`wget`](https://www.gnu.org/software/wget/) and [`openssh`](https://www.openssh.com/).
+- Git: [`git`](https://git-scm.com/), [`gh`](https://github.com/cli/cli), [`delta`](https://github.com/dandavison/delta), [`pre-commit`](https://github.com/pre-commit/pre-commit) and [`actionlint`](https://github.com/rhysd/actionlint).
+- Languages: [`uv`](https://github.com/astral-sh/uv) for Python, [`fnm`](https://github.com/Schniz/fnm) and [`bun`](https://github.com/oven-sh/bun) for JavaScript, and [`lua`](https://www.lua.org/) for SketchyBar.
+- Containers and cloud: [Docker Desktop](https://www.docker.com/products/docker-desktop/), [`kubectl`](https://kubernetes.io/docs/reference/kubectl/), [`gcloud`](https://cloud.google.com/sdk/gcloud) and [`aws`](https://aws.amazon.com/cli/).
+- Databases: [`mongosh`](https://www.mongodb.com/docs/mongodb-shell/), [MongoDB Compass](https://www.mongodb.com/products/tools/compass), [Redis Insight](https://redis.io/insight/) and [`dvc`](https://github.com/treeverse/dvc).
 
-## Development Stack
+## AI Setup
 
-- **System** — `curl`, `wget`, `openssh`, `make`
-- **Git** — `git`, `gh`, `git-delta`
-- **Containers** — `docker`
-- **Python** — `uv`
-- **JavaScript** — `node`, `npm`, `fnm`, `bun`
-- **Lua** — `lua` (Used by sketchybar)
-- **DevOps** — `kubectl` (Optional)
-- **Cloud** — `gcloud`, `aws-cli` (Optional)
-- **Databases** — `mongosh`, MongoDB Compass, Redis Insight
-- **Other** — `pre-commit`, `actionlint`
-- **Work (Lumin)** — `dvc`
+Claude Code plugins, from `common/claude/settings.json`:
 
-## AI
+- [mattpocock-skills](https://github.com/mattpocock/skills): specs, TDD and code review.
+- [claude-mem](https://github.com/thedotmack/claude-mem): memory across sessions.
+- [antislop](https://github.com/miqdadbadjuber/anti-slop) and [humanizer](https://github.com/blader/humanizer): less generic AI writing, code and UI.
+- [i-have-adhd](https://github.com/ayghri/i-have-adhd): short replies, answer first.
+- security-guidance: warnings about insecure code.
 
-- **Editors** — [Antigravity](https://www.antigravity.google/), [Cursor](https://www.cursor.so/), Delta
-- **Agents** — Claude, Codex, Antigravity CLI, OpenCode, Grokbot, DSH, Hermes Agent (*notice: not in dotfiles — move it with its own backup, see [Hermes Agent](#hermes-agent)*)
-- **MCPs** — Context7, GitHub, Playwright, Notion, Filesystem, Hugging Face, MongoDB, ClickHouse, Langfuse, Datadog, Linear, Slack
-- **Orchestration** — Orca (*notice: back up Orca settings manually — they can't be stored in dotfiles*)
-- **Memory** — claude-mem
+Agent tools, from `scripts/agents/`. Their skills are off by default and turned on per project:
 
-## Hermes Agent
+- [agent-reach](https://github.com/Panniantong/agent-reach): read and search social media, YouTube and GitHub.
+- [gogcli](https://github.com/openclaw/gogcli): Gmail, Calendar, Drive, Docs and Sheets.
+- [rea](https://github.com/morluto/rea): reverse engineer apps, binaries and websites.
 
-Hermes keeps config, API keys, memory, skills and sessions together in `~/.hermes`, and rewrites `config.yaml` itself, so dotfiles does not track it. Move it to a new Mac with its own backup:
+MCP servers: GitHub, Context7, Notion, Gemini Notebook, Playwright, Chrome DevTools, Filesystem and Brave Search.
 
-```bash
-# Old Mac: one zip with everything (config.yaml, .env, auth.json, SOUL.md, memories, skills, sessions, cron)
-hermes backup -o ~/hermes.zip
+My own instructions and skills live in `qn-agentkit` (TBA).
 
-# New Mac: install Hermes, then restore and check
-hermes import ~/hermes.zip
-hermes doctor
+## Installation
+
+Install the requirements, then clone and install:
+
+```sh
+brew install mise uv jq fnm dotenvx/brew/dotenvx
+git clone https://github.com/quocnguyenx43/dotfiles.git
+cd dotfiles
+make install PROFILE=personal
 ```
 
-- The zip holds API keys (`.env`, `auth.json`): copy it by AirDrop or USB, never commit it, and delete it after the import.
-- `hermes doctor` flags paths that do not exist on the new Mac, such as MCP servers that point into other apps.
+The profile is `personal` or `work`. It is saved, so later changes need only:
 
-## Claude Harness
+```sh
+make install
+```
 
-Plugins, skills and rules that shape how Claude Code behaves, grouped by role. Plugins: `common/claude/settings.json` (`enabledPlugins`). Instructions, rules and own skills: [qn-agentkit](https://github.com/quocnguyenx43/qn-agentkit). Tool installers: `scripts/agents/`. `make` (or `make agents`) installs both.
+Use `make status` to list the files that differ from the repo.
 
-| Group | What it does | Items | Source |
-| --- | --- | --- | --- |
-| Engineering | Grilling, spec and ticket flows, TDD, code review, domain modelling | [mattpocock-skills](https://github.com/mattpocock/skills) | plugin |
-| Memory | Persists observations across sessions | [claude-mem](https://github.com/thedotmack/claude-mem) | plugin |
-| Output quality | Filters generic AI text, code, UI; cuts AI-sounding prose | [antislop](https://github.com/miqdadbadjuber/anti-slop), [humanizer](https://github.com/blader/humanizer) | plugin |
-| Output format | Answer first, ADHD-friendly responses | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | plugin |
-| Safety | Flags insecure code while editing | security-guidance | plugin |
-| Web access | Read and search Twitter, Reddit, YouTube, GitHub (off globally, enable per project) | [agent-reach](https://github.com/Panniantong/agent-reach) | skill, `scripts/agents/agent-reach.sh` |
-| Google Workspace | Gmail, Calendar, Drive, Docs, Sheets from the terminal (MCP per project) | [gogcli](https://github.com/openclaw/gogcli) | skill + CLI, `scripts/agents/gog.sh` |
-| Reverse engineering | Inspect binaries, apps, websites through an MCP (off globally, enable per project) | [rea](https://github.com/morluto/rea) | skill + MCP, `scripts/agents/rea.sh` |
-| Personal | Repo scout, papers scout, idea miner, scholarship finder | `qn-*` | qn-agentkit |
-| Config | Global instructions and rules | `AGENTS.md`, `rules/` | qn-agentkit |
-| Config | Statusline, permissions, output style | `statusline.sh`, `settings.json` | own |
-| Audit | Rubric audit of this machine and the dotfiles repo | `qn-dotfiles-audit` | qn-agentkit |
-
-Plugins install from `extraKnownMarketplaces` on first launch.
-
-Skill run artifacts and ledgers live in `~/qn/agent-artifacts/skills/<skill>/` (outside this repo). When you change device, sync this folder to the new device by hand, or the scout ledgers and past runs are lost.
-
-## Desktop Apps
-
-- **Dev** — [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- **Databases** — [MongoDB Compass](https://www.mongodb.com/try/download/compass), [RedisInsight](https://redis.com/redis-enterprise/redis-insight/)
-- **Browsers** — [Chrome](https://www.google.com/chrome/), Safari
-- **Notes** — [Sublime Text](https://www.sublimetext.com/), [Notion & Notion Calendar](https://www.notion.so/)
-- **Network** — [Cloudflare](https://www.cloudflare.com/)
-- **Secrets** — Apple Passwords
-- **Media & Social** — [Spotify](https://www.spotify.com/)
-
-## Operating Systems
-
-- **macOS** — `brew`, `zsh` (Details: `macos/MACOS.md`)
+Keys and work configs come from a private repo next to this one, `../dotfiles-private`. Without it, the install skips the files that need a key.
 
 ## Repository Layout
 
-- `mise.toml` — which file goes where in `$HOME`
-- `mise.keys.toml` — the same, for files that need keys
-- `mise.personal.toml` — the profile of personal machines
-- `secret-profiles.conf` — which app gets which key (key names only)
-- `common/` — cross-platform configs
-- `macos/` — macOS-only configs and docs
-- `scripts/agents.sh` — installs every agent tool; one file per tool in `scripts/agents/`
-- `scripts/with-secrets.sh` — runs an app with only the keys listed for it in `secret-profiles.conf`
-- `archive/` — retired configs
+```text
+mise.toml               # Which file goes where in $HOME
+mise.keys.toml          # The same, for files that need a key
+mise.personal.toml      # Profile of a personal Mac
+secret-profiles.conf    # Which app gets which key (names only)
+Makefile                # install, status, agents, encrypt, decrypt, uninstall
+common/                 # Configs for any OS
+macos/                  # Configs and notes for macOS
+scripts/                # Agent tool installers and the key injector
+archive/                # Configs that I no longer use
+```
 
-## Keys and Work Configs
+To add a config, put the file in `common/` or `macos/` and add a line to `mise.toml`. If it needs a key, write `{{ get_env(name="KEY_NAME") }}` in its place, end the file name with `.tera`, and add the line to `mise.keys.toml` instead.
 
-Every app has its config here. A separate private repo, at `$DOTFILES_PRIVATE` (default: `../dotfiles-private`), holds only the keys and what my job adds on top. Without it the install still works and skips the files that need keys.
+## Moving to a New Mac
 
-## Usage
+`make install` does not cover these:
 
-- `make install PROFILE=work` (or `personal`) — first run; the profile is saved for the next `make install`
-- `make status` — files that differ from the repos
-- `make agents` — agent instructions, skills and tools only (`ARGS=--dry-run` previews)
-- `make encrypt` — encrypt the values you typed in `.env.encrypted`; `make decrypt` writes a readable copy to `.env`
+- Keys: copy `.env.keys` to `dotfiles-private/keys/`.
+- Orca: back up its settings from the app.
+- Skill results: copy `~/qn/agent-artifacts/`.
+- Hermes Agent: move it with its own backup.
 
-To add a config: put the file in `common/` or `macos/`, then add a line to `mise.toml`. If it needs a key, write `{{ get_env(name="KEY_NAME") }}` in a `.tera` file and add the line to `mise.keys.toml`.
+```sh
+hermes backup -o ~/hermes.zip    # Old Mac
+hermes import ~/hermes.zip       # New Mac
+hermes doctor                    # Check for broken paths
+```
+
+`.env.keys` and `hermes.zip` hold real keys. Send them by AirDrop or USB, never commit them, and delete the zip after the import.
 
 ## Author
 
-**Quoc Nguyen** — [GitHub](https://github.com/quocnguyenx43/) · [LinkedIn](https://www.linkedin.com/in/quocnguyenx43/) · [Email](mailto:quocnguyenx43@gmail.com)
+Quoc Nguyen: [GitHub](https://github.com/quocnguyenx43/), [LinkedIn](https://www.linkedin.com/in/quocnguyenx43/) and [email](mailto:quocnguyenx43@gmail.com).
