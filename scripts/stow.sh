@@ -40,7 +40,9 @@ fi
 # plaintext. Requires keys/.env.keys (private, gitignored). When it's missing (e.g. a fresh
 # machine), each var falls back to a YOUR_<NAME>__UNSET sentinel so templates still render
 # (with a visible warning) instead of leaking a literal ${VAR} into configs.
-KEYS_DIR=$(get_clean_absolute_path "$SCRIPT_DIR/../keys")
+# Keys and private overlays live in a separate private repo (same folder layout as this one).
+KEYS_REPO="${DOTFILES_KEYS:-$SCRIPT_DIR/../../dotfiles-keys}"
+KEYS_DIR="$KEYS_REPO/keys"
 TPL_KEYS=""
 if [[ -f "$KEYS_DIR/.env.encrypted" ]]; then
     # Var NAMES are plaintext in .env.encrypted even without the private key.
@@ -157,9 +159,16 @@ process_section() {
         echo "Config folder (value): $config_folder"
         echo "Config folder (full path): $config_folder_full_path"
 
-        if [[ "$config_folder" == "null" || ! -d "$config_folder_full_path" ]]; then
-            echo "Error: 'config_folder does not exist' or 'config_folder value is null'"
+        # Same folder in the private repo: its files are copied on top of the public ones.
+        local private_folder_full_path="$KEYS_REPO/$config_folder"
+        echo "Private folder (full path): $private_folder_full_path"
+
+        if [[ "$config_folder" == "null" ]]; then
+            echo "Error: 'config_folder value is null'"
             exit 1
+        elif [[ ! -d "$config_folder_full_path" && ! -d "$private_folder_full_path" ]]; then
+            echo "  (skip: no config folder in this repo or in $KEYS_REPO)"
+            continue
         else
             echo "  = exists:  $config_folder_full_path"
         fi
@@ -205,9 +214,10 @@ process_section() {
         # fi
 
         # Copy config files if folder exists
-        if [[ -d "$config_folder_full_path" ]]; then
+        if [[ -d "$config_folder_full_path" || -d "$private_folder_full_path" ]]; then
             copy_all_files_and_folders_from_src_to_dst "$config_folder_full_path" "$target_folder_app"
-            echo "  → copied configs from $config_folder_full_path to $target_folder_app"
+            copy_all_files_and_folders_from_src_to_dst "$private_folder_full_path" "$target_folder_app"
+            echo "  → copied configs from $config_folder_full_path and $private_folder_full_path to $target_folder_app"
 
             # Pick profile-specific files (*.work.* / *.personal.*) by $PC_TYPE.
             # Runs before rendering so it also covers *.tpl overrides.
