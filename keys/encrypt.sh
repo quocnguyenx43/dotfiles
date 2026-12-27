@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-ROOT="${DOTFILES_KEYS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/dotfiles-keys}/keys"
+ROOT="${DOTFILES_PRIVATE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/dotfiles-private}/keys"
 cd "$ROOT"
 
 if ! command -v dotenvx >/dev/null 2>&1; then

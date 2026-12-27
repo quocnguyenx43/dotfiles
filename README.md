@@ -116,7 +116,7 @@ Skill run artifacts and ledgers live in `~/qn/agent-artifacts/skills/<skill>/` (
 
 ## Keys and Private Configs
 
-Keys, SSH, MCP and work configs live in a separate private repo with the same folder layout, at `$DOTFILES_KEYS` (default: `../dotfiles-keys`). `scripts/stow.sh` copies its folders on top of the ones here and fills the `*.tpl` files with its keys. Without that repo the install still works: templates keep their placeholders.
+Keys, SSH, MCP and work configs live in a separate private repo with the same folder layout, at `$DOTFILES_PRIVATE` (default: `../dotfiles-private`). `scripts/stow.sh` copies its folders on top of the ones here and fills the `*.tpl` files with its keys. Without that repo the install still works: templates keep their placeholders.
 
 ## Usage
 

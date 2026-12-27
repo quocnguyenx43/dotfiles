@@ -41,7 +41,7 @@ fi
 # machine), each var falls back to a YOUR_<NAME>__UNSET sentinel so templates still render
 # (with a visible warning) instead of leaking a literal ${VAR} into configs.
 # Keys and private overlays live in a separate private repo (same folder layout as this one).
-KEYS_REPO="${DOTFILES_KEYS:-$SCRIPT_DIR/../../dotfiles-keys}"
+KEYS_REPO="${DOTFILES_PRIVATE:-$SCRIPT_DIR/../../dotfiles-private}"
 KEYS_DIR="$KEYS_REPO/keys"
 TPL_KEYS=""
 if [[ -f "$KEYS_DIR/.env.encrypted" ]]; then

@@ -13,7 +13,7 @@
 #   ./keys/with-secrets.sh dsh dsh web
 set -euo pipefail
 
-ROOT="${DOTFILES_KEYS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/dotfiles-keys}"
+ROOT="${DOTFILES_PRIVATE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/dotfiles-private}"
 ENC="$ROOT/keys/.env.encrypted"
 KEYS="$ROOT/keys/.env.keys"
 PROFILES="$ROOT/keys/profiles.conf"
