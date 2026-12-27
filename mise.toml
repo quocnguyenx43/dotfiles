@@ -1,5 +1,5 @@
 # What goes where in $HOME. Applied by `make install`.
-# mise.keys.toml: files that need keys. mise.personal.toml: personal machines.
+# mise.keys.toml: files that need keys. mise.personal.toml: the personal profile.
 # Work machines also load dotfiles-private/work/mise.work.toml.
 #
 # symlink: an edit in the repo is live at once.

@@ -1,5 +1,2 @@
 [vars]
 profile = "PERSONAL"
-
-[dotfiles]
-"~/.cursor/mcp.json/personal" = { source = "common/cursor/mcp.personal.json", merge = true }
