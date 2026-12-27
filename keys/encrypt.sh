@@ -23,6 +23,12 @@ if [ ! -f .env.encrypted ]; then
   exit 1
 fi
 
+# Fail closed: never write a plaintext secret file that Git can commit.
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && ! git check-ignore -q .env.keys; then
+  echo "error: .env.keys is not ignored by Git in $ROOT - add it to .gitignore first." >&2
+  exit 1
+fi
+
 dotenvx encrypt -f .env.encrypted -fk .env.keys
 
 echo
