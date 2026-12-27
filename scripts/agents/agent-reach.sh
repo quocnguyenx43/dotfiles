@@ -1,65 +1,27 @@
 #!/usr/bin/env bash
-# Agent Reach: CLI (uv tool) + SKILL.md for each agent it detects.
-# Called by `make agents`, or run standalone: <script> install|uninstall [--dry-run].
-#
-# Usage: agent-reach.sh install|uninstall [--dry-run]
-#
-# The skill is off globally via skillOverrides in common/claude/settings.json.
-# Enable per project: {"skillOverrides": {"agent-reach": "on"}} in <project>/.claude/settings.json.
-# ~/.agent-reach (config, cookies) is never touched here.
+# Agent Reach: web research CLI (uv) and its skill. ~/.agent-reach is never touched.
+# The skill is off globally (skillOverrides in common/claude/settings.json). To enable it in a
+# project, set "agent-reach" to "on" in the skillOverrides of <project>/.claude/settings.json.
+source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
-set -u
+# Up to 1.5 the CLI has `skill --install`; later versions have `setup` and `skill unlink`.
+is_old() { [[ "$(agent-reach skill --help 2>&1)" == *--install* ]]; }
 
-URL="https://github.com/Panniantong/agent-reach/archive/main.zip"
-DRY="${DRY:-0}"
-ACTION="${1:-}"
-export PATH="$HOME/.local/bin:$PATH"
-
-[[ "${2:-}" == "--dry-run" ]] && DRY=1
-
-# Agent Reach <= 1.5 has `skill --install|--uninstall`; later versions place the
-# skill in `setup` and have `skill link|unlink <skills-dir>`.
-old_cli() {
-    agent-reach skill --help 2>&1 | grep -q -- '--install'
+tool_install() {
+    has agent-reach || run uv tool install https://github.com/Panniantong/agent-reach/archive/main.zip || return
+    if is_old; then run agent-reach skill --install; else run agent-reach setup; fi
 }
 
-run() {
-    if [[ $DRY -eq 1 ]]; then
-        echo "  [dry-run] $*"
+tool_uninstall() {
+    has agent-reach || return 0
+    if is_old; then
+        run agent-reach skill --uninstall
     else
-        "$@"
+        for dir in ~/.claude/skills ~/.agents/skills; do
+            [[ ! -e "$dir/agent-reach" ]] || run agent-reach skill unlink "$dir"
+        done
     fi
+    run uv tool uninstall agent-reach
 }
 
-case "$ACTION" in
-install)
-    if command -v agent-reach >/dev/null 2>&1; then
-        echo "  = ok: agent-reach CLI"
-    else
-        run uv tool install "$URL"
-    fi
-    if old_cli; then
-        run agent-reach skill --install
-    else
-        run agent-reach setup
-    fi
-    ;;
-uninstall)
-    if command -v agent-reach >/dev/null 2>&1; then
-        if old_cli; then
-            run agent-reach skill --uninstall
-        else
-            for d in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
-                [[ -e "$d/agent-reach" ]] && run agent-reach skill unlink "$d"
-            done
-        fi
-        run uv tool uninstall agent-reach
-    else
-        echo "  = ok: agent-reach not installed"
-    fi
-    ;;
-*)
-    echo "Usage: $0 install|uninstall [--dry-run]"
-    exit 1
-    ;;
-esac
+main "$@"

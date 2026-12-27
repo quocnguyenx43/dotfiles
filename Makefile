@@ -1,61 +1,51 @@
-# Recipes source bash scripts that use bashisms (process substitution `< <(...)`,
-# arrays, BASH_SOURCE). Default make SHELL is /bin/sh (POSIX mode) which disables
-# those, so force bash.
-SHELL := /bin/bash
-, := ,
+PRIVATE := $(or $(DOTFILES_PRIVATE),$(abspath ../dotfiles-private))
+KEYS := $(PRIVATE)/keys
+AGENTKIT ?= $(abspath ../qn-agentkit)
 
-all: install
-
-encrypt:
-	./keys/encrypt.sh
-
-decrypt:
-	./keys/decrypt.sh
-
-# mise reads its own config folder, so the profile never leaks into other mise projects.
-PRIVATE := $(or $(DOTFILES_PRIVATE),$(abspath $(CURDIR)/../dotfiles-private))
+# mise gets its own config folder, so the profile never leaks into other mise projects.
 CONFIG := $(HOME)/.config/dotfiles
 PROFILE ?= $(shell cat $(CONFIG)/profile 2>/dev/null)
-HAS_KEYS := $(wildcard $(PRIVATE)/keys/.env.keys)
-KEYS := $(if $(HAS_KEYS),dotenvx run -q --overload -f $(PRIVATE)/keys/.env.encrypted -fk $(PRIVATE)/keys/.env.keys --)
-MISE := umask 077 && cd $(CONFIG) && MISE_CONFIG_DIR=$(CONFIG) MISE_ENV=$(if $(HAS_KEYS),keys$(,))$(PROFILE) $(KEYS) mise dot
+
+ENVS := $(PROFILE)
+ifneq ($(wildcard $(KEYS)/.env.keys),)
+ENVS := $(PROFILE),keys
+WITH_KEYS := dotenvx run -q --overload -f $(KEYS)/.env.encrypted -fk $(KEYS)/.env.keys --
+endif
+MISE := umask 077 && cd $(CONFIG) && MISE_CONFIG_DIR=$(CONFIG) MISE_ENV=$(ENVS) $(WITH_KEYS) mise dot
 
 # First run on a machine: make install PROFILE=work (or personal). The choice is saved.
 install: link
 	@$(MISE) apply
-	$(MAKE) agents
+	@$(MAKE) agents
 
 # Which files differ from the repos. Do not use `mise dot diff`: it prints key values.
 status: link
 	@$(MISE) status
 
-link:
-	@case "$(PROFILE)" in work|personal) ;; *) echo "Run: make install PROFILE=work (or personal)"; exit 1;; esac
-	@mkdir -p $(CONFIG)/conf.d
-	@echo $(PROFILE) > $(CONFIG)/profile
-	@ln -sfn $(CURDIR) $(CONFIG)/conf.d/dotfiles
-	@if [ -d $(PRIVATE)/work ]; then ln -sfn $(PRIVATE)/work $(CONFIG)/conf.d/work; else rm -f $(CONFIG)/conf.d/work; fi
-
-# Agents: instructions, rules and skills from qn-agentkit, then every agent tool
-# installer in scripts/agents (scripts that take install|uninstall).
-# Pass ARGS="--dry-run" to preview.
-# qn-agentkit sits next to this repo (~/qn/personal or ~/qn/area/repos).
-AGENTKIT ?= $(abspath $(CURDIR)/../qn-agentkit)
-agents:
-	@if [ -d "$(AGENTKIT)" ]; then \
-		$(MAKE) -C "$(AGENTKIT)" install ARGS="$(ARGS)"; \
-	else \
-		echo "skip: qn-agentkit not found at $(AGENTKIT)"; \
-	fi
-	@for f in $$(grep -l 'install)' ./scripts/agents/*.sh); do \
-		echo "tool: $$f"; \
-		bash "$$f" install $(ARGS); \
-	done
-
 uninstall: link
 	@$(MISE) unapply
 
-os-macos:
-	chmod +x ./macos/os.sh && ./macos/os.sh
+link:
+	@case "$(PROFILE)" in work|personal) ;; *) echo "Run: make install PROFILE=work (or personal)"; exit 1;; esac
+	@[ ! -d $(KEYS) ] || [ -f $(KEYS)/.env.keys ] || { echo "Copy .env.keys from your backup to $(KEYS), then run this again"; exit 1; }
+	@rm -rf $(CONFIG)/conf.d && mkdir -p $(CONFIG)/conf.d
+	@ln -s $(CURDIR) $(wildcard $(PRIVATE)/work) $(CONFIG)/conf.d/
+	@echo $(PROFILE) > $(CONFIG)/profile
 
-.PHONY: all encrypt decrypt install status link agents uninstall os-macos os-arch
+# Agent instructions and skills, then the agent tools. ARGS=--dry-run previews.
+agents:
+	@if [ -d $(AGENTKIT) ]; then $(MAKE) -C $(AGENTKIT) install ARGS="$(ARGS)"; else echo "skip: no $(AGENTKIT)"; fi
+	@./scripts/agents.sh install $(ARGS)
+
+# Encrypt the values that you typed in .env.encrypted.
+encrypt:
+	@cd $(KEYS) && dotenvx encrypt -f .env.encrypted -fk .env.keys
+
+# Write a readable copy to .env. Stops if Git does not ignore that file.
+decrypt:
+	@cd $(KEYS) && { git check-ignore -q .env || { echo "Stop: Git does not ignore .env"; exit 1; }; } && umask 077 && rm -f .env && dotenvx decrypt -f .env.encrypted -fk .env.keys --stdout > .env
+
+os-macos:
+	@./macos/os.sh
+
+.PHONY: install status uninstall link agents encrypt decrypt os-macos

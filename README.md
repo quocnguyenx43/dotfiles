@@ -110,10 +110,11 @@ Skill run artifacts and ledgers live in `~/qn/agent-artifacts/skills/<skill>/` (
 - `mise.toml` — which file goes where in `$HOME`
 - `mise.keys.toml` — the same, for files that need keys
 - `mise.personal.toml` — the profile of personal machines
+- `secret-profiles.conf` — which app gets which key (key names only)
 - `common/` — cross-platform configs
 - `macos/` — macOS-only configs and docs
-- `keys/` — scripts to encrypt, decrypt and inject keys, and which app gets which key (no key values here)
-- `scripts/agents/` — agent tool installers
+- `scripts/agents.sh` — installs every agent tool; one file per tool in `scripts/agents/`
+- `scripts/with-secrets.sh` — runs an app with only the keys listed for it in `secret-profiles.conf`
 - `archive/` — retired configs
 
 ## Keys and Work Configs
@@ -124,6 +125,8 @@ Every app has its config here. A separate private repo, at `$DOTFILES_PRIVATE` (
 
 - `make install PROFILE=work` (or `personal`) — first run; the profile is saved for the next `make install`
 - `make status` — files that differ from the repos
+- `make agents` — agent instructions, skills and tools only (`ARGS=--dry-run` previews)
+- `make encrypt` — encrypt the values you typed in `.env.encrypted`; `make decrypt` writes a readable copy to `.env`
 
 To add a config: put the file in `common/` or `macos/`, then add a line to `mise.toml`. If it needs a key, write `{{ get_env(name="KEY_NAME") }}` in a `.tera` file and add the line to `mise.keys.toml`.
 

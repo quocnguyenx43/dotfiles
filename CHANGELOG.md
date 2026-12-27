@@ -278,3 +278,11 @@ All notable changes to this project will be documented in this file.
 ### Removed
 
 - `~/.zsh_os`, `~/.zsh_os_version`, `~/.zsh_os_arch`, `~/.zsh_pc_type` and the `OS`, `OS_VERSION`, `OS_ARCH` and `PC_TYPE` variables.
+
+## [0.1.0] - 2026-12-27 (simpler scripts)
+
+### Changed
+
+- `scripts/agents.sh` runs the installers in `scripts/agents/`, which share `common.sh`. A failed tool now makes `make agents` fail, and the other tools still run.
+- `make encrypt` and `make decrypt` replace `keys/encrypt.sh` and `keys/decrypt.sh`. Only the owner can read `.env`.
+- `keys/with-secrets.sh` and `keys/profiles.conf` moved to `scripts/with-secrets.sh` and `secret-profiles.conf`. The script stops when a key is missing. Before, the app started without it.

@@ -9,10 +9,10 @@ alias dup='docker ps -a --format "table {{.Names}}\t{{.Status}}" | sort -k3'
 alias oc='opencode'
 
 # Hermes Agent
-hermes() { "$DOTFILES/keys/with-secrets.sh" hermes hermes "$@"; }
+hermes() { "$DOTFILES/scripts/with-secrets.sh" hermes hermes "$@"; }
 
 # DSH
-dsh() { "$DOTFILES/keys/with-secrets.sh" dsh dsh "$@"; }
+dsh() { "$DOTFILES/scripts/with-secrets.sh" dsh dsh "$@"; }
 alias dshw='dsh web'
 alias dsht='dsh dsh-tui'
 alias dshh='dsh headless'
