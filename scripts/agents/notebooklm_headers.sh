@@ -4,7 +4,7 @@
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/home/linuxbrew/.linuxbrew/bin:$PATH"
 
-DOTFILES="${DOTFILES:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+DOTFILES_KEYS="${DOTFILES_KEYS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/dotfiles-keys}"
 adc=$(dotenvx get GEMINI_NOTEBOOK_ADC_B64 -f "$DOTFILES_KEYS/keys/.env.encrypted" -fk "$DOTFILES_KEYS/keys/.env.keys" | base64 -d)
 
 token=$(curl -sf https://oauth2.googleapis.com/token \
