@@ -27,9 +27,7 @@ for f in ~/.config/zsh/{path,tools,aliases,functions}.zsh; do
 done
 unset f
 
-if [[ "$PC_TYPE" == "WORK" ]]; then
-    source ~/.config/zsh/work.zsh
-fi
+[[ -f ~/.config/zsh/work.zsh ]] && source ~/.config/zsh/work.zsh
 
 # Agent shells (Claude Code sets CLAUDECODE=1): drop interactive aliases.
 # Why: cd->z fails without zoxide's hook, and aliases like g/rd break `g() {...}` in scripts.

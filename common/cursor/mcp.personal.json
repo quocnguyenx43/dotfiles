@@ -1,0 +1,17 @@
+{
+    "mcpServers": {
+        "notion": {
+            "url": "https://mcp.notion.com/mcp",
+            "disabled": false
+        },
+        "gemini-notebook": {
+            "type": "http",
+            "url": "https://notebook.googleapis.com/mcp",
+            "headers": {
+                "Authorization": "Bearer ${GEMINI_NOTEBOOK_ACCESS_TOKEN}",
+                "x-goog-user-project": "${GEMINI_NOTEBOOK_GCP_PROJECT_ID}"
+            },
+            "disabled": false
+        }
+    }
+}

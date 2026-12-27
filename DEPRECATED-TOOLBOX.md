@@ -5,6 +5,7 @@ Tools and configs no longer in use, or about to be dropped. Removed from `README
 ## Core Tools
 
 - **tmux** — terminal multiplexer (Config: `archive/common/tmux/`), `tmuxinator`, oh-my-zsh `tmux` / `tmuxinator` / `ubuntu` plugins
+- **GNU Stow** — symlink manager, replaced by `mise`
 
 ## Fonts
 

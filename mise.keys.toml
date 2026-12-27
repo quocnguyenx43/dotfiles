@@ -1,0 +1,9 @@
+# Templates filled with keys from dotfiles-private. Skipped when that repo is absent.
+
+[dotfiles]
+"~/.gitconfig" = { source = "common/git/gitconfig.tera", mode = "template" }
+"~/.cursor/mcp.json/base" = { source = "common/cursor/mcp.json.tera", merge = true, template = "tera" }
+"~/.gemini/config/mcp_config.json" = { source = "common/antigravity/mcp_config.json.tera", mode = "template", permissions = "0600" }
+"~/.local/share/opencode/auth.json/base" = { source = "common/opencode/auth.json.tera", merge = true, template = "tera" }
+"~/Library/Application Support/gogcli/credentials.json" = { source = "common/gogcli/credentials.json.tera", mode = "template", permissions = "0600" }
+"~/Library/Application Support/Claude/claude_desktop_config.json/base" = { source = "macos/claude_desktop/claude_desktop_config.json.tera", merge = true, template = "tera" }

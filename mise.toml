@@ -1,0 +1,27 @@
+# What goes where in $HOME. Applied by `make install`.
+# mise.keys.toml: files that need keys. mise.personal.toml: personal machines.
+# Work machines also load dotfiles-private/work/mise.work.toml.
+#
+# symlink: an edit in the repo is live at once.
+# copy:    the app can rewrite its file without touching this repo.
+# merge:   only the keys in the source are ours; the rest belongs to the app.
+
+[dotfiles]
+"~/.zshenv" = { source = "common/zsh/.zshenv" }
+"~/.zshrc" = { source = "common/zsh/.zshrc" }
+"~/.config/zsh" = { source = "common/zsh/.config/zsh", mode = "symlink-each" }
+"~/.ssh/config" = { source = "common/ssh/config" }
+
+"~/.claude/settings.json/base" = { source = "common/claude/settings.json", merge = true }
+"~/.claude/statusline.sh" = { source = "common/claude/statusline.sh" }
+"~/.codex/config.toml/base" = { source = "common/codex/config.toml", merge = true }
+"~/.config/opencode/opencode.json" = { source = "common/opencode/opencode.json" }
+"~/.dsh" = { source = "common/dsh", mode = "symlink-each" }
+
+"~/Library/Application Support/Cursor/User/settings.json" = { source = "common/cursor/settings.json", mode = "copy" }
+"~/Library/Application Support/Antigravity/User/settings.json" = { source = "common/antigravity/settings.json", mode = "copy" }
+"~/Library/Application Support/Sublime Text/Packages/User/Preferences.sublime-settings" = { source = "common/sublime_text/Preferences.sublime-settings", mode = "copy" }
+
+"~/.config/sketchybar" = { source = "macos/sketchybar", mode = "symlink-each" }
+"~/.config/skhd" = { source = "macos/skhd", mode = "symlink-each" }
+"~/.config/yabai" = { source = "macos/yabai", mode = "symlink-each" }

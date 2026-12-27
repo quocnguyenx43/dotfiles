@@ -10,7 +10,7 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 
 ## Core Tools
 
-- **GNU Stow** — symlink/dotfile manager
+- [mise](https://mise.jdx.dev/dotfiles.html) — dotfile manager (links, templates, merges)
 - **zsh & Oh My Zsh**
   - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
   - [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
@@ -42,7 +42,7 @@ Personal dotfiles for macOS: the stack I actively use and how it's set up.
 - **Cloud** — `gcloud`, `aws-cli` (Optional)
 - **Databases** — `mongosh`, MongoDB Compass, Redis Insight
 - **Other** — `pre-commit`, `actionlint`
-- **Work (Lumin)** — `mise`, `dvc`
+- **Work (Lumin)** — `dvc`
 
 ## AI
 
@@ -107,24 +107,25 @@ Skill run artifacts and ledgers live in `~/qn/agent-artifacts/skills/<skill>/` (
 
 ## Repository Layout
 
+- `mise.toml` — which file goes where in `$HOME`
+- `mise.keys.toml` — the same, for files that need keys
+- `mise.personal.toml` — the same, for personal machines only
 - `common/` — cross-platform configs
 - `macos/` — macOS-only configs and docs
-- `config/paths.json` — app → `$HOME` path per OS (read by `scripts/stow.sh`)
-- `apps/` — generated stow target (don't edit by hand)
-- `scripts/` — helper scripts
+- `keys/` — scripts to encrypt, decrypt and inject keys (no keys here)
+- `scripts/agents/` — agent tool installers
 - `archive/` — retired configs
 
-## Keys and Private Configs
+## Keys and Work Configs
 
-Keys, SSH, MCP and work configs live in a separate private repo with the same folder layout, at `$DOTFILES_PRIVATE` (default: `../dotfiles-private`). `scripts/stow.sh` copies its folders on top of the ones here and fills the `*.tpl` files with its keys. Without that repo the install still works: templates keep their placeholders.
+Every app has its config here. A separate private repo, at `$DOTFILES_PRIVATE` (default: `../dotfiles-private`), holds only the keys and what my job adds on top. Without it the install still works and skips the files that need keys.
 
 ## Usage
 
-1. `scripts/state.sh` — detect and save machine type
-2. `scripts/stow.sh` — apply configs from `config/paths.json`
-3. `scripts/clean.sh` — clean up generated folders
+- `make install PROFILE=work` (or `personal`) — first run; the profile is saved for the next `make install`
+- `make status` — files that differ from the repos
 
-To add a tool: put its config in `common/` or `macos/`, add a key to `config/paths.json`, then re-run `scripts/stow.sh`.
+To add a config: put the file in `common/` or `macos/`, then add a line to `mise.toml`. If it needs a key, write `{{ get_env(name="KEY_NAME") }}` in a `.tera` file and add the line to `mise.keys.toml`.
 
 ## Author
 

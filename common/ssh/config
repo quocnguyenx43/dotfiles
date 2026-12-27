@@ -1,0 +1,10 @@
+# Work hosts (only on work machines)
+Include ~/.ssh/config.work
+
+# Personal Github
+Host github-quocnguyenx43
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_quocnguyenx43
+    IdentitiesOnly yes
+    AddKeysToAgent yes

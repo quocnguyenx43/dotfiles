@@ -1,0 +1,29 @@
+{
+    "mcpServers": {
+        "github": {
+            "serverUrl": "https://api.githubcopilot.com/mcp/",
+            "headers": {
+                "Authorization": "Bearer {{ get_env(name=vars.profile ~ "_GITHUB_PAT") }}",
+                "Content-Type": "application/json"
+            }
+        },
+        "context7": {
+            "command": "npx",
+            "args": ["-y", "@upstash/context7-mcp@latest"],
+            "env": {
+                "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/home/linuxbrew/.linuxbrew/bin"
+            },
+            "disabled": false
+        },
+        "notion": {
+            "serverUrl": "https://mcp.notion.com/mcp"
+        },
+        "gemini-notebook": {
+            "serverUrl": "https://notebook.googleapis.com/mcp",
+            "headers": {
+                "Authorization": "Bearer ${GEMINI_NOTEBOOK_ACCESS_TOKEN}",
+                "x-goog-user-project": "${GEMINI_NOTEBOOK_GCP_PROJECT_ID}"
+            }
+        }
+    }
+}

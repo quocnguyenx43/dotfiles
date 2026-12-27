@@ -2,11 +2,11 @@
     editor = vim
 
 [user]
-    email = ${GIT_EMAIL}
-    name = ${GIT_NAME}
+    email = {{ get_env(name=vars.profile ~ "_GIT_EMAIL") }}
+    name = {{ get_env(name=vars.profile ~ "_GIT_NAME") }}
 
 [github]
-    user = ${GITHUB_USER}
+    user = {{ get_env(name=vars.profile ~ "_GITHUB_USER") }}
 
 [init]
     defaultBranch = master

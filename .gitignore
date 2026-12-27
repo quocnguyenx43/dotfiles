@@ -1,11 +1,8 @@
 common/ssh/authorized_keys
 common/ssh/id_*
 common/ssh/known_*
-common/state/*
-!common/state/.gitkeep
-apps/*
-!apps/Makefile
-!apps/.stowrc
+# Old stow output: holds rendered keys
+/apps/
 /bin/
 
 # Plaintext secrets — never commit these

@@ -265,3 +265,16 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - `common/claude/settings.json`: deny `Read(//**/.env)`, `Read(//**/.env.keys)` and `Read(//**/.env.local)` anywhere on disk; `Read(./.env*)` covers only the current project.
+
+## [0.1.0] - 2026-12-27 (mise)
+
+### Changed
+
+- `mise` installs the dotfiles in place of GNU Stow. `mise.toml`, `mise.keys.toml` and `mise.personal.toml` replace `config/paths.json`, `apps/` and the `stow.sh`, `state.sh`, `clean.sh` and `utils.sh` scripts.
+- `make install` takes `PROFILE=work` or `PROFILE=personal` on the first run and saves it. `make status` lists the files that differ.
+- Every app has its base config here. The private repo keeps only keys and the work additions.
+- Claude Code, Codex, Cursor MCP, OpenCode auth and Claude Desktop configs are merged, so the keys that an app writes itself survive an install.
+
+### Removed
+
+- `~/.zsh_os`, `~/.zsh_os_version`, `~/.zsh_os_arch`, `~/.zsh_pc_type` and the `OS`, `OS_VERSION`, `OS_ARCH` and `PC_TYPE` variables.

@@ -1,0 +1,33 @@
+{
+    "opencode": {
+        "type": "api",
+        "key": "{{ get_env(name="OPENCODE_API_KEY") }}"
+    },
+    "google": {
+        "type": "api",
+        "key": "{{ get_env(name="GEMINI_API_KEY") }}"
+    },
+    "groq": {
+        "type": "api",
+        "key": "{{ get_env(name="GROQ_API_KEY") }}"
+    },
+    "cloudflare-workers-ai": {
+        "type": "api",
+        "key": "{{ get_env(name="CLOUDFLARE_WORKERS_AI_API_KEY") }}",
+        "metadata": {
+            "accountId": "{{ get_env(name="CLOUDFLARE_WORKERS_AI_ACCOUNT_ID") }}"
+        }
+    },
+    "openrouter": {
+        "type": "api",
+        "key": "{{ get_env(name=vars.profile ~ "_OPENROUTER_API_KEY") }}"
+    },
+    "nvidia": {
+        "type": "api",
+        "key": "{{ get_env(name="NVIDIA_API_KEY") }}"
+    },
+    "ollama-cloud": {
+        "type": "api",
+        "key": "{{ get_env(name="OLLAMA_API_KEY") }}"
+    }
+}

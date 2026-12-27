@@ -33,7 +33,7 @@
                 "stdio"
             ],
             "env": {
-                "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+                "BRAVE_API_KEY": "{{ get_env(name="BRAVE_API_KEY") }}"
             }
         }
     },

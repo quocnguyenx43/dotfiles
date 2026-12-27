@@ -331,16 +331,6 @@
         }
     },
     "enableAllProjectMcpServers": true,
-    "disabledMcpjsonServers": [
-        "langfuse-mcp-avivsinai-lumin-quocnhv-dev",
-        "langfuse-native-mcp-lumin-quocnhv-dev",
-        "langfuse-mcp-avivsinai-lumin-web",
-        "chrome-devtools",
-        "mongodb-mcp-server-local",
-        "datadog-mcp-cursor",
-        "linear",
-        "growthbook"
-    ],
     "askUserQuestionTimeout": "never",
     "autoCompactEnabled": false,
     "idleCompaction": false,
