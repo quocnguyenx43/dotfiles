@@ -9,7 +9,7 @@ else
     bat -n --color=always --line-range :500 {}
 fi"
 
-export FZF_DEFAULT_COMMAND="fd . --type file --exclude .git --no-ignore --ignore-case --hidden --follow"
+export FZF_DEFAULT_COMMAND="fd . --type file --hidden --exclude .git"
 export FZF_DEFAULT_OPTS="--height 70% --layout reverse --border --preview '$show_preview'"
 export FZF_CTRL_R_OPTS="--height 70% --preview 'echo {2..} | bat --color=always -pl sh' --preview-window 'wrap,up,5'"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
