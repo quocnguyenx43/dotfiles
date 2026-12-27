@@ -3,7 +3,7 @@
 # keys/.env.encrypted (decrypted in memory by dotenvx — no plaintext .env is
 # ever written to disk, and unrelated secrets are never decrypted).
 #
-# keys/.env.encrypted is the single source of truth for all secrets.
+# keys/.env.encrypted in dotfiles-private is the single source of truth for all secrets.
 # keys/profiles.conf decides which secrets each profile is allowed to see.
 #
 # Usage:
@@ -16,7 +16,7 @@ set -euo pipefail
 ROOT="${DOTFILES_PRIVATE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/dotfiles-private}"
 ENC="$ROOT/keys/.env.encrypted"
 KEYS="$ROOT/keys/.env.keys"
-PROFILES="$ROOT/keys/profiles.conf"
+PROFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/profiles.conf"
 
 if ! command -v dotenvx >/dev/null 2>&1; then
   echo "error: dotenvx not found. Install it:" >&2

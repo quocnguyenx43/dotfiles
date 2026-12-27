@@ -112,7 +112,7 @@ Skill run artifacts and ledgers live in `~/qn/agent-artifacts/skills/<skill>/` (
 - `mise.personal.toml` — the profile of personal machines
 - `common/` — cross-platform configs
 - `macos/` — macOS-only configs and docs
-- `keys/` — scripts to encrypt, decrypt and inject keys (no keys here)
+- `keys/` — scripts to encrypt, decrypt and inject keys, and which app gets which key (no key values here)
 - `scripts/agents/` — agent tool installers
 - `archive/` — retired configs
 
