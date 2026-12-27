@@ -269,7 +269,7 @@
         ],
         "defaultMode": "auto"
     },
-    "model": "sonnet",
+    "model": "opus",
     "outputStyle": "Concise",
     "env": {
         "_ENABLE_TOOL_SEARCH": "1",
