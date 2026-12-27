@@ -274,6 +274,7 @@
     "env": {
         "_ENABLE_TOOL_SEARCH": "1",
         "CLAUDE_CODE_NO_FLICKER": "1",
+        "CLAUDE_CODE_DISABLE_MOUSE": "1",
         "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
         "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"
     },
