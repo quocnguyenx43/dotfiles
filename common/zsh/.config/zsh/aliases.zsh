@@ -8,6 +8,15 @@ alias cld='claude'
 alias dup='docker ps -a --format "table {{.Names}}\t{{.Status}}" | sort -k3'
 alias oc='opencode'
 
+# Homebrew: a reminder to keep the Brewfile in sync
+brew() {
+    command brew "$@" || return
+    case "$1" in
+        install) "$DOTFILES/scripts/brew-unlisted.sh" ;;
+        uninstall|remove|rm) echo "If it is in a Brewfile, remove it there too, or make install brings it back" ;;
+    esac
+}
+
 # Hermes Agent
 hermes() { "$DOTFILES/scripts/with-secrets.sh" hermes hermes "$@"; }
 

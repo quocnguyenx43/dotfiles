@@ -14,13 +14,14 @@ endif
 MISE := umask 077 && cd $(CONFIG) && MISE_CONFIG_DIR=$(CONFIG) MISE_ENV=$(ENVS) $(WITH_KEYS) mise dot
 
 # First run on a machine: make install PROFILE=work (or personal). The choice is saved.
-install: link
+install: link packages
 	@$(MISE) apply
 	@$(MAKE) agents
 
-# Which files differ from the repos. Do not use `mise dot diff`: it prints key values.
+# Which files differ from the repos, and which packages are in no Brewfile. Do not use `mise dot diff`: it prints key values.
 status: link
 	@$(MISE) status
+	@./scripts/brew-unlisted.sh
 
 uninstall: link
 	@$(MISE) unapply
@@ -31,6 +32,12 @@ link:
 	@rm -rf $(CONFIG)/conf.d && mkdir -p $(CONFIG)/conf.d
 	@ln -s $(CURDIR) $(wildcard $(PRIVATE)/work) $(CONFIG)/conf.d/
 	@echo $(PROFILE) > $(CONFIG)/profile
+
+# Homebrew packages that are missing. Never upgrades. A failed package does not stop the install.
+packages:
+	@for f in Brewfile $(if $(filter work,$(PROFILE)),$(wildcard $(PRIVATE)/work/Brewfile)); do \
+		brew bundle check --no-upgrade --file=$$f >/dev/null 2>&1 || brew bundle install --no-upgrade --file=$$f || echo "Some packages in $$f failed"; \
+	done
 
 # Agent instructions and skills, then the agent tools. ARGS=--dry-run previews.
 agents:
@@ -48,4 +55,4 @@ decrypt:
 os-macos:
 	@./macos/os.sh
 
-.PHONY: install status uninstall link agents encrypt decrypt os-macos
+.PHONY: install status uninstall link packages agents encrypt decrypt os-macos

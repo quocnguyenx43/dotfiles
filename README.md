@@ -53,10 +53,9 @@ My own instructions and skills live in `qn-agentkit` (TBA).
 
 ## Installation
 
-Install the requirements, then clone and install:
+You need [Homebrew](https://brew.sh/). `make install` adds every package in the [Brewfile](Brewfile), so remove the ones you do not want first:
 
 ```sh
-brew install mise uv jq fnm dotenvx/brew/dotenvx
 git clone https://github.com/quocnguyenx43/dotfiles.git
 cd dotfiles
 make install PROFILE=personal
@@ -68,7 +67,7 @@ The profile is `personal` or `work`. It is saved, so later changes need only:
 make install
 ```
 
-Use `make status` to list the files that differ from the repo.
+Use `make status` to list the files that differ from the repo and the packages that are not in the Brewfile.
 
 Keys and work configs come from a private repo next to this one, `../dotfiles-private`. Without it, the install skips the files that need a key.
 
@@ -78,8 +77,9 @@ Keys and work configs come from a private repo next to this one, `../dotfiles-pr
 mise.toml               # Which file goes where in $HOME
 mise.keys.toml          # The same, for files that need a key
 mise.personal.toml      # Profile of a personal Mac
+Brewfile                # Homebrew packages
 secret-profiles.conf    # Which app gets which key (names only)
-Makefile                # install, status, agents, encrypt, decrypt, uninstall
+Makefile                # install, status, packages, agents, encrypt, decrypt, uninstall
 common/                 # Configs for any OS
 macos/                  # Configs and notes for macOS
 scripts/                # Agent tool installers and the key injector

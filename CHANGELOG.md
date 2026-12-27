@@ -286,3 +286,14 @@ All notable changes to this project will be documented in this file.
 - `scripts/agents.sh` runs the installers in `scripts/agents/`, which share `common.sh`. A failed tool now makes `make agents` fail, and the other tools still run.
 - `make encrypt` and `make decrypt` replace `keys/encrypt.sh` and `keys/decrypt.sh`. Only the owner can read `.env`.
 - `keys/with-secrets.sh` and `keys/profiles.conf` moved to `scripts/with-secrets.sh` and `secret-profiles.conf`. The script stops when a key is missing. Before, the app started without it.
+
+## [0.1.0] - 2026-12-27 (packages and Git identity)
+
+### Added
+
+- `Brewfile`: `make install` (or `make packages`) installs the Homebrew packages that are missing. `brew install` and `make status` name the packages that are not in it.
+- Repos in `~/qn/personal` use the personal Git identity on every machine.
+
+### Changed
+
+- `fzf` skips the files that Git ignores.
