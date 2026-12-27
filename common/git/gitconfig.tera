@@ -8,6 +8,10 @@
 [github]
     user = {{ get_env(name=vars.profile ~ "_GITHUB_USER") }}
 
+# Personal repos use the personal identity on every machine. Must come after [user].
+[includeIf "gitdir:~/qn/personal/"]
+    path = ~/.config/git/personal
+
 [init]
     defaultBranch = master
 

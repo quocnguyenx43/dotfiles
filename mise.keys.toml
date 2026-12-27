@@ -2,6 +2,7 @@
 
 [dotfiles]
 "~/.gitconfig" = { source = "common/git/gitconfig.tera", mode = "template" }
+"~/.config/git/personal" = { source = "common/git/personal.tera", mode = "template" }
 "~/.cursor/mcp.json/base" = { source = "common/cursor/mcp.json.tera", merge = true, template = "tera" }
 "~/.gemini/config/mcp_config.json" = { source = "common/antigravity/mcp_config.json.tera", mode = "template", permissions = "0600" }
 "~/.local/share/opencode/auth.json/base" = { source = "common/opencode/auth.json.tera", merge = true, template = "tera" }

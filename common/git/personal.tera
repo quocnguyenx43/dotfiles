@@ -1,0 +1,6 @@
+[user]
+    email = {{ get_env(name="PERSONAL_GIT_EMAIL") }}
+    name = {{ get_env(name="PERSONAL_GIT_NAME") }}
+
+[github]
+    user = {{ get_env(name="PERSONAL_GITHUB_USER") }}
