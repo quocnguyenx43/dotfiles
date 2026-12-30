@@ -293,6 +293,7 @@ All notable changes to this project will be documented in this file.
 
 - `Brewfile`: `make install` (or `make packages`) installs the Homebrew packages that are missing. `brew install` and `make status` name the packages that are not in it.
 - Repos in `~/qn/personal` use the personal Git identity on every machine.
+- `make keyboard` sets the Modifier Keys of the external keyboard.
 
 ### Changed
 

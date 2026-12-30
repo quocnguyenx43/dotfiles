@@ -52,7 +52,11 @@ encrypt:
 decrypt:
 	@cd $(KEYS) && { git check-ignore -q .env || { echo "Stop: Git does not ignore .env"; exit 1; }; } && umask 077 && rm -f .env && dotenvx decrypt -f .env.encrypted -fk .env.keys --stdout > .env
 
+# Modifier Keys of the external keyboard. MODE=win if the keyboard is in Win mode, MODE=status to only look.
+keyboard:
+	@./macos/keyboard/keyboard.sh $(or $(MODE),mac)
+
 os-macos:
 	@./macos/os.sh
 
-.PHONY: install status uninstall link packages agents encrypt decrypt os-macos
+.PHONY: install status uninstall link packages agents encrypt decrypt keyboard os-macos
