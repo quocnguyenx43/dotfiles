@@ -7,6 +7,7 @@ alias m='make'
 alias cld='claude'
 alias dup='docker ps -a --format "table {{.Names}}\t{{.Status}}" | sort -k3'
 alias oc='opencode'
+alias zd='zed'
 
 # Homebrew: a reminder to keep the Brewfile in sync
 brew() {

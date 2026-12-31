@@ -1,0 +1,37 @@
+{
+    // Editor
+    "base_keymap": "VSCode",
+    "buffer_font_family": "FiraCode Nerd Font Mono",
+    "buffer_font_size": 15,
+    "ui_font_size": 16,
+    "mouse_wheel_zoom": true,
+    "cursor_blink": false,
+    "format_on_save": "off",
+
+    // Theme
+    "theme": { "mode": "system", "light": "Ayu Light", "dark": "Ayu Dark" },
+
+    // Layout: files on the left, agent on the right
+    "project_panel": { "dock": "left", "auto_fold_dirs": false },
+    "git_panel": { "dock": "left" },
+    "outline_panel": { "dock": "left" },
+    "agent": {
+        "dock": "right",
+        "threads_sidebar": { "position": "right" }
+    },
+
+    // Python: only activate ./.venv via shell chpwd hook in ~/.config/zsh/tools.zsh
+    "terminal": { "detect_venv": "off" },
+
+    // MCP
+    "context_servers": {
+        "context7": { "url": "https://mcp.context7.com/mcp" }
+    },
+
+    // Privacy
+    "telemetry": {
+        "diagnostics": false,
+        "metrics": false,
+        "anthropic_retention": false
+    }
+}
