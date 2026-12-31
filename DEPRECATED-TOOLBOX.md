@@ -7,6 +7,8 @@ Tools that I no longer use, or plan to drop. The current ones are in [README.md]
 ## Overview
 
 - Window manager: AeroSpace (`archive/macos/aerospace/`).
+- Menu bar: SketchyBar (`archive/macos/sketchybar/`), replaced by StableBar.
+- Launcher: Raycast, replaced by StableBar.
 - Key remapping: Karabiner (`archive/macos/karabiner/`).
 - Terminals: iTerm2 (`archive/iterm2/`) and WezTerm (`archive/wezterm/`).
 - Terminal sessions: `tmux` (`archive/common/tmux/`) and `tmuxinator`.

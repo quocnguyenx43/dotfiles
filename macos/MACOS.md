@@ -16,11 +16,10 @@
 - Workspaces:
   - brew `yabai`
   - brew `skhd`
-  - brew `sketchybar`
+  - cask `stablebar`
   - brew `terminal-notifier` (for yabai to create notifications)
 - Ice (Menu bar)
 - [mole](https://github.com/mole-app/mole) (The best MacOS cleaner)
-- RayCast
 
 ### Pending
 
@@ -31,6 +30,8 @@
 
 - Alfred (Better Spotlight)
 - PasteNow
+- Raycast
+- SketchyBar
 - Karabiner
 - QSpace
 - DropZone 4
@@ -55,15 +56,13 @@
 
 ### Clipboard
 
-- **PasteNow**: Command-Shift-V
+- **StableBar**: Command-Shift-V
 
-### sketchybar
+### StableBar
 
-- Install **lua**
-- Install this:
-  - Clone <https://github.com/FelixKratz/SbarLua.git> to a temporary directory.
-  - Compile and install using make install.
-  - This typically installs sketchybar.so to ~/.local/share/sketchybar_lua/.
+- `macos/stablebar/config.json`: the bar, the command palette and the clipboard history. Settings in the app writes to the same file.
+- `make stablebar`: the Store packages, the hooks of Claude Code, Codex and Antigravity CLI, the login item, and the hidden menu bar icon. Right-click the bar for its menu.
+- **Command palette**: Option-Space
 
 ### Workspaces (yabai & skhd)
 
@@ -77,7 +76,7 @@
 | **Move to Space** | `Shift` + `Alt` + `0`-`9` |
 | **Layouts** | `Alt` + `/` (BSP), `,` (Stack), `.` (Float) |
 | **Float/Stack** | `Shift` + `Alt` + `Space` (Toggle Float) |
-| **Restart Services**| `Cmd` + `Alt` + `r` (skhd), `y` (yabai), `u` (SketchyBar) |
+| **Restart Services**| `Cmd` + `Alt` + `r` (skhd), `y` (yabai), `u` (StableBar) |
 
 ### Custom Notifications
 

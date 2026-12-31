@@ -7,9 +7,8 @@ My dotfiles for macOS, managed with [mise](https://mise.jdx.dev/dotfiles.html).
 ## Overview
 
 - Window manager: [yabai](https://github.com/asmvik/yabai), with [skhd](https://github.com/asmvik/skhd) for hotkeys.
-- Menu bar: [SketchyBar](https://github.com/FelixKratz/SketchyBar).
-- Launcher: [Raycast](https://www.raycast.com/).
-- Fonts: [FiraCode Nerd Font](https://www.nerdfonts.com/), [SF Symbols](https://developer.apple.com/sf-symbols/) and [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font).
+- Menu bar, launcher and clipboard history: [StableBar](https://github.com/stablebox/StableBar).
+- Fonts: [FiraCode Nerd Font](https://www.nerdfonts.com/) and [SF Symbols](https://developer.apple.com/sf-symbols/).
 - Shell: [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/), [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting).
 - Editors: [Cursor](https://cursor.com/), [Antigravity](https://antigravity.google/), [Delta](https://delta.dev/), [Sublime Text](https://www.sublimetext.com/) and [Zed](https://zed.dev/).
 - Coding agents: [Claude Code](https://claude.com/product/claude-code), [Codex](https://github.com/openai/codex), [OpenCode](https://opencode.ai/), [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [Antigravity CLI](https://antigravity.google/product/antigravity-cli) and [Grok Bot](https://x.ai/bot).
@@ -27,7 +26,7 @@ Tools that I no longer use are in [DEPRECATED-TOOLBOX.md](DEPRECATED-TOOLBOX.md)
 - Media: [`ffmpeg`](https://ffmpeg.org/), [`imagemagick`](https://imagemagick.org/), [`poppler`](https://poppler.freedesktop.org/) and [`yt-dlp`](https://github.com/yt-dlp/yt-dlp).
 - System: [`htop`](https://htop.dev/), [`curl`](https://curl.se/), [`wget`](https://www.gnu.org/software/wget/) and [`openssh`](https://www.openssh.com/).
 - Git: [`git`](https://git-scm.com/), [`gh`](https://github.com/cli/cli), [`delta`](https://github.com/dandavison/delta), [`pre-commit`](https://github.com/pre-commit/pre-commit) and [`actionlint`](https://github.com/rhysd/actionlint).
-- Languages: [`uv`](https://github.com/astral-sh/uv) for Python, [`fnm`](https://github.com/Schniz/fnm) and [`bun`](https://github.com/oven-sh/bun) for JavaScript, and [`lua`](https://www.lua.org/) for SketchyBar.
+- Languages: [`uv`](https://github.com/astral-sh/uv) for Python, and [`fnm`](https://github.com/Schniz/fnm) and [`bun`](https://github.com/oven-sh/bun) for JavaScript.
 - Containers and cloud: [Docker Desktop](https://www.docker.com/products/docker-desktop/), [`kubectl`](https://kubernetes.io/docs/reference/kubectl/), [`gcloud`](https://cloud.google.com/sdk/gcloud) and [`aws`](https://aws.amazon.com/cli/).
 - Databases: [`mongosh`](https://www.mongodb.com/docs/mongodb-shell/), [MongoDB Compass](https://www.mongodb.com/products/tools/compass), [Redis Insight](https://redis.io/insight/) and [`dvc`](https://github.com/treeverse/dvc).
 
@@ -79,10 +78,10 @@ mise.keys.toml          # The same, for files that need a key
 mise.personal.toml      # Profile of a personal Mac
 Brewfile                # Homebrew packages
 secret-profiles.conf    # Which app gets which key (names only)
-Makefile                # install, status, packages, agents, encrypt, decrypt, uninstall
+Makefile                # install, status, packages, agents, stablebar, encrypt, decrypt, uninstall
 common/                 # Configs for any OS
 macos/                  # Configs and notes for macOS
-scripts/                # Agent tool installers and the key injector
+scripts/                # Agent tool installers, StableBar setup and the key injector
 archive/                # Configs that I no longer use
 ```
 
@@ -95,6 +94,7 @@ To add a config, put the file in `common/` or `macos/` and add a line to `mise.t
 - Keys: copy `.env.keys` to `dotfiles-private/keys/`.
 - External keyboard: run `make keyboard`, see [macos/keyboard/README.md](macos/keyboard/README.md).
 - Orca: back up its settings from the app.
+- StableBar: allow Accessibility and Paste from Other Apps when macOS asks.
 - Skill results: copy `~/qn/agent-artifacts/`.
 - Hermes Agent: move it with its own backup.
 
