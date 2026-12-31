@@ -8,6 +8,11 @@ yabai=/opt/homebrew/bin/yabai
 if [[ "$*" == "-m query --windows" ]]; then
     set -o pipefail
     "$yabai" "$@" | /usr/bin/jq -c 'sort_by(.id) | map(."stack-index" = 0)'
+elif [[ "$1 $2 $3" == "-m window --focus" ]]; then
+    # Going to the Space first skips the macOS slide, which takes the bar off the screen.
+    space=$("$yabai" -m query --windows --window "$4" | /usr/bin/jq .space)
+    "$yabai" -m space --focus "$space" 2>/dev/null
+    exec "$yabai" "$@"
 else
     exec "$yabai" "$@"
 fi
