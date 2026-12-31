@@ -163,9 +163,9 @@ cmd + alt - r : terminal-notifier -message "Restarting skhd..." -title "skhd" &&
 cmd + alt - y : terminal-notifier -message "Restarting yabai..." -title "yabai" && \
                 yabai --restart-service && \
                 terminal-notifier -message "yabai restarted" -title "yabai"
-cmd + alt - u : terminal-notifier -message "Restarting sketchybar..." -title "sketchybar" && \
-                sketchybar --reload && \
-                terminal-notifier -message "sketchybar restarted" -title "sketchybar"
+cmd + alt - u : terminal-notifier -message "Reloading StableBar..." -title "StableBar" && \
+                /Applications/StableBar.app/Contents/MacOS/StableBar --reload && \
+                terminal-notifier -message "StableBar reloaded" -title "StableBar"
 
 # Restructure layouts
 cmd + alt - t : terminal-notifier -message "Restructuring yabai spaces..." -title "yabai" && \

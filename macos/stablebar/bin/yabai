@@ -1,0 +1,13 @@
+#!/bin/bash
+# The yabai that only StableBar runs (see common/zsh/.zprofile).
+# yabai lists windows by last use, so the icons on the bar would move at every focus change. This
+# keeps them in the order the windows opened, and drops the stack number that StableBar shows
+# after each icon.
+yabai=/opt/homebrew/bin/yabai
+
+if [[ "$*" == "-m query --windows" ]]; then
+    set -o pipefail
+    "$yabai" "$@" | /usr/bin/jq -c 'sort_by(.id) | map(."stack-index" = 0)'
+else
+    exec "$yabai" "$@"
+fi

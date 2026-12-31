@@ -8,10 +8,8 @@ installed = ->(name) { File.exist?("#{HOMEBREW_PREFIX}/bin/#{name}") }
 # Desktop
 brew "asmvik/formulae/yabai", trusted: true unless installed["yabai"]
 brew "asmvik/formulae/skhd", trusted: true unless installed["skhd"]
-brew "felixkratz/formulae/sketchybar", trusted: true
-cask "raycast"
+cask "stablebar"
 cask "font-fira-code-nerd-font"
-cask "font-sketchybar-app-font" unless File.exist?(File.expand_path("~/Library/Fonts/sketchybar-app-font.ttf"))
 cask "sf-symbols"
 
 # Shell
@@ -57,7 +55,6 @@ brew "pre-commit"
 # Languages
 brew "bun"
 brew "fnm"
-brew "lua"
 brew "uv"
 
 # Containers, cloud and databases

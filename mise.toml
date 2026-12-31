@@ -8,6 +8,7 @@
 
 [dotfiles]
 "~/.zshenv" = { source = "common/zsh/.zshenv" }
+"~/.zprofile" = { source = "common/zsh/.zprofile" }
 "~/.zshrc" = { source = "common/zsh/.zshrc" }
 "~/.config/zsh" = { source = "common/zsh/.config/zsh", mode = "symlink-each" }
 "~/.ssh/config" = { source = "common/ssh/config" }
@@ -24,6 +25,7 @@
 "~/.config/zed/tasks.json" = { source = "common/zed/tasks.json", mode = "copy" }
 "~/Library/Application Support/Sublime Text/Packages/User/Preferences.sublime-settings" = { source = "common/sublime_text/Preferences.sublime-settings", mode = "copy" }
 
-"~/.config/sketchybar" = { source = "macos/sketchybar", mode = "symlink-each" }
 "~/.config/skhd" = { source = "macos/skhd", mode = "symlink-each" }
+"~/.config/stablebar/bin/yabai" = { source = "macos/stablebar/bin/yabai" }
+"~/.config/stablebar/config.json" = { source = "macos/stablebar/config.json" }
 "~/.config/yabai" = { source = "macos/yabai", mode = "symlink-each" }

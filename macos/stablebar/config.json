@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablebox/StableBar/v0.26.0/stablebar.schema.json",
+  "theme": { "id": "classic", "version": "1.0.0" },
+  "packages": [
+    {
+      "id": "ai-usage",
+      "version": "1.8.1",
+      "settings": { "claude": "Session", "codex": "Session", "antigravity": "Week", "meters": "Hide" }
+    }
+  ],
+  "workspaceSource": "yabai",
+  "bar": {
+    "position": "bottom",
+    "height": 30,
+    "spacing": 14,
+    "motion": "none",
+    "keepWindowsClear": false
+  },
+  "defaults": {
+    "height": 22,
+    "paddingVertical": 0,
+    "background": "#00000000",
+    "borderColor": "#00000000",
+    "shadowColor": "#00000000"
+  },
+  "popupDefaults": {
+    "background": { "light": "#f8f8fa", "dark": "#242629" },
+    "borderColor": "@token.hairline",
+    "shadowColor": "#00000066"
+  },
+  "groupDefaults": {
+    "background": "@token.surface",
+    "borderColor": "@token.hairline",
+    "borderWidth": 1,
+    "cornerRadius": 13,
+    "paddingHorizontal": 4,
+    "paddingVertical": 2,
+    "spacing": 2
+  },
+  "groups": {
+    "navigation": { "members": [{ "id": "spaces" }, { "id": "front-app" }, { "id": "shelf" }] },
+    "status": { "members": [{ "id": "agents" }, { "id": "ai-usage" }] }
+  },
+  "widgets": [
+    { "id": "balance", "type": "text", "text": " ", "position": "center", "style": { "width": 20, "paddingHorizontal": 0 } },
+    {
+      "id": "spaces",
+      "type": "workspaces",
+      "position": "center",
+      "workspace": {
+        "windows": true,
+        "hideApps": ["org.stablebar.app"],
+        "style": { "height": 20 },
+        "appStyle": { "width": 16, "height": 16, "appIcons": "color" },
+        "focusedWindowStyle": {}
+      }
+    },
+    { "id": "front-app", "type": "activeApp", "position": "center", "style": { "appIcons": "color" } },
+    { "id": "agents", "type": "agents", "position": "right" },
+    { "id": "shelf", "type": "dropShelf", "position": "center" }
+  ],
+  "widgetOrder": ["balance", "spaces", "front-app", "shelf", "agents", "ai-usage"],
+  "widgetOverrides": { "ai-usage": { "position": "right" } },
+  "commandPalette": {
+    "enabled": true,
+    "hotkey": "opt+space",
+    "clipboard": { "enabled": true, "hotkey": "cmd+shift+v", "persist": true }
+  }
+}

@@ -46,16 +46,20 @@ yabai_config() {
     # Display arrangement order [A -> B]
     yabai -m config display_arrangement_order horizontal
 
-    # Prevents space for custom status bar (SketchyBar, Übersicht, etc)
-    yabai -m config external_bar all:0:23
+    # Prevents space for custom status bar (StableBar)
+    yabai -m config external_bar all:0:30
 }
 
 # --- Signals ---
 
 yabai_signal() {
-    # yabai -m signal --add event=space_changed action="sketchybar --trigger space_change"
-    # yabai -m signal --add event=window_focused action="sketchybar --trigger window_focus"
-    yabai -m signal --add event=window_focused action="sketchybar --trigger window_focus SPACE_ID=\$YABAI_SPACE_ID"
+    # StableBar reads Spaces and windows again on each of these
+    for event in space_changed space_created space_destroyed display_changed display_added display_removed display_moved \
+        window_created window_destroyed window_focused window_moved window_minimized window_deminimized \
+        application_hidden application_visible system_woke; do
+        yabai -m signal --add label="stablebar-$event" event="$event" \
+            action="/Applications/StableBar.app/Contents/MacOS/StableBar --trigger yabai"
+    done
 }
 
 # --- Displays ---
