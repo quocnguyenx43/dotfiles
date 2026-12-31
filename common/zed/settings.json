@@ -8,6 +8,8 @@
     "cursor_blink": false,
     "format_on_save": "off",
     "colorize_brackets": true,
+    "sticky_scroll": { "enabled": true },
+    "minimap": { "show": "always" },
     "tabs": { "git_status": true, "file_icons": true },
     "diagnostics": { "inline": { "enabled": true } },
 
@@ -34,6 +36,9 @@
 
             // Selection and terminal colors of Cursor
             "players": [{ "cursor": "#CCCCCC", "background": "#0078D4", "selection": "#264F78" }],
+            // Markdown preview: Zed fades the selection to 25% without this key
+            "element.selection_background": "#264F78",
+            "text.accent": "#4DAAFC",
             "terminal.ansi.red": "#F14C4C",
             "terminal.ansi.green": "#23D18B",
             "terminal.ansi.yellow": "#F5F543",
