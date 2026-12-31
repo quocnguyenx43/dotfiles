@@ -15,6 +15,7 @@
     "offset": 2,
     "spacing": 14,
     "motion": "none",
+    "glass": { "enabled": true, "transparency": 0.4, "widgets": false, "popups": false },
     "keepWindowsClear": false
   },
   "defaults": {
@@ -54,7 +55,8 @@
         "hideApps": ["org.stablebar.app"],
         "style": { "height": 20 },
         "appStyle": { "width": 16, "height": 16, "appIcons": "color" },
-        "focusedWindowStyle": {}
+        "focusedStyle": { "background": { "light": "#0000001a", "dark": "#ffffff26" }, "foreground": "@token.text" },
+        "focusedWindowStyle": { "background": { "light": "#ffffff", "dark": "#ffffff73" }, "cornerRadius": 6 }
       }
     },
     {
