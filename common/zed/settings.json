@@ -7,21 +7,61 @@
     "mouse_wheel_zoom": true,
     "cursor_blink": false,
     "format_on_save": "off",
+    "colorize_brackets": true,
+    "tabs": { "git_status": true, "file_icons": true },
+    "diagnostics": { "inline": { "enabled": true } },
 
-    // Theme
-    "theme": { "mode": "system", "light": "Ayu Light", "dark": "Ayu Dark" },
+    // Theme: the Dark Modern colors of Cursor on a pure black background
+    "auto_install_extensions": { "vscode-dark-polished": true, "vscode-icons": true },
+    "theme": "VSCode Dark Polished",
+    "icon_theme": "VSCode Icons for Zed (Dark)",
+    "theme_overrides": {
+        "VSCode Dark Polished": {
+            "background": "#000000",
+            "surface.background": "#000000",
+            "panel.background": "#000000",
+            "title_bar.background": "#000000",
+            "title_bar.inactive_background": "#000000",
+            "status_bar.background": "#000000",
+            "toolbar.background": "#000000",
+            "tab_bar.background": "#000000",
+            "tab.inactive_background": "#000000",
+            "tab.active_background": "#000000",
+            "editor.background": "#000000",
+            "editor.gutter.background": "#000000",
+            "terminal.background": "#000000",
+            "scrollbar.track.background": "#000000",
+
+            // Selection and terminal colors of Cursor
+            "players": [{ "cursor": "#CCCCCC", "background": "#0078D4", "selection": "#264F78" }],
+            "terminal.ansi.red": "#F14C4C",
+            "terminal.ansi.green": "#23D18B",
+            "terminal.ansi.yellow": "#F5F543",
+            "terminal.ansi.blue": "#3B8EEA",
+            "terminal.ansi.magenta": "#D670D6",
+            "terminal.ansi.cyan": "#29B8DB",
+            "terminal.ansi.white": "#E5E5E5",
+            "terminal.ansi.bright_red": "#F14C4C",
+            "terminal.ansi.bright_green": "#23D18B",
+            "terminal.ansi.bright_yellow": "#F5F543",
+            "terminal.ansi.bright_blue": "#3B8EEA",
+            "terminal.ansi.bright_magenta": "#D670D6",
+            "terminal.ansi.bright_cyan": "#29B8DB",
+            "terminal.ansi.bright_white": "#E5E5E5"
+        }
+    },
 
     // Layout: files on the left, agent on the right
-    "project_panel": { "dock": "left", "auto_fold_dirs": false },
-    "git_panel": { "dock": "left" },
+    "project_panel": { "dock": "left", "auto_fold_dirs": false, "folder_indicator": "both" },
+    "git_panel": { "dock": "left", "tree_view": true },
     "outline_panel": { "dock": "left" },
     "agent": {
         "dock": "right",
         "threads_sidebar": { "position": "right" }
     },
 
-    // Python: only activate ./.venv via shell chpwd hook in ~/.config/zsh/tools.zsh
-    "terminal": { "detect_venv": "off" },
+    // Terminal: 12 is the size in Cursor. Python: only activate ./.venv via shell chpwd hook in ~/.config/zsh/tools.zsh
+    "terminal": { "font_size": 12, "detect_venv": "off" },
 
     // MCP
     "context_servers": {

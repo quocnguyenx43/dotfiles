@@ -21,6 +21,7 @@
 "~/Library/Application Support/Cursor/User/settings.json" = { source = "common/cursor/settings.json", mode = "copy" }
 "~/Library/Application Support/Antigravity/User/settings.json" = { source = "common/antigravity/settings.json", mode = "copy" }
 "~/.config/zed/settings.json" = { source = "common/zed/settings.json", mode = "copy" }
+"~/.config/zed/tasks.json" = { source = "common/zed/tasks.json", mode = "copy" }
 "~/Library/Application Support/Sublime Text/Packages/User/Preferences.sublime-settings" = { source = "common/sublime_text/Preferences.sublime-settings", mode = "copy" }
 
 "~/.config/sketchybar" = { source = "macos/sketchybar", mode = "symlink-each" }

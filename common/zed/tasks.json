@@ -1,0 +1,9 @@
+[
+    // Coding agents: cmd-shift-r, then type a name or its short name
+    { "label": "Claude Code (cld)", "command": "claude", "reveal_target": "center" },
+    { "label": "Codex", "command": "codex", "reveal_target": "center" },
+    { "label": "OpenCode (oc)", "command": "opencode", "reveal_target": "center" },
+    { "label": "DeepSeek Harness (dsh)", "command": "dsh dsh-tui", "reveal_target": "center" },
+    { "label": "Antigravity CLI (agy)", "command": "agy", "reveal_target": "center" },
+    { "label": "Hermes Agent", "command": "hermes", "reveal_target": "center" }
+]
