@@ -10,6 +10,15 @@
     "colorize_brackets": true,
     "sticky_scroll": { "enabled": true },
     "minimap": { "show": "always" },
+    // Git change bars: wider, and next to the line numbers. Zed cannot draw them on the right of the numbers,
+    // so the Run, Breakpoint and Bookmark buttons are off to remove the gap
+    "gutter": {
+        "git_gutter_width": { "custom": 8 },
+        "min_line_number_digits": 2,
+        "runnables": false,
+        "breakpoints": false,
+        "bookmarks": false
+    },
     "tabs": { "git_status": true, "file_icons": true },
     "diagnostics": { "inline": { "enabled": true } },
 
@@ -33,6 +42,11 @@
             "editor.gutter.background": "#000000",
             "terminal.background": "#000000",
             "scrollbar.track.background": "#000000",
+
+            // Git change bars: the colors of Cursor
+            "version_control.added": "#2EA043",
+            "version_control.modified": "#0078D4",
+            "version_control.deleted": "#F85149",
 
             // Selection and terminal colors of Cursor
             "players": [{ "cursor": "#CCCCCC", "background": "#0078D4", "selection": "#264F78" }],
