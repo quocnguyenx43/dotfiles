@@ -11,7 +11,7 @@ My dotfiles for macOS, managed with [mise](https://mise.jdx.dev/dotfiles.html).
 - Launcher: [Raycast](https://www.raycast.com/).
 - Fonts: [FiraCode Nerd Font](https://www.nerdfonts.com/), [SF Symbols](https://developer.apple.com/sf-symbols/) and [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font).
 - Shell: [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/), [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting).
-- Editors: [Cursor](https://cursor.com/), [Antigravity](https://antigravity.google/), [Delta](https://delta.dev/) and [Sublime Text](https://www.sublimetext.com/).
+- Editors: [Cursor](https://cursor.com/), [Antigravity](https://antigravity.google/), [Delta](https://delta.dev/), [Sublime Text](https://www.sublimetext.com/) and [Zed](https://zed.dev/).
 - Coding agents: [Claude Code](https://claude.com/product/claude-code), [Codex](https://github.com/openai/codex), [OpenCode](https://opencode.ai/), [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [Antigravity CLI](https://antigravity.google/product/antigravity-cli) and [Grok Bot](https://x.ai/bot).
 - Other agents: [Hermes Agent](https://github.com/NousResearch/hermes-agent), and [Orca](https://orca.dev/) to run many agents at once.
 - Secrets: [dotenvx](https://dotenvx.com/).

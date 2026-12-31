@@ -12,7 +12,7 @@ Tools that I no longer use, or plan to drop. The current ones are in [README.md]
 - Terminal sessions: `tmux` (`archive/common/tmux/`) and `tmuxinator`.
 - Dotfiles: GNU Stow, replaced by mise.
 - Fonts: JetBrains Mono and JetBrains Mono NL.
-- Editors: Neovim (`archive/common/nvim/`), Zed and Windsurf.
+- Editors: Neovim (`archive/common/nvim/`) and Windsurf.
 - Apps: Brave, Firefox, Obsidian, TeamViewer, Zalo, Telegram, Discord, CapCut, Steam and BlueStacks.
 - Systems: Arch Linux (`archive/arch/`) and Ubuntu with i3 (`archive/ubuntu/`).
 
