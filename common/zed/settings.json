@@ -23,26 +23,32 @@
     "tabs": { "git_status": true, "file_icons": true },
     "diagnostics": { "inline": { "enabled": true } },
 
-    // Theme: the Dark Modern colors of Cursor on a pure black background
+    // Theme: the Dark Modern colors of Cursor on a slightly darker background
     "auto_install_extensions": { "vscode-dark-polished": true, "vscode-icons": true },
     "theme": "VSCode Dark Polished",
     "icon_theme": "VSCode Icons for Zed (Dark)",
     "theme_overrides": {
         "VSCode Dark Polished": {
-            "background": "#000000",
-            "surface.background": "#000000",
-            "panel.background": "#000000",
-            "title_bar.background": "#000000",
-            "title_bar.inactive_background": "#000000",
-            "status_bar.background": "#000000",
-            "toolbar.background": "#000000",
-            "tab_bar.background": "#000000",
-            "tab.inactive_background": "#000000",
-            "tab.active_background": "#000000",
-            "editor.background": "#000000",
-            "editor.gutter.background": "#000000",
-            "terminal.background": "#000000",
-            "scrollbar.track.background": "#000000",
+            // Text of Cursor. The theme uses brighter text
+            "text": "#CCCCCC",
+            "text.muted": "#CCCCCC",
+            "editor.foreground": "#CCCCCC",
+
+            // Backgrounds: Cursor uses #1F1F1F for the editor and #181818 around it
+            "toolbar.background": "#181818",
+            "editor.background": "#181818",
+            "editor.gutter.background": "#181818",
+            "tab.active_background": "#181818",
+            "terminal.background": "#181818",
+            "scrollbar.track.background": "#181818",
+            "background": "#121212",
+            "surface.background": "#121212",
+            "panel.background": "#121212",
+            "title_bar.background": "#121212",
+            "title_bar.inactive_background": "#121212",
+            "status_bar.background": "#121212",
+            "tab_bar.background": "#121212",
+            "tab.inactive_background": "#121212",
 
             // Git change bars: the colors of Cursor
             "version_control.added": "#2EA043",
