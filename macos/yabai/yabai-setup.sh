@@ -47,7 +47,7 @@ yabai_config() {
     yabai -m config display_arrangement_order horizontal
 
     # Prevents space for custom status bar (StableBar)
-    yabai -m config external_bar all:0:30
+    yabai -m config external_bar all:0:32
 }
 
 # --- Signals ---

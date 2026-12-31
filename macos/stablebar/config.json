@@ -12,6 +12,7 @@
   "bar": {
     "position": "bottom",
     "height": 30,
+    "offset": 2,
     "spacing": 14,
     "motion": "none",
     "keepWindowsClear": false
@@ -38,14 +39,15 @@
     "spacing": 2
   },
   "groups": {
-    "navigation": { "members": [{ "id": "spaces" }, { "id": "front-app" }, { "id": "shelf" }] },
+    "navigation": { "members": [{ "id": "spaces" }, { "id": "divider" }, { "id": "front-app" }] },
+    "shelf": { "members": [{ "id": "shelf" }] },
     "status": { "members": [{ "id": "agents" }, { "id": "ai-usage" }] }
   },
   "widgets": [
-    { "id": "balance", "type": "text", "text": " ", "position": "center", "style": { "width": 20, "paddingHorizontal": 0 } },
     {
       "id": "spaces",
       "type": "workspaces",
+      "animation": { "duration": 0.18, "curve": "easeOut" },
       "position": "center",
       "workspace": {
         "windows": true,
@@ -55,11 +57,18 @@
         "focusedWindowStyle": {}
       }
     },
-    { "id": "front-app", "type": "activeApp", "position": "center", "style": { "appIcons": "color" } },
+    {
+      "id": "divider",
+      "type": "text",
+      "text": " ",
+      "position": "center",
+      "style": { "width": 1, "height": 14, "paddingHorizontal": 0, "cornerRadius": 0, "background": { "light": "#00000033", "dark": "#ffffff40" } }
+    },
+    { "id": "front-app", "type": "activeApp", "position": "center", "style": { "appIcons": "color", "width": 146 } },
     { "id": "agents", "type": "agents", "position": "right" },
-    { "id": "shelf", "type": "dropShelf", "position": "center" }
+    { "id": "shelf", "type": "dropShelf", "position": "right" }
   ],
-  "widgetOrder": ["balance", "spaces", "front-app", "shelf", "agents", "ai-usage"],
+  "widgetOrder": ["spaces", "divider", "front-app", "shelf", "agents", "ai-usage"],
   "widgetOverrides": { "ai-usage": { "position": "right" } },
   "commandPalette": {
     "enabled": true,
