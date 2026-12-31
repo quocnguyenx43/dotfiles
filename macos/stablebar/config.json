@@ -47,7 +47,7 @@
     {
       "id": "spaces",
       "type": "workspaces",
-      "animation": { "duration": 0.18, "curve": "easeOut" },
+      "animation": { "duration": 0.08, "curve": "easeOut" },
       "position": "center",
       "workspace": {
         "windows": true,
