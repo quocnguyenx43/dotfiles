@@ -1,0 +1,8 @@
+{
+  "editor.fontFamily": "FiraCode Nerd Font Mono",
+  "editor.minimap": true,
+  "editor.wordWrap": false,
+  "diff.defaultView": "side-by-side",
+  "confirm.closeRunningWork": false,
+  "agents.defaultAgent": "claude"
+}

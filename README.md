@@ -93,8 +93,6 @@ To add a config, put the file in `common/` or `macos/` and add a line to `mise.t
 
 - Keys: copy `.env.keys` to `dotfiles-private/keys/`.
 - External keyboard: run `make keyboard`, see [macos/keyboard/README.md](macos/keyboard/README.md).
-- Orca: back up its settings from the app.
-- StableBar: allow Accessibility and Paste from Other Apps when macOS asks.
 - Skill results: copy `~/qn/agent-artifacts/`.
 - Hermes Agent: move it with its own backup.
 

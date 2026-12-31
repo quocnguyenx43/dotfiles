@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "keybindings": {},
+  "platforms": {
+    "darwin": {
+      "tab.newAgent": ["Mod+Alt+C"]
+    },
+    "linux": {},
+    "win32": {}
+  }
+}

@@ -17,6 +17,8 @@
 "~/.claude/statusline.sh" = { source = "common/claude/statusline.sh" }
 "~/.codex/config.toml/base" = { source = "common/codex/config.toml", merge = true }
 "~/.config/opencode/opencode.json" = { source = "common/opencode/opencode.json" }
+"~/.orca/keybindings.json" = { source = "common/orca/keybindings.json" }
+"~/.orca/settings.json" = { source = "common/orca/settings.json" }
 "~/.dsh" = { source = "common/dsh", mode = "symlink-each" }
 
 "~/Library/Application Support/Cursor/User/settings.json" = { source = "common/cursor/settings.json", mode = "copy" }
