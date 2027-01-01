@@ -20,7 +20,22 @@
             "ctrl-6": ["workspace::ActivatePane", 5],
             "ctrl-7": ["workspace::ActivatePane", 6],
             "ctrl-8": ["workspace::ActivatePane", 7],
-            "ctrl-9": ["workspace::ActivatePane", 8]
+            "ctrl-9": ["workspace::ActivatePane", 8],
+            // Git Panel. Replaces "previous search match" here, which is still on Shift+Enter in the search bar
+            "cmd-shift-g": "git_panel::ToggleFocus"
+        }
+    },
+    {
+        "context": "Workspace",
+        "bindings": {
+            "cmd-shift-g": "git_panel::ToggleFocus"
+        }
+    },
+    {
+        // Press again in the Git Panel to go back to the file explorer
+        "context": "GitPanel",
+        "bindings": {
+            "cmd-shift-g": "project_panel::ToggleFocus"
         }
     }
 ]
