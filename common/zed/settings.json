@@ -38,7 +38,6 @@
             "toolbar.background": "#181818",
             "editor.background": "#181818",
             "editor.gutter.background": "#181818",
-            "tab.active_background": "#181818",
             "terminal.background": "#181818",
             "scrollbar.track.background": "#181818",
             "background": "#121212",
@@ -49,6 +48,9 @@
             "status_bar.background": "#121212",
             "tab_bar.background": "#121212",
             "tab.inactive_background": "#121212",
+
+            // Active tab: lighter gray, because #181818 is too close to the other tabs (#121212)
+            "tab.active_background": "#313131",
 
             // Git change bars: the colors of Cursor
             "version_control.added": "#2EA043",
