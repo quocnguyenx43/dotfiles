@@ -6,7 +6,8 @@
       "id": "ai-usage",
       "version": "1.8.1",
       "settings": { "claude": "Session", "codex": "Session", "antigravity": "Week", "meters": "Hide" }
-    }
+    },
+    { "id": "now-playing", "version": "2.0.0", "settings": { "barLook": "Player" } }
   ],
   "workspaceSource": "yabai",
   "bar": {
@@ -42,6 +43,7 @@
   "groups": {
     "navigation": { "members": [{ "id": "spaces" }, { "id": "divider" }, { "id": "front-app" }] },
     "shelf": { "members": [{ "id": "shelf" }] },
+    "music": { "members": [{ "id": "now-playing" }] },
     "status": { "members": [{ "id": "agents" }, { "id": "ai-usage" }] }
   },
   "widgets": [
@@ -70,8 +72,8 @@
     { "id": "agents", "type": "agents", "position": "right" },
     { "id": "shelf", "type": "dropShelf", "position": "right" }
   ],
-  "widgetOrder": ["spaces", "divider", "front-app", "shelf", "agents", "ai-usage"],
-  "widgetOverrides": { "ai-usage": { "position": "right" } },
+  "widgetOrder": ["spaces", "divider", "front-app", "shelf", "now-playing", "agents", "ai-usage"],
+  "widgetOverrides": { "ai-usage": { "position": "right" }, "now-playing": { "position": "right" } },
   "commandPalette": {
     "enabled": true,
     "hotkey": "opt+space",
