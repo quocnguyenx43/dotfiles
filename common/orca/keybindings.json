@@ -3,7 +3,9 @@
   "keybindings": {},
   "platforms": {
     "darwin": {
-      "tab.newAgent": ["Mod+Alt+C"]
+      "tab.newAgent": ["Mod+Alt+C"],
+      "tab.selectByIndex": ["Mod+1"],
+      "workspace.selectByIndex": ["Ctrl+1"]
     },
     "linux": {},
     "win32": {}
