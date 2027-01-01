@@ -30,4 +30,5 @@
 
     // Python: only activate ./.venv via shell chpwd hook in ~/.config/zsh/tools.zsh
     "python.terminal.activateEnvironment": false,
+    "workbench.activityBar.location": "default",
 }
