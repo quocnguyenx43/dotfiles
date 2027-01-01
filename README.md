@@ -38,7 +38,7 @@ Claude Code plugins, from `common/claude/settings.json`:
 - [claude-mem](https://github.com/thedotmack/claude-mem): memory across sessions.
 - [antislop](https://github.com/miqdadbadjuber/anti-slop) and [humanizer](https://github.com/blader/humanizer): less generic AI writing, code and UI.
 - [i-have-adhd](https://github.com/ayghri/i-have-adhd): short replies, answer first.
-- security-guidance: warnings about insecure code.
+- [security-guidance](https://claude.com/marketplace/plugins/security-guidance): warnings about insecure code.
 
 Agent tools, from `scripts/agents/`. Their skills are off by default and turned on per project:
 
