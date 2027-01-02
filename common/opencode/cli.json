@@ -14,9 +14,15 @@
     "speed": 2
   },
   "session": {
-    "sidebar": "auto",
+    "sidebar": "hide",
     "scrollbar": true,
     "image_preview": true
+  },
+  "terminal": {
+    "copy": "manual"
+  },
+  "keybinds": {
+    "session.sidebar.toggle": "<leader>b,alt+s"
   },
   "diffs": {
     "wrap": "word"

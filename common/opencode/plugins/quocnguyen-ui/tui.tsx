@@ -1,4 +1,5 @@
 import { Plugin } from "@opencode/plugin/tui"
+import { execFile } from "node:child_process"
 import { readFileSync, realpathSync } from "node:fs"
 import { basename, dirname, join } from "node:path"
 
@@ -151,7 +152,37 @@ export default Plugin.define({
         .filter(Boolean) as any[]
     }
 
-    // --- 1. One-line status bar: context % and total spend stay here; tokens live in sidebar ---
+    const spinFrames = ["\u280B", "\u2819", "\u2839", "\u2838", "\u283C", "\u2834", "\u2826", "\u2827", "\u2807", "\u280F"]
+
+    const workInfo = (sessionID?: string) => {
+      // Touch tick so elapsed time refreshes every second.
+      void readState(workTick)?.n
+      const msgs: any[] = (sessionID ? context.data.session.message.list(sessionID) : []) || []
+      const assistant = msgs.filter((m) => m?.type === "assistant")
+      const last = assistant[assistant.length - 1]
+      const now = Date.now()
+      let secs = 0
+      let tps: number | undefined
+      // A completed message is from the previous turn, so its time does not count.
+      if (last && !last.time?.completed) {
+        const started = last.time?.created || last.time?.started || now
+        secs = Math.max(0, Math.round((now - started) / 1000))
+        const outTokens = (last.tokens?.output || 0) + (last.tokens?.reasoning || 0)
+        if (secs > 0 && outTokens > 0) tps = outTokens / secs
+      }
+      if (tps === undefined) {
+        for (let i = assistant.length - 1; i >= 0; i--) {
+          const m = assistant[i]
+          const dur = ((m.time?.completed || now) - (m.time?.created || now)) / 1000
+          const out = (m.tokens?.output || 0) + (m.tokens?.reasoning || 0)
+          if (dur > 0 && out > 0) { tps = out / dur; break }
+        }
+      }
+      const timeText = secs >= 60 ? `${Math.floor(secs / 60)}m ${secs % 60}s` : `${secs}s`
+      return { timeText, tps }
+    }
+
+    // --- 1. One-line status bar: work status, context % and total spend; tokens live in sidebar ---
     context.ui.slot({
       append: "prompt.footer",
       render: (props: any) => {
@@ -196,44 +227,68 @@ export default Plugin.define({
         }
 
         const cost = () => (sessionID ? context.data.session.cost(sessionID) : 0)
+        const status = () => (sessionID ? context.data.session.status(sessionID) : "idle")
+        const working = () => status() === "running" || status() === "retry"
+        const statusColor = () => (status() === "retry" ? t.text.feedback.warning.base : t.text.feedback.info.base)
         const muted = t.text.muted
         const sep = () => <text fg={muted}> | </text>
 
         return (
           <box width="100%" flexDirection="row" flexShrink={0} paddingLeft={1} paddingRight={1}>
-            <text fg={t.text.base}>
-              <span style={{ fg: t.text.feedback.info.base }}>✦ </span>
-              {userName}
-            </text>
-            {sep()}
-            <text fg={t.text.base}>{modelLabel()}</text>
-            {sep()}
-            <text fg={t.text.base}>{dirName}</text>
-            <text fg={muted}> : </text>
-            <text fg={t.text.feedback.success.base}>{branch() || "-"}</text>
-            {sep()}
-            {(() => {
-              const pct = ctxPercent()
-              if (pct === undefined) return <text fg={t.text.muted}>ctx -</text>
-              const cells = 10
-              const filledCount = Math.max(0, Math.min(cells, Math.round((pct / 100) * cells)))
-              const filled = "\u2588".repeat(filledCount)
-              const empty = "\u2591".repeat(cells - filledCount)
-              const barColor = pct >= 80 ? t.text.feedback.error.base : pct >= 50 ? t.text.feedback.warning.base : t.text.feedback.success.base
-              return (
-                <text wrapMode="none">
-                  <span style={{ fg: barColor }}>{filled}</span>
-                  <span style={{ fg: t.text.muted }}>{empty}</span>
-                  <span style={{ fg: t.text.base }}>{" "}{pct}%</span>
-                </text>
-              )
-            })()}
-            {sep()}
-            <text fg={t.text.base}>${cost().toFixed(2)}</text>
-            {runningAgents(sessionID).length > 0 ? (
-              <text fg={t.text.feedback.success.base}>
-                {" "}| {runningAgents(sessionID).length} agents
-              </text>
+            {/* A narrow window cuts this part on the right and keeps "esc interrupt" visible. */}
+            <box flexGrow={1} flexShrink={1} minWidth={0} overflow="hidden" flexDirection="row">
+              <box flexDirection="row" flexShrink={0}>
+                {working() ? (
+                  <spinner frames={spinFrames} interval={80} color={statusColor()} />
+                ) : (
+                  <text fg={statusColor()}>✦</text>
+                )}
+                <text fg={t.text.base}> {userName}</text>
+                {sep()}
+                <text fg={t.text.base}>{modelLabel()}</text>
+                {sep()}
+                <text fg={t.text.base}>{dirName}</text>
+                <text fg={muted}> : </text>
+                <text fg={t.text.feedback.success.base}>{branch() || "-"}</text>
+                {sep()}
+                {(() => {
+                  const pct = ctxPercent()
+                  const cells = 10
+                  const filledCount = Math.max(0, Math.min(cells, Math.round(((pct ?? 0) / 100) * cells)))
+                  const filled = "\u2588".repeat(filledCount)
+                  const empty = "\u2591".repeat(cells - filledCount)
+                  const barColor = (pct ?? 0) >= 80 ? t.text.feedback.error.base : (pct ?? 0) >= 50 ? t.text.feedback.warning.base : t.text.feedback.success.base
+                  return (
+                    <text wrapMode="none">
+                      <span style={{ fg: barColor }}>{filled}</span>
+                      <span style={{ fg: t.text.muted }}>{empty}</span>
+                      <span style={{ fg: t.text.base }}>{" "}{(pct === undefined ? "-" : `${pct}%`).padEnd(3)}</span>
+                    </text>
+                  )
+                })()}
+                {sep()}
+                <text fg={t.text.base}>${cost().toFixed(2)}</text>
+                {runningAgents(sessionID).length > 0 ? (
+                  <text fg={t.text.feedback.success.base}>
+                    {" "}| {runningAgents(sessionID).length} agents
+                  </text>
+                ) : null}
+                {/* Last, so that its changing width never moves the other parts. */}
+                {working() ? (() => {
+                  const d = workInfo(sessionID)
+                  return (
+                    <text fg={muted} wrapMode="none">
+                      {" "}| {status() === "retry" ? <span style={{ fg: statusColor() }}>Retrying </span> : null}
+                      {d.timeText}{d.tps !== undefined ? ` · ${Math.round(d.tps)} tok/s` : ""}
+                    </text>
+                  )
+                })() : null}
+              </box>
+            </box>
+            {working() ? (
+              <text fg={muted} wrapMode="none" flexShrink={0}>  esc interrupt</text>
+            ) : sessionID ? (
+              <text fg={muted} wrapMode="none" flexShrink={0} onMouseDown={() => context.keymap.dispatch("session.sidebar.toggle")}>  alt+s sidebar</text>
             ) : null}
           </box>
         )
@@ -402,97 +457,6 @@ export default Plugin.define({
       },
     })
 
-    // OpenCode-style working row in chat above input: spinner + Build · action · tok/s · time   esc interrupt
-    context.ui.slot({
-      append: "session.composer.top",
-      render: (props: any) => {
-        const sessionID = props?.sessionID
-        const st = sessionID ? context.data.session.status(sessionID) : "idle"
-        if (st !== "running" && st !== "retry") return null
-
-        const spinFrames = ["\u280B", "\u2819", "\u2839", "\u2838", "\u283C", "\u2834", "\u2826", "\u2827", "\u2807", "\u280F"]
-        const accent = t.text.action.primary.focused
-
-        const info = () => {
-          // Touch tick so elapsed time refreshes every second.
-          void readState(workTick)?.n
-          const msgs: any[] = (sessionID ? context.data.session.message.list(sessionID) : []) || []
-          const assistant = msgs.filter((m) => m?.type === "assistant")
-          const last = assistant[assistant.length - 1]
-          const now = Date.now()
-          let label = "Thinking"
-          let secs = 0
-          let tps: number | undefined
-          if (last) {
-            const parts: any[] = Array.isArray(last.content) ? last.content : []
-            const runningTool = [...parts].reverse().find((p) => p?.type === "tool" && (p.state?.status === "running" || p.state?.status === "pending"))
-            if (runningTool) {
-              const name = String(runningTool.name || "")
-              if (name === "read" || name === "grep" || name === "glob") label = "Reading files"
-              else if (name === "shell" || name === "bash") label = "Running command"
-              else if (name === "edit" || name === "write" || name === "patch") label = "Editing files"
-              else if (name === "webfetch" || name === "websearch") label = "Searching web"
-              else label = name.charAt(0).toUpperCase() + name.slice(1)
-            }
-            const started = last.time?.created || last.time?.started || now
-            secs = Math.max(0, Math.round((now - started) / 1000))
-            const outTokens = (last.tokens?.output || 0) + (last.tokens?.reasoning || 0)
-            if (secs > 0 && outTokens > 0) tps = outTokens / secs
-          }
-          if (tps === undefined) {
-            for (let i = assistant.length - 1; i >= 0; i--) {
-              const m = assistant[i]
-              const dur = ((m.time?.completed || now) - (m.time?.created || now)) / 1000
-              const out = (m.tokens?.output || 0) + (m.tokens?.reasoning || 0)
-              if (dur > 0 && out > 0) { tps = out / dur; break }
-            }
-          }
-          const timeText = secs >= 60 ? `${Math.floor(secs / 60)}m ${secs % 60}s` : `${secs}s`
-          const ag = sessionID ? (context.data.session.get(sessionID) as any)?.agent : undefined
-          const agentName = ag ? String(ag).charAt(0).toUpperCase() + String(ag).slice(1) : "Build"
-          return { label, secs, timeText, tps, agentName }
-        }
-
-        return (
-          <box
-            flexDirection="row"
-            width="100%"
-            flexShrink={0}
-            justifyContent="space-between"
-            alignItems="center"
-            paddingLeft={1}
-            paddingRight={2}
-            marginBottom={1}
-            backgroundColor={t.hue?.interactive?.[800] || t.background.raised.base}
-            border={["left"]}
-            borderColor={accent}
-          >
-            <box flexDirection="row" alignItems="center" flexShrink={1} minWidth={0}>
-              <spinner frames={spinFrames} interval={80} color={accent} />
-              <box width={1} flexShrink={0} />
-              {(() => {
-                const d = info()
-                return (
-                  <text wrapMode="none" attributes={1}>
-                    <span style={{ fg: accent }}>{d.agentName}</span>
-                    <span style={{ fg: t.text.muted }}>{" · "}</span>
-                    <span style={{ fg: t.text.base }}>{st === "retry" ? "Retrying model" : d.label}</span>
-                    {d.tps !== undefined ? (
-                      <span style={{ fg: t.text.muted }}>{" · "}{Math.round(d.tps)} tok/s</span>
-                    ) : null}
-                    <span style={{ fg: t.text.muted }}>{" · "}{d.timeText}</span>
-                  </text>
-                )
-              })()}
-            </box>
-            <box flexDirection="row" flexShrink={0} paddingLeft={2}>
-              <text fg={t.text.muted} >esc interrupt</text>
-            </box>
-          </box>
-        )
-      },
-    })
-
     // --- 3. Detail dialog: /tokens or Alt+T ---
     const openTokenDetail = async () => {
       const list = asArray((context.data.session as any).list?.())
@@ -558,7 +522,27 @@ export default Plugin.define({
       bindings: ["quocnguyen-ui.open-subagents", "quocnguyen-ui.token-detail", "quocnguyen-ui.toggle-tokens", "quocnguyen-ui.toggle-mcp", "quocnguyen-ui.toggle-skills"],
     }))
 
+    // Cmd+C copies the mouse selection. OpenCode itself copies only with Ctrl+C and clears the
+    // selection on any other key, so this listener must run before its own.
+    const keyInput = context.renderer.keyInput
+    const copyOnCmdC = (key: any) => {
+      if (!key.super || key.name !== "c") return
+      const text = context.renderer.getSelection()?.getSelectedText()
+      if (!text) return
+      key.preventDefault()
+      key.stopPropagation()
+      // pbcopy reads its input as UTF-8 only when the locale says so.
+      const pbcopy = execFile("pbcopy", { env: { ...process.env, LC_ALL: "en_US.UTF-8" } }, (error) => {
+        context.ui.toast.show(
+          error ? { message: "Copy failed", variant: "error" } : { message: "Copied to clipboard", variant: "info", duration: 2000 },
+        )
+      })
+      pbcopy.stdin?.end(text)
+    }
+    keyInput.prependListener("keypress", copyOnCmdC)
+
     return () => {
+      keyInput.off("keypress", copyOnCmdC)
       clearInterval(statsTimer)
       clearInterval(tickTimer)
       if (typeof unregisterKeys === "function") unregisterKeys()

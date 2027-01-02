@@ -53,10 +53,10 @@
       "selection": "#ffffff"
     },
     "background": {
-      "base": "$hue.neutral.900",
+      "base": "#282c3400",
       "raised": {
         "base": "$hue.neutral.700",
-        "high": "$hue.neutral.600",
+        "high": "$hue.neutral.500",
         "max": "$hue.neutral.500"
       },
       "action": {
@@ -93,10 +93,10 @@
       "selection": "#265d97"
     },
     "border": {
-      "base": "#484848"
+      "base": "#6b7380"
     },
     "scrollbar": {
-      "base": "#606060"
+      "base": "#5c6370"
     },
     "diff": {
       "text": {
@@ -106,8 +106,8 @@
         "hunkHeader": "#828bb8"
       },
       "background": {
-        "added": "#20303b",
-        "removed": "#37222c",
+        "added": "#2a4142",
+        "removed": "#4a303a",
         "context": "$hue.neutral.700"
       },
       "highlight": {
@@ -115,16 +115,16 @@
         "removed": "#e26a75"
       },
       "lineNumber": {
-        "text": "#8f8f8f",
+        "text": "#9a9fa8",
         "background": {
-          "added": "#1b2b34",
-          "removed": "#2d1f26"
+          "added": "#253a3b",
+          "removed": "#422b34"
         }
       }
     },
     "syntax": {
-      "comment": "#808080",
-      "keyword": "#9d7cd8",
+      "comment": "#9a9fa8",
+      "keyword": "#b39af0",
       "function": "#fab283",
       "variable": "#e06c75",
       "string": "#7fd88f",
@@ -135,14 +135,14 @@
     },
     "markdown": {
       "text": "#eeeeee",
-      "heading": "#9d7cd8",
+      "heading": "#b39af0",
       "link": "#fab283",
       "linkText": "#56b6c2",
       "code": "#7fd88f",
       "blockQuote": "#e5c07b",
       "emphasis": "#e5c07b",
       "strong": "#f5a742",
-      "horizontalRule": "#808080",
+      "horizontalRule": "#6b7380",
       "listItem": "#fab283",
       "listEnumeration": "#56b6c2",
       "image": "#fab283",
@@ -247,6 +247,9 @@
         }
       }
     },
+    "background": {
+      "base": "#ffffff00"
+    },
     "border": {
       "base": "#b8b8b8"
     },
@@ -326,13 +329,13 @@
       "gray": {
         "100": "#ffffff",
         "200": "#b0b0b0",
-        "300": "#808080",
-        "400": "#444444",
-        "500": "#303030",
-        "600": "#202020",
-        "700": "#141414",
-        "800": "#101010",
-        "900": "#080808"
+        "300": "#9a9fa8",
+        "400": "#5c6370",
+        "500": "#4a505c",
+        "600": "#31363f",
+        "700": "#31363f",
+        "800": "#21252b",
+        "900": "#1b1e24"
       },
       "blue": {
         "100": "#f1f4ff",
