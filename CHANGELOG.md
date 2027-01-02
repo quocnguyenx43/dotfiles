@@ -312,7 +312,8 @@ All notable changes to this project will be documented in this file.
 - `common/opencode/plugins/quocnguyen-ui/tui.tsx`: the Skills section of the Sidebar lists all skills (was the first 15). It no longer shows `+N more: Alt+S`, and the `Alt+S` command "Browse all skills" is removed.
 - `common/opencode/themes/opencode.json`: the background is transparent, so OpenCode shows the terminal background. The dark panels share one gray, the toast messages use a lighter one, and the muted text, borders, headings and diff colors are stronger, to stay readable on it.
 - `common/opencode/plugins/quocnguyen-ui/tui.tsx`: the working row above the input box is removed. During work, a spinner replaces the `✦` icon of the status line, and the time and the speed show after the cost, with `esc interrupt` on the right. The other parts keep their position.
-- `common/opencode/cli.json`: the Sidebar is closed by default. `Alt+S`, `Ctrl+X B` or a click on `alt+s sidebar` in the status line opens and closes it. OpenCode saves the last state in `~/.config/opencode/cli.json` and replaces the file, so `mise.toml` now copies it (was a link).
+- `common/opencode/plugins/quocnguyen-ui/tui.tsx`: the chat fills the whole terminal. The plugin removes the margin that OpenCode sets around it.
+- `common/opencode/cli.json`: the Sidebar is closed by default. `Ctrl+S`, `Ctrl+X B` or a click on `ctrl+s sidebar` in the status line opens and closes it. OpenCode saves the last state in `~/.config/opencode/cli.json` and replaces the file, so `mise.toml` now copies it (was a link).
 - `common/opencode/cli.json`: a mouse selection no longer copies. `Cmd+C` (added by the plugin `quocnguyen-ui`) or `Ctrl+C` copies the selected text.
 
 ## [0.1.0] - 2027-01-02 (dsh)

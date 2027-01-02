@@ -22,7 +22,7 @@
     "copy": "manual"
   },
   "keybinds": {
-    "session.sidebar.toggle": "<leader>b,alt+s"
+    "session.sidebar.toggle": "<leader>b,ctrl+s"
   },
   "diffs": {
     "wrap": "word"

@@ -234,7 +234,8 @@ export default Plugin.define({
         const sep = () => <text fg={muted}> | </text>
 
         return (
-          <box width="100%" flexDirection="row" flexShrink={0} paddingLeft={1} paddingRight={1}>
+          // OpenCode starts this row 2 columns in, so 2 of the 3 right columns are off screen.
+          <box width="100%" flexDirection="row" flexShrink={0} paddingLeft={1} paddingRight={3}>
             {/* A narrow window cuts this part on the right and keeps "esc interrupt" visible. */}
             <box flexGrow={1} flexShrink={1} minWidth={0} overflow="hidden" flexDirection="row">
               <box flexDirection="row" flexShrink={0}>
@@ -288,11 +289,26 @@ export default Plugin.define({
             {working() ? (
               <text fg={muted} wrapMode="none" flexShrink={0}>  esc interrupt</text>
             ) : sessionID ? (
-              <text fg={muted} wrapMode="none" flexShrink={0} onMouseDown={() => context.keymap.dispatch("session.sidebar.toggle")}>  alt+s sidebar</text>
+              <text fg={muted} wrapMode="none" flexShrink={0} onMouseDown={() => context.keymap.dispatch("session.sidebar.toggle")}>  ctrl+s sidebar</text>
             ) : null}
           </box>
         )
       },
+    })
+
+    // --- Full-screen chat: OpenCode has a fixed margin around the chat and no setting for it.
+    // This empty box finds the chat box above it (the child of "session-pane") and removes its margin.
+    const removeChatMargin = (node: any) => {
+      for (let box = node?.parent; box; box = box.parent) {
+        box.paddingLeft = 0
+        box.paddingRight = 0
+        box.paddingBottom = 0
+        if (box.id === "session-pane") return
+      }
+    }
+    context.ui.slot({
+      append: "session.composer.top",
+      render: () => <box height={0} flexShrink={0} ref={(node: any) => setTimeout(() => removeChatMargin(node), 0)} />,
     })
 
     // --- 2. Sidebar: collapsible Todos / Tokens / MCP / Skills ---
