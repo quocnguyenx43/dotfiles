@@ -306,3 +306,15 @@ All notable changes to this project will be documented in this file.
 - `common/opencode/cli.json`: the TUI choices. It turns off the built-in footers and Sidebar panels. `mise.toml` links it.
 - `common/opencode/themes/opencode.json`: a custom color theme. `mise.toml` links it.
 - `common/opencode/plugins/quocnguyen-ui/tui.tsx`: a custom TUI plugin that shows the token usage and the cost of the model. `mise.toml` links the folder.
+
+## [0.1.0] - 2027-01-02 (dsh)
+
+### Added
+
+- `make dsh-pull`: copies the DSH choices into the repo: `cordis.patch.yml` and `package.json` of each profile in `~/.dsh/profiles/`, and `settings.json` and `model.json` in `~/.dsh-tui/`. DSH rewrites these files through a rename, which breaks a link, so `mise.toml` no longer links `~/.dsh`.
+- `common/dsh-tui/`: the TUI settings (`settings.json`, `model.json`) and the theme `qn-theme` (`theme.json`, `themes/qn-theme.json`). `mise.toml` links the two theme paths.
+- `common/dsh/profiles/dsh-tui/cordis.patch.yml`: the model `kimi-k3.2-flash` (Kimi K3.2 Flash) on `ollama-cloud`, now the default model (was `glm-5.4`). The provider also gets a `retryPolicy`: 5 retries on an empty response, a rate limit, a server error, a timeout, a transport error or a closed stream.
+
+### Changed
+
+- The profile files in `~/.dsh/profiles/` are plain copies on this Mac. They were links to this repo.

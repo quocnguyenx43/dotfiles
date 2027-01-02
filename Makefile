@@ -64,4 +64,10 @@ keyboard:
 os-macos:
 	@./macos/os.sh
 
-.PHONY: install status uninstall link packages agents stablebar encrypt decrypt keyboard os-macos
+# Copy the dsh and dsh-tui choices into the repo. dsh rewrites these files through a rename, so a link would break.
+dsh-pull:
+	@cp -p $(HOME)/.dsh-tui/settings.json $(HOME)/.dsh-tui/model.json common/dsh-tui/
+	@for p in dsh-tui headless web; do for n in cordis.patch.yml package.json; do f=$(HOME)/.dsh/profiles/$$p/$$n; cmp -s $$f common/dsh/profiles/$$p/$$n || cp -p $$f common/dsh/profiles/$$p/$$n; done; done
+	@echo "Copied the dsh and dsh-tui choices into common/"
+
+.PHONY: install status uninstall link packages agents stablebar encrypt decrypt keyboard os-macos dsh-pull

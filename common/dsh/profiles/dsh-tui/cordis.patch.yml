@@ -13,28 +13,65 @@
           - id: glm-5.4
             name: GLM 5.4
             contextWindow: 1048576
-            reasoningEfforts: { low: low, high: high, max: max }
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
           - id: kimi-k3.1-pro
             name: Kimi K3.1 Pro
             contextWindow: 1048576
-            reasoningEfforts: { off: none, low: low, medium: medium, high: high, max: max }
+            reasoningEfforts:
+              off: none
+              low: low
+              medium: medium
+              high: high
+              max: max
+          - id: kimi-k3.2-flash
+            name: Kimi K3.2 Flash
+            contextWindow: 1048576
+            reasoningEfforts:
+              off: none
+              low: low
+              medium: medium
+              high: high
+              max: max
           - id: deepseek-v4.1-flash:1214
             name: DeepSeek V4.1 Flash
             contextWindow: 1048576
-            reasoningEfforts: { off: none, low: low, high: high, max: max }
+            reasoningEfforts:
+              off: none
+              low: low
+              high: high
+              max: max
           - id: ergo
             name: Ergo
             contextWindow: 1048576
-            reasoningEfforts: { off: none, low: low, medium: medium, high: high }
+            reasoningEfforts:
+              off: none
+              low: low
+              medium: medium
+              high: high
           - id: hy4
             name: Hy4
             contextWindow: 1048576
-            reasoningEfforts: { off: none, high: high }
+            reasoningEfforts:
+              off: none
+              high: high
+        retryPolicy:
+          mode: normal
+          maxRetries: 5
+          retryableCodes:
+            - EMPTY_RESPONSE
+            - RATE_LIMIT
+            - SERVER
+            - TIMEOUT
+            - TRANSPORT
+            - STREAM_CLOSED
 
 - id: agent-default-model
   config:
     provider: ollama-cloud
-    model: glm-5.4
+    model: kimi-k3.2-flash
 
 - id: dsh-tui
   config:

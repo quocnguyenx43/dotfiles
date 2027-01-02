@@ -1,0 +1,8 @@
+{
+  "displayName": "QN Theme",
+  "base": "dark",
+  "colors": {
+    "userPromptLabel": "#e8a87c",
+    "subtle": "#7d8694"
+  }
+}

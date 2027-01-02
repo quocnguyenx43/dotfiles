@@ -68,6 +68,8 @@ make install
 
 Use `make status` to list the files that differ from the repo and the packages that are not in the Brewfile.
 
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) and its TUI rewrite their files through a rename, which breaks a link, so `mise` does not link them. After you change a DSH model or a TUI setting, run `make dsh-pull` to copy the DSH choices into `common/`: the `cordis.patch.yml` and `package.json` of each profile in `~/.dsh/profiles/`, and `settings.json` and `model.json` in `~/.dsh-tui/`.
+
 Keys and work configs come from a private repo next to this one, `../dotfiles-private`. Without it, the install skips the files that need a key.
 
 ## Repository Layout
@@ -78,7 +80,7 @@ mise.keys.toml          # The same, for files that need a key
 mise.personal.toml      # Profile of a personal Mac
 Brewfile                # Homebrew packages
 secret-profiles.conf    # Which app gets which key (names only)
-Makefile                # install, status, packages, agents, stablebar, encrypt, decrypt, uninstall
+Makefile                # install, status, packages, agents, stablebar, encrypt, decrypt, dsh-pull, uninstall
 common/                 # Configs for any OS
 macos/                  # Configs and notes for macOS
 scripts/                # Agent tool installers, StableBar setup and the key injector
@@ -92,6 +94,7 @@ To add a config, put the file in `common/` or `macos/` and add a line to `mise.t
 `make install` does not cover these:
 
 - Keys: copy `.env.keys` to `dotfiles-private/keys/`.
+- DSH choices: run `make dsh-pull` on the old Mac first. Then copy `common/dsh/profiles/<profile>/` into `~/.dsh/profiles/<profile>/` and the files in `common/dsh-tui/` into `~/.dsh-tui/`.
 - External keyboard: run `make keyboard`, see [macos/keyboard/README.md](macos/keyboard/README.md).
 - Skill results: copy `~/qn/agent-artifacts/`.
 - Hermes Agent: move it with its own backup.

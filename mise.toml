@@ -20,9 +20,10 @@
 "~/.config/opencode/cli.json" = { source = "common/opencode/cli.json" }
 "~/.config/opencode/themes/opencode.json" = { source = "common/opencode/themes/opencode.json" }
 "~/.config/opencode/plugins/quocnguyen-ui" = { source = "common/opencode/plugins/quocnguyen-ui" }
+"~/.dsh-tui/theme.json" = { source = "common/dsh-tui/theme.json" }
+"~/.dsh-tui/themes" = { source = "common/dsh-tui/themes" }
 "~/.orca/keybindings.json" = { source = "common/orca/keybindings.json" }
 "~/.orca/settings.json" = { source = "common/orca/settings.json" }
-"~/.dsh" = { source = "common/dsh", mode = "symlink-each" }
 
 "~/Library/Application Support/Cursor/User/settings.json" = { source = "common/cursor/settings.json", mode = "copy" }
 "~/Library/Application Support/Antigravity/User/settings.json" = { source = "common/antigravity/settings.json", mode = "copy" }

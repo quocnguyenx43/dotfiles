@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "values": {
+    "lang": "en",
+    "toolBackground": "subtle",
+    "pageMargin": "slim",
+    "minimal": false,
+    "scrollGutter": "timeline",
+    "companion": {
+      "skin": "whale"
+    },
+    "diffLayout": "auto",
+    "thinkingFold": "preview",
+    "jobGroupFold": "auto",
+    "foldTerminalCommand": true,
+    "promptSessionLabel": true,
+    "notificationMethod": "auto",
+    "imageBacking": "transparent",
+    "codeFrameStyle": "full",
+    "turnUsageRow": true,
+    "mathRendering": "auto",
+    "mathImageScale": "auto",
+    "mathImageBacking": "terminal",
+    "statusBar": {
+      "tps": true,
+      "gitBranch": true
+    },
+    "sidePanel": {
+      "splitEnabled": false,
+      "open": false,
+      "panels": "todo,jobs,agents,info,trajectory,workspace,btw,companion"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "provider": "ollama-cloud",
+  "model": "deepseek-v4-pro:0813"
+}
