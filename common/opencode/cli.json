@@ -15,7 +15,8 @@
   },
   "session": {
     "sidebar": "auto",
-    "scrollbar": false
+    "scrollbar": true,
+    "image_preview": true
   },
   "diffs": {
     "wrap": "word"
