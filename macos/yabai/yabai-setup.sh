@@ -60,6 +60,10 @@ yabai_signal() {
         yabai -m signal --add label="stablebar-$event" event="$event" \
             action="/Applications/StableBar.app/Contents/MacOS/StableBar --trigger yabai"
     done
+
+    # Small windows of some apps float (see float-popups.sh)
+    yabai -m signal --add label=float-popups event=window_created \
+        action="$HOME/.config/yabai/float-popups.sh"
 }
 
 # --- Displays ---
@@ -211,6 +215,10 @@ UNMANAGED_APPS=(
     "Photo Booth"
     "Books"
     "QuickTime Player"
+    "Terminal"
+
+    # These apps were in the floating list of AeroSpace, which yabai replaced
+    "Spotify"
 
     # Other
     "Karabiner-Elements"

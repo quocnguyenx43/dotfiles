@@ -328,3 +328,13 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - The profile files in `~/.dsh/profiles/` are plain copies on this Mac. They were links to this repo.
+
+## [0.1.0] - 2027-01-02 (yabai)
+
+### Added
+
+- `macos/yabai/float-popups.sh`: the small windows of the apps in `popup_apps` (Google Chrome) float. A window floats when its width is below 800 or its height is below 600, so the Google sign-in window keeps its size. `yabai-setup.sh` starts the script on each `window_created` event. To add an app, add its name to `popup_apps`.
+
+### Changed
+
+- `macos/yabai/yabai-setup.sh`: `Terminal` and `Spotify` are in `UNMANAGED_APPS`. yabai does not tile their windows, so the windows keep their size.
