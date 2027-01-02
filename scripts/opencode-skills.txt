@@ -1,0 +1,9 @@
+# Third-party skills for OpenCode. One bundle per line: name | git repository | commit | folder.
+# scripts/opencode-skills.sh copies each skill folder that has a SKILL.md from <repository>/<commit>/<folder>.
+# To upgrade, change the commit, then run: make skills
+# The commits have no tags upstream.
+antislop | https://github.com/miqdadbadjuber/anti-slop.git | 439a2ef5b9dd0ebe74e8113ff43f5928d0fe2a6a | skills
+humanizer | https://github.com/blader/humanizer.git | 8c307f367c91bd974002f10f2be2965d642c13df | .
+i-have-adhd | https://github.com/ayghri/i-have-adhd.git | 1ecea1993b7fce257ffbd686c070948b5e07eda6 | skills
+mattpocock-engineering | https://github.com/mattpocock/skills.git | 5beb35b040e3de97e54fa9e386d7e42d15c295c2 | skills/engineering
+mattpocock-productivity | https://github.com/mattpocock/skills.git | 5beb35b040e3de97e54fa9e386d7e42d15c295c2 | skills/productivity

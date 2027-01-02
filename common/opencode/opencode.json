@@ -4,5 +4,5 @@
     "update": "notify",
     "share": "disabled",
     "timezone": "Asia/Ho_Chi_Minh",
-    "skills": ["~/.agents/skills"]
+    "skills": ["~/.agents/skills", "~/.local/share/opencode/skills"]
 }

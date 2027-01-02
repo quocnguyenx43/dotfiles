@@ -40,6 +40,8 @@ Claude Code plugins, from `common/claude/settings.json`:
 - [i-have-adhd](https://github.com/ayghri/i-have-adhd): short replies, answer first.
 - [security-guidance](https://claude.com/marketplace/plugins/security-guidance): warnings about insecure code.
 
+OpenCode loads the same skills from `~/.local/share/opencode/skills`. `make skills` installs or upgrades them from the commits in `scripts/opencode-skills.txt`.
+
 Agent tools, from `scripts/agents/`. Their skills are off by default and turned on per project:
 
 - [agent-reach](https://github.com/Panniantong/agent-reach): read and search social media, YouTube and GitHub.

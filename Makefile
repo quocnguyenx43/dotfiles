@@ -17,6 +17,7 @@ MISE := umask 077 && cd $(CONFIG) && MISE_CONFIG_DIR=$(CONFIG) MISE_ENV=$(ENVS) 
 install: link packages
 	@$(MISE) apply
 	@$(MAKE) agents
+	@$(MAKE) skills
 	@$(MAKE) stablebar
 
 # Which files differ from the repos, and which packages are in no Brewfile. Do not use `mise dot diff`: it prints key values.
@@ -45,6 +46,10 @@ agents:
 	@if [ -d $(AGENTKIT) ]; then $(MAKE) -C $(AGENTKIT) install ARGS="$(ARGS)"; else echo "skip: no $(AGENTKIT)"; fi
 	@./scripts/agents.sh install $(ARGS)
 
+# Third-party skills for OpenCode, pinned in scripts/opencode-skills.txt. A run upgrades them. ARGS=--dry-run previews.
+skills:
+	@./scripts/opencode-skills.sh install $(ARGS)
+
 # StableBar's Store packages, agent hooks and login item.
 stablebar:
 	@./scripts/stablebar.py
@@ -64,4 +69,4 @@ keyboard:
 os-macos:
 	@./macos/os.sh
 
-.PHONY: install status uninstall link packages agents stablebar encrypt decrypt keyboard os-macos
+.PHONY: install status uninstall link packages agents skills stablebar encrypt decrypt keyboard os-macos
