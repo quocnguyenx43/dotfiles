@@ -2,6 +2,7 @@
 # Install or upgrade the third-party skills that OpenCode loads (scripts/opencode-skills.txt).
 # Each run fetches the commit pinned there, so a new run gives an upgrade only after the commit changes.
 # The skills go to ~/.local/share/opencode/skills, one folder per skill. That folder is not in Git.
+# Each skill folder gets the file .skill-origin, which names the repository that the skill comes from.
 # Usage: opencode-skills.sh install [--dry-run]
 source "$(dirname "${BASH_SOURCE[0]}")/agents/common.sh"
 
@@ -39,18 +40,26 @@ tool_install() {
             status=1
             continue
         fi
+        # "owner/repository", read by the Skills section of the OpenCode sidebar
+        origin="${repo##*://}"             # drop https://
+        origin="${origin#*github.com[:/]}" # drop the host
+        origin="${origin%.git}"
         if [[ "$folder" == . ]]; then
             rm -rf "${target:?}/$name"
             mkdir -p "$target/$name"
             for item in "$tmp/$name"/*; do cp -R "$item" "$target/$name/"; done
+            targets=("$target/$name")
         else
+            targets=()
             for skill in "$tmp/$name/$folder"/*/; do
                 [[ -f "$skill/SKILL.md" ]] || continue
                 skill="$(basename "$skill")"
                 rm -rf "${target:?}/$skill"
                 cp -R "$tmp/$name/$folder/$skill" "$target/$skill"
+                targets+=("$target/$skill")
             done
         fi
+        for skill_dir in "${targets[@]}"; do printf '%s\n' "$origin" >"$skill_dir/.skill-origin"; done
         echo "ok: $name"
     done < <(tr -d '\r' <"$file")
     return $status

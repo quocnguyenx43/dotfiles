@@ -1,4 +1,6 @@
 import { Plugin } from "@opencode/plugin/tui"
+import { readFileSync, realpathSync } from "node:fs"
+import { basename, dirname, join } from "node:path"
 
 type ModelStat = {
   key: string
@@ -17,6 +19,34 @@ function fmtShort(n: number): string {
   if (n >= 1_000_000) return (n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1).replace(/\.0$/, "") + "M"
   if (n >= 1_000) return Math.round(n / 1_000) + "K"
   return String(Math.round(n))
+}
+
+// The place a skill comes from, read from its path. "~/.agents/skills/<name>" is a link to a
+// repository folder, so the link target gives the repository. A third-party skill has the
+// repository name in its .skill-origin file (scripts/opencode-skills.sh writes it).
+function skillSource(path: string): string {
+  if (path.startsWith("skill://")) return "opencode"
+  let dir = dirname(path)
+  try { dir = realpathSync(dir) } catch {}
+  const parent = basename(dirname(dir))
+  if (dir.includes("/.local/share/opencode/skills/")) {
+    try { return readFileSync(join(dir, ".skill-origin"), "utf8").trim() || "third-party" } catch { return "third-party" }
+  }
+  if (dir.includes("/.claude/skills/synced/")) return "claude synced"
+  if (dir.includes("/.claude/skills/")) return ".claude"
+  if (dir.includes("/.config/opencode/skills/")) return ".config/opencode"
+  if (parent === "skills") return basename(dirname(dirname(dir)))
+  return parent === ".agents" ? ".agents" : basename(dirname(dir))
+}
+
+function groupSkills(skills: any[]): Array<{ source: string; items: any[] }> {
+  const groups = new Map<string, any[]>()
+  for (const sk of skills) {
+    const source = skillSource(String(sk.path || ""))
+    if (!groups.has(source)) groups.set(source, [])
+    groups.get(source)!.push(sk)
+  }
+  return Array.from(groups, ([source, items]) => ({ source, items }))
 }
 
 function asArray(v: any): any[] {
@@ -336,25 +366,32 @@ export default Plugin.define({
                   <span style={{ fg: t.text.muted }}> ({skills().length})</span>
                 </text>
                 {isOpen("skillsOpen")
-                  ? skills().map((sk: any) => {
-                      const enabled = sk.enabled !== false && sk.disabled !== true
-                      const name = sk.name || sk.id || "skill"
-                      return (
-                        <box flexDirection="row" width="100%">
-                          <box flexGrow={1} minWidth={0}>
-                            <text wrapMode="none">
-                              <span style={{ fg: enabled ? t.text.feedback.success.base : t.text.muted }}>• </span>
-                              <span style={{ fg: enabled ? t.text.base : t.text.muted }}>{name}</span>
-                            </text>
-                          </box>
-                          <box flexShrink={0} paddingLeft={1}>
-                            <text wrapMode="none">
-                              <span style={{ fg: enabled ? t.text.feedback.success.base : t.text.muted }}>{enabled ? "Enabled" : "Disabled"}</span>
-                            </text>
-                          </box>
-                        </box>
-                      )
-                    })
+                  ? groupSkills(skills()).map((g) => [
+                      <text wrapMode="none">
+                        <span style={{ fg: t.text.muted }}>  </span>
+                        <span style={{ fg: t.text.feedback.info.base }}>{g.source}</span>
+                        <span style={{ fg: t.text.muted }}> ({g.items.length})</span>
+                      </text>,
+                      ...g.items.map((sk: any) => {
+                                  const enabled = sk.enabled !== false && sk.disabled !== true
+                                  const name = sk.name || sk.id || "skill"
+                                  return (
+                                    <box flexDirection="row" width="100%">
+                                      <box flexGrow={1} minWidth={0}>
+                                        <text wrapMode="none">
+                                          <span style={{ fg: enabled ? t.text.feedback.success.base : t.text.muted }}>• </span>
+                                          <span style={{ fg: enabled ? t.text.base : t.text.muted }}>{name}</span>
+                                        </text>
+                                      </box>
+                                      <box flexShrink={0} paddingLeft={1}>
+                                        <text wrapMode="none">
+                                          <span style={{ fg: enabled ? t.text.feedback.success.base : t.text.muted }}>{enabled ? "Enabled" : "Disabled"}</span>
+                                        </text>
+                                      </box>
+                                    </box>
+                                  )
+                      }),
+                    ])
                   : null}
               </box>
             </box>
