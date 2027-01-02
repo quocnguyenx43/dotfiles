@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "plugins": [
+    "-opencode.prompt.footer",
+    "-opencode.home.footer",
+    "-opencode.sidebar.context",
+    "-opencode.sidebar.limit",
+    "-opencode.sidebar.todo",
+    "-opencode.sidebar.mcp",
+    "-opencode.sidebar.footer"
+  ],
+  "scroll": {
+    "acceleration": false,
+    "speed": 2
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false
+  },
+  "diffs": {
+    "wrap": "word"
+  }
+}

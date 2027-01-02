@@ -298,3 +298,11 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - `fzf` skips the files that Git ignores.
+
+## [0.1.0] - 2027-01-02 (opencode)
+
+### Added
+
+- `common/opencode/cli.json`: the TUI choices. It turns off the built-in footers and Sidebar panels. `mise.toml` links it.
+- `common/opencode/themes/opencode.json`: a custom color theme. `mise.toml` links it.
+- `common/opencode/plugins/quocnguyen-ui/tui.tsx`: a custom TUI plugin that shows the token usage and the cost of the model. `mise.toml` links the folder.
