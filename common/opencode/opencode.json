@@ -1,8 +1,0 @@
-{
-    "$schema": "https://opencode.ai/config.json",
-    "model": "ollama-cloud/glm-5.4",
-    "update": "notify",
-    "share": "disabled",
-    "timezone": "Asia/Ho_Chi_Minh",
-    "skills": ["~/.agents/skills", "~/.local/share/opencode/skills"]
-}
