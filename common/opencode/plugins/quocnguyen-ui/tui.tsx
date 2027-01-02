@@ -336,7 +336,7 @@ export default Plugin.define({
                   <span style={{ fg: t.text.muted }}> ({skills().length})</span>
                 </text>
                 {isOpen("skillsOpen")
-                  ? skills().slice(0, 15).map((sk: any) => {
+                  ? skills().map((sk: any) => {
                       const enabled = sk.enabled !== false && sk.disabled !== true
                       const name = sk.name || sk.id || "skill"
                       return (
@@ -356,11 +356,6 @@ export default Plugin.define({
                       )
                     })
                   : null}
-                {isOpen("skillsOpen") && skills().length > 15 ? (
-                  <text wrapMode="none">
-                    <span style={{ fg: t.text.muted }}>  +{skills().length - 15} more: Alt+S</span>
-                  </text>
-                ) : null}
               </box>
             </box>
           )
@@ -490,26 +485,6 @@ export default Plugin.define({
       context.ui.dialog.set({ size: "xlarge", centered: true })
     }
 
-    const openSkillsList = () => {
-      const raw = asArray((context.data.location.skill.list as any)?.())
-      const opts = raw.map((sk: any) => {
-        const enabled = sk.enabled !== false && sk.disabled !== true
-        return {
-          title: `${sk.name || sk.id}`,
-          value: String(sk.name || sk.id || ""),
-          description: enabled ? "Enabled" : "Disabled",
-        }
-      })
-      context.ui.dialog
-        .select({
-          title: `Skills (${opts.length})`,
-          options: opts,
-          search: (q: string, options: any[]) =>
-            !q ? options : options.filter((o) => o.title.toLowerCase().includes(q.toLowerCase())),
-        })
-        .catch(() => {})
-    }
-
     const unregisterKeys = context.keymap.layer(() => ({
       mode: "global",
       commands: [
@@ -531,14 +506,6 @@ export default Plugin.define({
           run: () => { void openTokenDetail() },
         },
         {
-          id: "quocnguyen-ui.skills-list",
-          title: "Browse all skills",
-          group: "Session",
-          bind: "alt+s",
-          palette: true,
-          run: () => openSkillsList(),
-        },
-        {
           id: "quocnguyen-ui.toggle-tokens", title: "Toggle Tokens section", group: "Session", bind: "alt+1",
           run: () => toggle("tokensOpen"),
         },
@@ -551,7 +518,7 @@ export default Plugin.define({
           run: () => toggle("skillsOpen"),
         },
       ],
-      bindings: ["quocnguyen-ui.open-subagents", "quocnguyen-ui.token-detail", "quocnguyen-ui.skills-list", "quocnguyen-ui.toggle-tokens", "quocnguyen-ui.toggle-mcp", "quocnguyen-ui.toggle-skills"],
+      bindings: ["quocnguyen-ui.open-subagents", "quocnguyen-ui.token-detail", "quocnguyen-ui.toggle-tokens", "quocnguyen-ui.toggle-mcp", "quocnguyen-ui.toggle-skills"],
     }))
 
     return () => {

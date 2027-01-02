@@ -307,6 +307,10 @@ All notable changes to this project will be documented in this file.
 - `common/opencode/themes/opencode.json`: a custom color theme. `mise.toml` links it.
 - `common/opencode/plugins/quocnguyen-ui/tui.tsx`: a custom TUI plugin that shows the token usage and the cost of the model. `mise.toml` links the folder.
 
+### Changed
+
+- `common/opencode/plugins/quocnguyen-ui/tui.tsx`: the Skills section of the Sidebar lists all skills (was the first 15). It no longer shows `+N more: Alt+S`, and the `Alt+S` command "Browse all skills" is removed.
+
 ## [0.1.0] - 2027-01-02 (dsh)
 
 ### Added
