@@ -1,14 +1,24 @@
 #!/bin/bash
 # The yabai that only StableBar runs (see common/zsh/.zprofile).
 # yabai lists windows by last use, so the icons on the bar would move at every focus change. This
-# keeps them in stack order, then the windows outside a stack in the order they opened. It drops
-# dialogs, such as the small popups of Notes, and the stack number that StableBar shows after each icon.
+# keeps them in stack order, then the windows outside a stack in the order they opened. It drops the
+# windows in ignored_windows. It also drops the stack number that StableBar shows after each icon.
 yabai=/opt/homebrew/bin/yabai
+
+# The windows that the bar does not show: (yabai field, value) pairs.
+ignored_windows=(
+    "subrole AXDialog"    # dialogs, such as the small popups of Notes
+    "role AXHelpTag"      # tooltips, which macOS reports as windows of the app
+)
 
 if [[ "$*" == "-m query --windows" ]]; then
     set -o pipefail
-    "$yabai" "$@" | /usr/bin/jq -c 'map(select(.subrole != "AXDialog"))
-        | sort_by(."stack-index" == 0, ."stack-index", .id) | map(."stack-index" = 0)'
+    filter=true
+    for pair in "${ignored_windows[@]}"; do
+        filter+=" and (.${pair%% *} != \"${pair#* }\")"
+    done
+    "$yabai" "$@" | /usr/bin/jq -c "map(select($filter))
+        | sort_by(.\"stack-index\" == 0, .\"stack-index\", .id) | map(.\"stack-index\" = 0)"
 elif [[ "$1 $2 $3" == "-m window --focus" ]]; then
     # Going to the Space first skips the macOS slide, which takes the bar off the screen.
     space=$("$yabai" -m query --windows --window "$4" | /usr/bin/jq .space)

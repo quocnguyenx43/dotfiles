@@ -319,6 +319,12 @@ All notable changes to this project will be documented in this file.
 - `common/dsh-tui/`: the TUI settings (`settings.json`, `model.json`) and the theme `qn-theme` (`theme.json`, `themes/qn-theme.json`). `mise.toml` links the two theme paths.
 - `common/dsh/profiles/dsh-tui/cordis.patch.yml`: the model `kimi-k3.2-flash` (Kimi K3.2 Flash) on `ollama-cloud`, now the default model (was `glm-5.4`). The provider also gets a `retryPolicy`: 5 retries on an empty response, a rate limit, a server error, a timeout, a transport error or a closed stream.
 
+## [0.1.0] - 2027-01-02 (stablebar)
+
+### Fixed
+
+- `macos/stablebar/bin/yabai`: the Spaces on StableBar no longer show tooltips as windows. The `yabai` wrapper drops the windows with the role `AXHelpTag`, and its list of ignored windows is the array `ignored_windows`. To ignore one more window type, add a line in the form `"<yabai field> <value>"`.
+
 ### Changed
 
 - The profile files in `~/.dsh/profiles/` are plain copies on this Mac. They were links to this repo.
